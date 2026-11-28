@@ -40,8 +40,8 @@ jobs:
       SEO_AUDIT_BASE_URL: http://127.0.0.1:3100
       SEO_AUDIT_TEST_ORIGIN: http://127.0.0.1:3100
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
