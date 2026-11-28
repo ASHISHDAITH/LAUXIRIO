@@ -1,0 +1,14 @@
+{
+  "routes": [
+    { "path": "/", "indexable": true },
+    { "path": "/about", "indexable": true },
+    { "path": "/services", "indexable": true },
+    { "path": "/gallery", "indexable": true },
+    { "path": "/artists", "indexable": true },
+    { "path": "/experience", "indexable": true },
+    { "path": "/journal", "indexable": true },
+    { "path": "/booking", "indexable": true },
+    { "path": "/contact", "indexable": true },
+    { "path": "/privacy", "indexable": true }
+  ]
+}

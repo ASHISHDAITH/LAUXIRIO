@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import InnerHero from "@/components/InnerHero";
 import { getJournalReadingTime, journalArticles } from "@/config/content";
-import { business } from "@/config/business";
+import { getJournalArticleMetadata } from "@/config/seo";
 
 export const instant = false;
 
@@ -21,22 +21,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = journalArticles.find((item) => item.slug === slug);
   if (!article) return {};
-  const pageUrl = process.env.NEXT_PUBLIC_SITE_URL
-    ? new URL(`/journal/${article.slug}`, process.env.NEXT_PUBLIC_SITE_URL).toString()
-    : undefined;
-  const title = `${article.title} | ${business.name} Journal`;
-  return {
-    title,
-    description: article.excerpt,
-    ...(pageUrl ? { alternates: { canonical: pageUrl } } : {}),
-    openGraph: {
-      title,
-      description: article.excerpt,
-      type: "article",
-      ...(pageUrl ? { url: pageUrl } : {}),
-    },
-    robots: { index: false, follow: false },
-  };
+  return getJournalArticleMetadata(article);
 }
 
 export default async function JournalArticlePage({

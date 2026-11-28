@@ -24,7 +24,7 @@
 
 ## Still blocked on owner-provided information or operations
 
-- Real public domain, business address, phone, email, timezone and opening hours.
+- Production domain, phone, email, timezone and opening hours.
 - Approved staff identities/roster and service descriptions, durations and prices.
 - A PostgreSQL database URL, selected provider, production migration and backup/retention policies.
 - A strong `ADMIN_API_TOKEN` and staff access/distribution process.
@@ -78,3 +78,12 @@
 - Added address displays and directions links to the global footer, About, Experience and Contact pages. The booking selector/API remains environment-configured and was not changed.
 - Updated page metadata and local `BeautySalon` structured data with the confirmed name and postal address only. The Maps search URL is included; no phone, opening hours, coordinates, rating or social profile is asserted.
 - Phone, email, public hours, staff identities, schedule and production domain remain unconfirmed.
+
+## SEO automation and developer credit
+
+- Installed the pinned `k97/skills` `discoverability` skill under `.github/skills/discoverability/`; the upstream scripts, references and MIT license are retained with revision/version provenance.
+- Added a shared route inventory, page/article metadata configuration and typed metadata/schema helpers. Business JSON-LD uses only the owner-confirmed name, postal address and Maps search URL.
+- Added an original text-led local social image, per-route Open Graph/Twitter metadata, canonical URLs when the site origin is configured, and one shared route list for static params and sitemap output.
+- Journal articles remain draft/noindex until approved and are omitted from the indexable sitemap. `/admin` is noindex; `/api/` is disallowed in robots.txt.
+- Added `npm run seo:audit`, `npm run seo:check` and a GitHub Actions workflow for lint/build/production-route SEO checks. The production domain remains unconfigured, so deployment URLs are not invented.
+- Added the exact global footer credit “Made with care by AESTHENIXtech”, linked to `https://aesthenixtech.com`.
