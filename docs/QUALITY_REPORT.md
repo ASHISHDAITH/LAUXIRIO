@@ -85,3 +85,15 @@ Do not represent this concept website as an operating salon until operational bu
 - Production browser checks — 13 public routes, including all three journal detail pages, returned HTTP 200 at all seven requested viewport sizes (91 route/viewport checks); no horizontal overflow was observed.
 - Location checks — the formatted address matched on the homepage footer and on About, Experience and Contact. Every Get Directions link used the owner-provided Google Maps search URL. Rendered `BeautySalon` JSON-LD contained the confirmed name and postal address without an unverified phone, hours, coordinates, rating or social profile.
 - Hero/header checks — the local GLB returned HTTP 200 and the canvas rendered at 360×800, 390×844 and 1440×900. The mobile navigation opened. No uncaught browser page errors were observed; the unconfigured appointment API returned its expected HTTP 503 and the installed Three.js stack logged its existing `Clock` deprecation warning.
+
+## SEO automation and AESTHENIXtech footer credit
+
+- `npm.cmd run lint` — passed.
+- `npm.cmd run build` — passed with TypeScript checks and static page generation, using `http://127.0.0.1:3100` only as a loopback test origin. No production domain is configured.
+- `npm.cmd run seo:audit` and `npm.cmd run seo:check` — both passed against the built production server. The generated `docs/SEO_AUDIT.md` covers 10 configured public routes, all three linked journal drafts, and `/admin`; it reported 0 errors, warnings or recommendations. Canonicals, Open Graph/Twitter URLs and image, local business schema, sitemap and robots were checked against the loopback test origin.
+- Social image check — `/og-image.png` returned HTTP 200 as `image/png` (59,428 bytes).
+- Browser responsive checks — all 13 public routes, including the three journal details, returned HTTP 200 at 360×800, 390×844, 430×932, 768×1024, 1024×768, 1440×900 and 1920×1080 (91 route/viewport checks). No horizontal overflow or H1-count failures were observed.
+- Footer credit — every checked public route displayed exactly one “Made with care by AESTHENIXtech” link with the requested destination and safe new-tab attributes. On all three mobile widths the booking CTA remained visible before the 3D canvas.
+- Homepage screenshot review — the supplied salon concept rendered in the client-side canvas; the existing campaign poster and stock/concept disclosures remained visible.
+- Booking/database writes were not exercised. A standalone browser reload returned HTTP 503 from the existing appointment-options API without salon/database configuration; the booking API and database were not changed. The browser route sweep itself recorded no failed page responses.
+- Search Console, analytics, a verified production origin and real search performance were not available or measured. Journal entries remain draft/noindex until owner approval.

@@ -12,6 +12,7 @@ export const serviceFilters = [
 ] as const;
 
 export type ServiceFilter = (typeof serviceFilters)[number];
+export type JournalPublicationStatus = "draft" | "published";
 
 export const services = [
   {
@@ -109,6 +110,7 @@ export const journalArticles = [
   {
     slug: "a-guide-to-dimensional-colour",
     title: "A guide to dimensional colour",
+    publicationStatus: "draft" as JournalPublicationStatus,
     category: "Colour",
     excerpt:
       "A useful starting point for discussing tone, placement and the upkeep you are comfortable with.",
@@ -132,6 +134,7 @@ export const journalArticles = [
   {
     slug: "make-a-precision-cut-your-own",
     title: "Make a precision cut your own",
+    publicationStatus: "draft" as JournalPublicationStatus,
     category: "Haircuts",
     excerpt:
       "A few prompts to help turn references and everyday preferences into a more personal consultation.",
@@ -155,6 +158,7 @@ export const journalArticles = [
   {
     slug: "a-considered-approach-to-texture",
     title: "A considered approach to texture",
+    publicationStatus: "draft" as JournalPublicationStatus,
     category: "Texture",
     excerpt:
       "How to share the way your hair moves, the finish you enjoy and the routine you want to maintain.",

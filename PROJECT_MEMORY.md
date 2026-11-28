@@ -16,3 +16,6 @@
 - Keep the salon GLB local and routed through `src/proxy.ts`. Preserve reduced-motion, offscreen render suspension, responsive DPR, accessible scene description, and booking/menu actions before the scene on mobile.
 - Read `AGENTS.md` and the installed Next.js docs before framework/API changes.
 - Keep quality claims aligned with actual lint/build/browser/database test evidence in `docs/QUALITY_REPORT.md`.
+- For relevant content, route, media, navigation, metadata, structured-data, sitemap or robots changes, load `.github/skills/discoverability/SKILL.md`, update `src/config/seo.ts` from real shared content, run both SEO audits and lint/build, and refresh `docs/SEO_AUDIT.md`. Do not invent a production origin or index unapproved journal drafts.
+- The SEO route inventory is `src/config/seo-routes.json`; `NEXT_PUBLIC_SITE_URL` is still unconfigured. Search Console/Analytics and external search performance have not been accessed.
+- The shared footer includes the owner-requested “Made with care by AESTHENIXtech” link; preserve its exact visible wording and destination.

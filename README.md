@@ -10,7 +10,7 @@ A luxury, unisex salon website built with Next.js 16, React 19, TypeScript, Tail
 - `/booking` — appointment request with configured live availability
 - `/contact` — owner-confirmed salon address and Google Maps search; phone, email and opening hours remain unavailable
 - `/privacy` — booking data summary
-- `/admin` — token-protected salon request management
+- `/admin` — private, noindex salon request management
 - `/api/appointments` — appointment options, availability and submissions
 - `/api/admin/appointments` — authenticated request management API
 
@@ -39,7 +39,7 @@ Required environment variables:
 
 Optional:
 
-- `NEXT_PUBLIC_SITE_URL` — canonical production origin, set before building for sitemap and metadata URLs
+- `NEXT_PUBLIC_SITE_URL` — actual canonical production origin, set before building for absolute metadata, structured data and sitemap URLs
 - `RESEND_API_KEY`, `SALON_NOTIFICATION_EMAIL`, `EMAIL_FROM` — all three are required to send salon-side email notifications
 
 Example configuration **format only** (do not copy unverified location, staff or opening hours into production):
@@ -90,9 +90,15 @@ npm run build
 npm run start
 npm run db:migrate
 npm run audit:media
+npm run seo:audit
+npm run seo:check
 ```
 
 `npm run audit:media` writes `docs/MEDIA_AUDIT.md`. It exits with code 1 while unverified placeholders, pending rights evidence or structural errors remain; this is an intentional production-readiness gate, not a claim that the current placeholders are licensed or cleared.
+
+The SEO commands inspect a built local site; start it first with `npm run start -- --hostname 127.0.0.1 --port 3100`. They write `docs/SEO_AUDIT.md`. `seo:check` fails on technical errors. Title/description length guidance is reported as a recommendation, and a missing production origin is reported without substituting a made-up domain. GitHub Actions performs lint, build and the same route/schema/sitemap/robots checks on relevant pull requests and pushes to `main`.
+
+The pinned MIT `discoverability` skill is installed at `.github/skills/discoverability/`; its upstream files and revision are recorded in `UPSTREAM.md`. Copilot instructions require it on relevant content and SEO changes. Metadata is maintained in `src/config/seo.ts`; the shared route inventory is `src/config/seo-routes.json`. Draft journal articles remain noindex and out of the sitemap until approved. `NEXT_PUBLIC_SITE_URL` is still not set to a verified production domain.
 
 
 ## Homepage hero update

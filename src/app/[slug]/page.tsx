@@ -10,8 +10,9 @@ import InnerHero from "@/components/InnerHero";
 import { artistProfiles, getJournalReadingTime, journalArticles } from "@/config/content";
 import { media } from "@/config/media";
 import { business } from "@/config/business";
+import { contentRouteSlugs, getPageMetadata } from "@/config/seo";
 
-const slugs = ["about", "services", "gallery", "artists", "experience", "booking", "contact", "journal", "privacy"];
+const slugs = [...contentRouteSlugs];
 
 export const instant = false;
 
@@ -19,36 +20,13 @@ export function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
-export function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Metadata | Promise<Metadata> {
-  return params.then(({ slug }) => {
-    const labels: Record<string, string> = {
-      about: "About the Studio",
-      services: "Services & Treatments",
-      gallery: "Editorial Lookbook",
-      artists: "The Artists",
-      experience: "The Salon Experience",
-      booking: "Book an Appointment",
-      contact: "Contact & Location",
-      journal: "Beauty Journal",
-      privacy: "Privacy",
-    };
-    if (!labels[slug]) return {};
-    const title = `${labels[slug]} | ${business.name}`;
-    const description = `${labels[slug]} at ${business.name}, ${business.address.addressLocality}, ${business.address.addressRegion}.`;
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-    const pageUrl = siteUrl ? new URL(`/${slug}`, siteUrl).toString() : undefined;
-    return {
-      title,
-      description,
-      ...(pageUrl ? { alternates: { canonical: pageUrl } } : {}),
-      openGraph: {
-        title,
-        description,
-        type: "website",
-        ...(pageUrl ? { url: pageUrl } : {}),
-      },
-    };
-  });
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  return getPageMetadata(`/${slug}`);
 }
 
 const pageContent: Record<string, {

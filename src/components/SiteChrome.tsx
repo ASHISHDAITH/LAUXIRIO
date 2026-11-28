@@ -97,6 +97,14 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
             <Link href="/booking">Booking information</Link>
             <Link href="/journal">Journal</Link>
           </div>
+          <a
+            className="developer-credit"
+            href="https://aesthenixtech.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Made with care by AESTHENIXtech
+          </a>
         </div>
       </footer>
     </>
