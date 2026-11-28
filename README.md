@@ -1,6 +1,6 @@
-# Lauxirio
+# Velvet Salon and Spa
 
-A luxury, unisex salon website concept built with Next.js 16, React 19, TypeScript, Tailwind CSS 4 and React Three Fiber. The UI is intentionally transparent where verified business details and licensed campaign assets have not yet been supplied.
+A luxury, unisex salon website built with Next.js 16, React 19, TypeScript, Tailwind CSS 4 and React Three Fiber. Its public identity and Seawoods address are owner-confirmed; other operational details and licensed campaign assets remain pending.
 
 ## Routes
 
@@ -8,7 +8,7 @@ A luxury, unisex salon website concept built with Next.js 16, React 19, TypeScri
 - `/about`, `/services`, `/gallery`, `/artists`, `/experience`, `/journal`
 - `/journal/[slug]` — editorial preview detail with related stories
 - `/booking` — appointment request with configured live availability
-- `/contact` — verified contact details will be added when supplied
+- `/contact` — owner-confirmed salon address and Google Maps search; phone, email and opening hours remain unavailable
 - `/privacy` — booking data summary
 - `/admin` — token-protected salon request management
 - `/api/appointments` — appointment options, availability and submissions
@@ -76,9 +76,11 @@ Email is optional and uses the Resend REST API only when all three email variabl
 
 ## Media and content readiness
 
-Fourteen Pexels images are locally optimized with source and platform-license records, but separate model/property releases and other third-party permissions remain pending review. They are illustrative references only, not LAUXIRIO staff, clients, results, campaign work or actual premises. Eight placements remain unverified placeholders: three artist portraits, two actual-studio images and three lookbook images without a suitable verified candidate. Image metadata and explicit rights evidence/status are centralized in `src/config/media.ts`; page copy remains in `src/config/content.ts`. The source/license register and candidate decisions are in [ASSET_REGISTER.md](./ASSET_REGISTER.md), the photography brief is in [docs/MEDIA_SHOT_LIST.md](./docs/MEDIA_SHOT_LIST.md), and the creative guidance is in [docs/MEDIA_ART_DIRECTION.md](./docs/MEDIA_ART_DIRECTION.md). Run `npm run audit:media` to check local paths, metadata, repeated sources, third-party rights evidence and video configuration; the current report is [docs/MEDIA_AUDIT.md](./docs/MEDIA_AUDIT.md). No LAUXIRIO-owned campaign, staff, client-result, or actual studio media has been supplied, and the optional hero video remains unconfigured. Keep the visible stock disclosures until rights review is complete.
+Fourteen Pexels images are locally optimized with source and platform-license records, but separate model/property releases and other third-party permissions remain pending review. They are illustrative references only, not Velvet Salon and Spa staff, clients, results, campaign work or actual premises. Eight placements remain unverified placeholders: three artist portraits, two actual-studio images and three lookbook images without a suitable verified candidate. Image metadata and explicit rights evidence/status are centralized in `src/config/media.ts`; page copy remains in `src/config/content.ts`. The source/license register and candidate decisions are in [ASSET_REGISTER.md](./ASSET_REGISTER.md), the photography brief is in [docs/MEDIA_SHOT_LIST.md](./docs/MEDIA_SHOT_LIST.md), and the creative guidance is in [docs/MEDIA_ART_DIRECTION.md](./docs/MEDIA_ART_DIRECTION.md). Run `npm run audit:media` to check local paths, metadata, repeated sources, third-party rights evidence and video configuration; the current report is [docs/MEDIA_AUDIT.md](./docs/MEDIA_AUDIT.md). No Velvet Salon and Spa-owned campaign, staff, client-result, or actual studio media has been supplied, and the optional hero video remains unconfigured. Keep the visible stock disclosures until rights review is complete.
 
-Salon address, telephone, email, public hours, staff identities, service durations/prices and production domain were not provided. They are intentionally not invented or emitted as HairSalon structured data. Set verified operational configuration before launch. The repository has no `LICENSE`; choose a license before reusing or distributing its code.
+## Business identity and location
+
+The public business name and formatted postal address are owner-confirmed and centralized in `src/config/business.ts`. The address is Shop No. 4, Krishna Changa Naik Marg, Seawoods West, Sector 44A, Seawoods, Navi Mumbai, Maharashtra 400706, India. “Get Directions” opens a Google Maps search for that address; it is not represented as a verified business-place pin. The configured `BeautySalon` JSON-LD contains only that confirmed name/address and Maps search URL. Telephone, email, opening hours, staff identities, service durations/prices and production domain remain unconfirmed and are not invented. The repository has no `LICENSE`; choose a license before reusing or distributing its code.
 
 ## Commands
 
@@ -95,7 +97,7 @@ npm run audit:media
 
 ## Homepage hero update
 
-The homepage keeps its full-bleed, locally optimized Pexels craft-detail poster and optional hero-video behavior, and places the locally bundled `public/models/salon-colour-session.glb` in the framed hero visual. The GLB is a stylized procedural concept scene, not an actual LAUXIRIO employee, customer, studio or photograph; it has no skeletal rig or embedded animation clips. Motion is limited to subtle camera drift/parallax and minimal ambient dust. The poster remains behind the scene and is visible during loading or when WebGL/model rendering fails. Its visible illustrative-stock disclosure remains in place because separate model/property and other third-party rights review is pending. The 3D scene is client-only, suspends continuous rendering outside the viewport, supports reduced motion, and uses lower DPR/antialiasing on mobile. The responsive hero puts the booking and menu actions before the model on small screens. The philosophy image remains an illustrative Pexels craft detail. Replace the poster only with owner-approved LAUXIRIO campaign photography and keep its current rights status accurate.
+The homepage keeps its full-bleed, locally optimized Pexels craft-detail poster and optional hero-video behavior, and places the locally bundled `public/models/salon-colour-session.glb` in the framed hero visual. The GLB is a stylized procedural concept scene, not an actual Velvet Salon and Spa employee, customer, studio or photograph; it has no skeletal rig or embedded animation clips. Motion is limited to subtle camera drift/parallax and minimal ambient dust. The poster remains behind the scene and is visible during loading or when WebGL/model rendering fails. Its visible illustrative-stock disclosure remains in place because separate model/property and other third-party rights review is pending. The 3D scene is client-only, suspends continuous rendering outside the viewport, supports reduced motion, and uses lower DPR/antialiasing on mobile. The responsive hero puts the booking and menu actions before the model on small screens. The philosophy image remains an illustrative Pexels craft detail. Replace the poster only with owner-approved Velvet Salon and Spa campaign photography and keep its current rights status accurate.
 
 ## Phase 2 content and experience
 
@@ -103,4 +105,4 @@ The services, lookbook, artist profiles and journal use shared data/configuratio
 
 ## Hero campaign video (optional)
 
-The homepage hero supports an optional silent MP4 or WebM campaign loop. Keep `NEXT_PUBLIC_LAUXIRIO_HERO_VIDEO_SRC` unset to use the poster image only. For setup, recommended export settings, reduced-motion behavior and licensing records, see [docs/HERO_MEDIA.md](./docs/HERO_MEDIA.md). The video must be owned by Lauxirio or cleared for commercial website use; do not publish stock previews or watermarked footage.
+The homepage hero supports an optional silent MP4 or WebM campaign loop. Keep `NEXT_PUBLIC_LAUXIRIO_HERO_VIDEO_SRC` unset to use the poster image only. For setup, recommended export settings, reduced-motion behavior and licensing records, see [docs/HERO_MEDIA.md](./docs/HERO_MEDIA.md). The video must be owned by Velvet Salon and Spa or cleared for commercial website use; do not publish stock previews or watermarked footage.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { business } from "@/config/business";
 
 export default function Preloader() {
   const [visible, setVisible] = useState(true);
@@ -13,7 +14,7 @@ export default function Preloader() {
   if (!visible) return null;
   return (
     <div className="preloader" aria-hidden="true">
-      <span>Lauxirio</span>
+      <span>{business.name}</span>
       <i />
     </div>
   );

@@ -12,7 +12,8 @@
 - `/api/appointments` reads salon configuration, calculates available start times using configured service durations, and accepts validated pending requests.
 - `/api/admin/appointments` exposes a bearer-token-protected list/status API. `/admin` is a small internal console; staff must enter the token each page session.
 - Optional Resend notification runs after persistence. Notification failure does not roll back a valid pending appointment; it is returned and logged without logging customer information.
-- `NEXT_PUBLIC_SITE_URL` controls production metadata base, sitemap URLs and robots sitemap reference. No local-business schema is emitted until verified details exist.
+- `src/config/business.ts` is the canonical source for the owner-confirmed public name and address. The Google Maps action is a search URL, not a verified place pin.
+- `NEXT_PUBLIC_SITE_URL` controls production metadata base, canonical/Open Graph URLs, sitemap URLs and the robots sitemap reference. Local business JSON-LD includes only configured verified business and address details.
 - `SALON_TIME_ZONE` controls salon-local date validation and time display; no server or visitor timezone is silently assumed.
 
 ## Appointment data flow
@@ -33,6 +34,6 @@ PostgreSQL is provider-neutral; no database host has been selected. Admin token 
 
 ## Deliberate content boundaries
 
-Address, contact methods, schedule, stylist names, service prices and production URL are not asserted in code as real facts. Locations, stylists and weekly opening slots are supplied by server-only environment configuration. The site exposes no salon schema without verified facts.
+The business name and Seawoods postal address are owner-confirmed in `src/config/business.ts`. Telephone, email, public hours, schedule, stylist names, service prices and production URL remain unverified. Booking locations, stylists and weekly opening slots are supplied by server-only environment configuration.
 
 Current staff portraits, studio photos and lookbook images are marked illustrative placeholders. Editorial pages do not claim publication dates or expert credentials until supplied and approved. Service cards use only IDs supported by the existing booking configuration; the booking API and PostgreSQL workflow are not changed by the Phase 2 UI work.

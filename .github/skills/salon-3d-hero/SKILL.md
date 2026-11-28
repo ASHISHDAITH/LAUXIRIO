@@ -25,7 +25,7 @@
 ## Accessibility and disclosure
 
 - Keep all meaningful hero copy and actions as regular DOM text, not canvas content.
-- Give the scene a screen-reader description that explicitly calls it a stylized concept, not an actual LAUXIRIO employee, customer, studio or photograph.
+- Give the scene a screen-reader description that explicitly calls it a stylized concept, not an actual Velvet Salon and Spa employee, customer, studio or photograph.
 - Preserve the visible pending-rights disclosure for the Pexels campaign poster. Do not label the GLB as actual salon photography or client work.
 
 ## Verification

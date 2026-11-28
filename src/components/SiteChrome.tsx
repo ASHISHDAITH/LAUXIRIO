@@ -3,6 +3,7 @@
 import { ArrowRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { business } from "@/config/business";
 
 const links = [
   ["About", "/about"],
@@ -38,7 +39,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   return (
     <>
       <header className={scrolled ? "nav-wrap scrolled" : "nav-wrap"}>
-        <Link className="brand" href="/" aria-label="Lauxirio home">LAUXIRIO</Link>
+        <Link className="brand" href="/" aria-label={`${business.name} home`}>{business.name}</Link>
         <nav id="primary-navigation" className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Main navigation">
           {links.map(([label, href]) => (
             <Link key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</Link>
@@ -64,12 +65,20 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       <footer id="contact">
         <div className="footer-main">
           <div>
-            <Link className="brand footer-brand" href="/">LAUXIRIO</Link>
+            <Link className="brand footer-brand" href="/">{business.name}</Link>
             <p>Beauty, considered.</p>
           </div>
           <div className="footer-column">
             <p>Studio</p>
-            <span>Location details will be published after verification.</span>
+            <address>{business.address.formatted}</address>
+            <a
+              href={business.googleMapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Get directions to ${business.name}; opens a Google Maps address search`}
+            >
+              Get Directions
+            </a>
           </div>
           <div className="footer-column">
             <p>Appointments</p>
@@ -82,7 +91,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© 2026 Lauxirio</span>
+          <span>© 2026 {business.name}</span>
           <div>
             <Link href="/privacy">Privacy</Link>
             <Link href="/booking">Booking information</Link>
