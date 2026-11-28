@@ -1,6 +1,6 @@
 # SEO audit report
 
-Generated: 2026-11-28T21:12:02.426Z
+Generated: 2026-11-28T23:41:27.169Z
 Routes checked: 14 (10 configured public routes, 3 linked journal articles, and the private admin route)
 Production origin: Not supplied; local test origin used: http://127.0.0.1:3100
 Audit server: http://127.0.0.1:3100
