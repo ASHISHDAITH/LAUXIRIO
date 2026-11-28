@@ -1,0 +1,56 @@
+# Brand entity facts — Velvet Salon and Spa
+
+This file is the public-fact reference for SEO/AEO/GEO work. The canonical code source is `src/config/business.ts`.
+
+## Confirmed by the business owner
+
+- Public business name: **Velvet Salon and Spa**
+- Full postal address: **Shop No. 4, Krishna Changa Naik Marg, Seawoods West, Sector 44A, Seawoods, Navi Mumbai, Maharashtra 400706, India**
+- Address locality field in code: Seawoods, Navi Mumbai
+- Region: Maharashtra
+- Postal code: 400706
+- Country code: IN
+- Google Maps URL: owner-provided address-search URL in `src/config/business.ts`
+
+The Maps URL is a search query for the supplied address. It is not a verified Google Maps place pin or verified Place ID.
+
+## Website configuration
+
+- Repository: https://github.com/ASHISHDAITH/LAUXIRIO
+- Production website origin: **not yet confirmed/configured**. Do not infer it from the GitHub repository or preview deployment.
+- Canonical and absolute social URLs are intentionally omitted until `NEXT_PUBLIC_SITE_URL` is set to the verified production origin.
+
+## Not supplied or not verified
+
+- Public telephone number.
+- Public email address.
+- Opening hours.
+- Verified Google Business Profile URL/Place ID.
+- Geographic coordinates.
+- Official social profile URLs.
+- Founding date.
+- Owner/founder/staff identities.
+- Staff biographies or qualifications.
+- Awards or certifications.
+- Customer count, ratings or reviews.
+- Service prices and appointment durations.
+
+Do not add these details to copy, JSON-LD, maps embeds, outreach messages or agent context until confirmed by the owner.
+
+## Verified on-site service catalog
+
+The current site configuration contains six service IDs:
+- `signature-cut` — Signature cut
+- `dimensional-colour` — Dimensional colour
+- `hair-scalp-ritual` — Hair & scalp ritual
+- `grooming-ritual` — Grooming ritual
+- `bridal-beauty` — Bridal & occasion beauty
+- `consultation` — Personal consultation
+
+These are the website's configured catalog entries. Public availability, service duration and price still require operational confirmation.
+
+## Media/reputation context
+
+- The 3D salon scene is a stylized concept, not actual staff, customer, premises or photographic evidence.
+- Pexels assets remain subject to their recorded third-party rights review; do not present them as verified client work.
+- Genuine review data, citations and independent mentions have not been provided.

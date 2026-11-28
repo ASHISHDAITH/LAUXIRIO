@@ -1,0 +1,225 @@
+{
+  "name": "Velvet Salon and Spa Modern Search Cluster",
+  "version": 1,
+  "framework": "SEO + AEO + GEO + AIO + SXO",
+  "internalChecklistOnly": true,
+  "components": [
+    {
+      "id": 1,
+      "system": "SEO",
+      "name": "Technical health",
+      "description": "HTTP status, server-rendered HTML, crawlability, indexability, canonical, sitemap, robots, redirects and broken resources.",
+      "automation": "Automated"
+    },
+    {
+      "id": 2,
+      "system": "SEO",
+      "name": "On-page basics",
+      "description": "Unique title/description, headings, image alt, internal links, Open Graph and Twitter metadata.",
+      "automation": "Automated"
+    },
+    {
+      "id": 3,
+      "system": "SEO",
+      "name": "Topic coverage",
+      "description": "Verified topic map tied to existing service and content data; no thin or invented pages.",
+      "automation": "Semi-automated"
+    },
+    {
+      "id": 4,
+      "system": "SEO",
+      "name": "Clear brand facts",
+      "description": "One confirmed source of truth for the business name and address.",
+      "automation": "Automated"
+    },
+    {
+      "id": 5,
+      "system": "SEO",
+      "name": "Backlinks & mentions",
+      "description": "Earned, relevant third-party links and mentions with source evidence.",
+      "automation": "External evidence / owner"
+    },
+    {
+      "id": 6,
+      "system": "SEO",
+      "name": "Local SEO",
+      "description": "NAP consistency, local schema, Maps/GBP and local directory accuracy.",
+      "automation": "Semi-automated / owner"
+    },
+    {
+      "id": 7,
+      "system": "AEO",
+      "name": "Featured snippets",
+      "description": "Useful answer, list and table structure; actual snippet placement measured separately.",
+      "automation": "Semi-automated"
+    },
+    {
+      "id": 8,
+      "system": "AEO",
+      "name": "Answer-first pages",
+      "description": "Direct, self-contained answers supported by the business facts.",
+      "automation": "Semi-automated"
+    },
+    {
+      "id": 9,
+      "system": "AEO",
+      "name": "Questions by persona and stage",
+      "description": "Real or clearly labelled hypothesis prompts across awareness, consideration and decision.",
+      "automation": "Semi-automated"
+    },
+    {
+      "id": 10,
+      "system": "AEO",
+      "name": "Voice answers",
+      "description": "Conversational wording and concise, readable responses.",
+      "automation": "Semi-automated"
+    },
+    {
+      "id": 11,
+      "system": "AEO",
+      "name": "FAQ sections",
+      "description": "Genuine customer questions with accurate answers; no invented FAQ facts.",
+      "automation": "Semi-automated"
+    },
+    {
+      "id": 12,
+      "system": "AEO",
+      "name": "People Also Ask",
+      "description": "PAA/search-question research supported by live SERP or Search Console evidence.",
+      "automation": "External evidence / owner"
+    },
+    {
+      "id": 13,
+      "system": "GEO",
+      "name": "AI citations",
+      "description": "Observed citations in real answer-engine responses with saved evidence.",
+      "automation": "External measurement"
+    },
+    {
+      "id": 14,
+      "system": "GEO",
+      "name": "Trusted website mentions",
+      "description": "Published independent sources mentioning the business.",
+      "automation": "External evidence / owner"
+    },
+    {
+      "id": 15,
+      "system": "GEO",
+      "name": "Reviews",
+      "description": "Genuine customer reviews and verified platform records.",
+      "automation": "External evidence / owner"
+    },
+    {
+      "id": 16,
+      "system": "GEO",
+      "name": "Reddit and YouTube",
+      "description": "Authentic participation and useful videos with affiliation disclosed.",
+      "automation": "External evidence / owner"
+    },
+    {
+      "id": 17,
+      "system": "GEO",
+      "name": "Same brand facts everywhere",
+      "description": "Website source-of-truth plus verified reconciliation of third-party profiles.",
+      "automation": "Semi-automated / owner"
+    },
+    {
+      "id": 18,
+      "system": "GEO",
+      "name": "Recommendation tracking",
+      "description": "Dated prompt/engine tests with captured response and citation evidence.",
+      "automation": "External measurement"
+    },
+    {
+      "id": 19,
+      "system": "AIO",
+      "name": "Crawler access",
+      "description": "robots policy and available CDN/WAF/live crawler checks.",
+      "automation": "Semi-automated"
+    },
+    {
+      "id": 20,
+      "system": "AIO",
+      "name": "Text AI can read",
+      "description": "Important copy in server-rendered semantic HTML, not only canvas or client UI.",
+      "automation": "Automated"
+    },
+    {
+      "id": 21,
+      "system": "AIO",
+      "name": "Structured data",
+      "description": "Valid JSON-LD synchronized with visible, confirmed business facts.",
+      "automation": "Automated"
+    },
+    {
+      "id": 22,
+      "system": "AIO",
+      "name": "Google AI Overviews",
+      "description": "Google search fundamentals implemented; actual appearances measured separately.",
+      "automation": "Semi-automated / external"
+    },
+    {
+      "id": 23,
+      "system": "AIO",
+      "name": "Google AI Mode",
+      "description": "Crawlable, useful content and accurate entity facts; actual appearance measured separately.",
+      "automation": "Semi-automated / external"
+    },
+    {
+      "id": 24,
+      "system": "AIO",
+      "name": "AI search analytics",
+      "description": "Authorized AI referral/search analytics or actual crawl logs.",
+      "automation": "External measurement / owner"
+    },
+    {
+      "id": 25,
+      "system": "SXO",
+      "name": "Intent match",
+      "description": "Search intent maps to the page and task that answers it.",
+      "automation": "Semi-automated"
+    },
+    {
+      "id": 26,
+      "system": "SXO",
+      "name": "Fast mobile pages",
+      "description": "Responsive checks plus lab and real-user performance evidence.",
+      "automation": "Semi-automated / external"
+    },
+    {
+      "id": 27,
+      "system": "SXO",
+      "name": "Conversion",
+      "description": "Clear, accessible booking and contact journey with truthful pending/confirmed states.",
+      "automation": "Automated / semi-automated"
+    },
+    {
+      "id": 28,
+      "system": "SXO",
+      "name": "Scannable content",
+      "description": "Readable headings, short sections, lists and semantic structure.",
+      "automation": "Semi-automated"
+    },
+    {
+      "id": 29,
+      "system": "SXO",
+      "name": "Proof near the button",
+      "description": "Only genuine reviews, credentials, owned work and verified business facts.",
+      "automation": "External evidence / owner"
+    },
+    {
+      "id": 30,
+      "system": "SXO",
+      "name": "Return visits",
+      "description": "Useful published aftercare/editorial and approved repeat-visit pathways.",
+      "automation": "Semi-automated / owner"
+    },
+    {
+      "id": 31,
+      "system": "SXO",
+      "name": "Works for AI agents (AX)",
+      "description": "Semantic links/forms, accessible controls and safe public information.",
+      "automation": "Automated / semi-automated"
+    }
+  ]
+}

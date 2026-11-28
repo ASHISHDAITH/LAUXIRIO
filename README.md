@@ -112,3 +112,16 @@ The services, lookbook, artist profiles and journal use shared data/configuratio
 ## Hero campaign video (optional)
 
 The homepage hero supports an optional silent MP4 or WebM campaign loop. Keep `NEXT_PUBLIC_LAUXIRIO_HERO_VIDEO_SRC` unset to use the poster image only. For setup, recommended export settings, reduced-motion behavior and licensing records, see [docs/HERO_MEDIA.md](./docs/HERO_MEDIA.md). The video must be owned by Velvet Salon and Spa or cleared for commercial website use; do not publish stock previews or watermarked footage.
+
+## Modern Search Cluster
+
+The five-system internal framework (SEO, AEO, GEO, AIO and SXO) has a 31-component register in `src/config/modern-search-cluster.json`. Copilot guidance loads the project master skill for relevant changes. Selected MIT AEO Toolkit skills and attribution are kept under `.github/skills/`.
+
+```powershell
+npm run search:cluster
+npm run search:cluster:strict
+```
+
+The first command generates `docs/MODERN_SEARCH_CLUSTER_AUDIT.md` and JSON. The strict command fails only for concrete technical FAIL results. OWNER ACTION and NOT MEASURED statuses are expected until real business/account evidence is available. GitHub Actions runs these checks on relevant PRs/pushes, weekly and manually, and uploads the reports as an artifact.
+
+Read `docs/MODERN_SEARCH_CLUSTER.md` for the 31 components, `docs/AI_VISIBILITY_TRACKING.md` for evidence capture, `docs/LOCAL_SEO_CHECKLIST.md` for owner actions and `docs/SEARCH_PERFORMANCE_SETUP.md` for optional Search Console/Bing setup. This is an internal engineering checklist, not a search ranking score; external citations and search performance are not fabricated.

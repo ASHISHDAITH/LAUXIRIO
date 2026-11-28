@@ -97,3 +97,12 @@ Do not represent this concept website as an operating salon until operational bu
 - Homepage screenshot review — the supplied salon concept rendered in the client-side canvas; the existing campaign poster and stock/concept disclosures remained visible.
 - Booking/database writes were not exercised. A standalone browser reload returned HTTP 503 from the existing appointment-options API without salon/database configuration; the booking API and database were not changed. The browser route sweep itself recorded no failed page responses.
 - Search Console, analytics, a verified production origin and real search performance were not available or measured. Journal entries remain draft/noindex until owner approval.
+
+## Modern Search Cluster implementation (PR #8)
+
+- Added a machine-readable register containing all 31 components across SEO, AEO, GEO, AIO and SXO.
+- Added the project master Copilot skill and selected MIT Agent Skills from `jstanx/aeo-toolkit`, pinned at `d76492eb9eb8dee414f41bfdb2a8ac7e23d80437`, preserving shared references, scripts, templates, MIT licence and provenance.
+- Added `scripts/modern-search-cluster-audit.mjs`, npm commands `search:cluster` and `search:cluster:strict`, and documentation for brand facts, topic hypotheses, owner local SEO actions, AI prompt evidence and search performance setup.
+- Extended Copilot repository instructions and GitHub Actions for impact-based cluster audits, weekly/manual checks and report artifact upload.
+- Validation status for this PR must be taken from the actual PR checks and generated workflow artifact. No local machine build/browser test is claimed by this documentation update.
+- External AI citations/recommendations, third-party mentions, reviews, Google Business Profile verification, Search Console, backlinks and field Core Web Vitals remain OWNER ACTION or NOT MEASURED until evidence exists.

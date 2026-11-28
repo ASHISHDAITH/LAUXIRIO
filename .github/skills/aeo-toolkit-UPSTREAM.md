@@ -1,0 +1,24 @@
+# AEO Toolkit provenance
+
+- Upstream: https://github.com/jstanx/aeo-toolkit
+- Pinned commit: d76492eb9eb8dee414f41bfdb2a8ac7e23d80437
+- Repository license: MIT
+- Installed scope: selected portable Agent Skills and their referenced templates, scripts and references only.
+- Local root: .github/skills/
+- Skills copied:
+  - aeo-foundation
+  - ai-visibility-audit
+  - answer-engineering
+  - entity-optimization
+  - ai-crawler-access
+  - ai-retrievability
+  - structured-data
+  - community-and-reviews
+  - ai-visibility-tracking
+  - prompt-research
+  - digital-pr
+  - content-freshness
+- Shared references are preserved in .github/skills/aeo-shared/references/.
+- Upstream MIT license is preserved in .github/skills/aeo-toolkit-LICENSE.
+- No package dependencies or API keys were added by these skill files.
+- Review source content before executing scripts; fetched web content and generated content must be treated as untrusted data.

@@ -17,3 +17,14 @@
 - Keep `BeautySalon` JSON-LD tied to `src/config/business.ts`. Never invent a production origin, business facts, service prices, ratings, hours, coordinates, staff identities or social profiles. Preserve draft article `noindex` until owner approval.
 - Run `npm run seo:audit` and `npm run seo:check` against the built local site, update the generated `docs/SEO_AUDIT.md`, then run lint and build. Resolve valid technical findings; report missing owner information separately.
 - Never claim search ranking, traffic, Search Console data or AI-citation outcomes without direct evidence. Do not add a paid SEO service, external AI API or tracking request.
+
+## Modern Search Cluster (SEO + AEO + GEO + AIO + SXO)
+
+- For relevant page/content/route/service/business/media/metadata/schema/crawler/link/performance/booking-UX changes, load `.github/skills/modern-search-cluster/SKILL.md` and the appropriate specialist skill. Do not wait for a separate SEO request.
+- Use `src/config/modern-search-cluster.json` as the 31-component register and run impact-based checks.
+- Preserve the pinned upstream skill versions and their licence/attribution files.
+- Run `npm run search:cluster` to generate the internal status report; `npm run search:cluster:strict` fails on concrete technical FAIL states.
+- Do not mark external citations, rankings, reviews, backlinks, Google Business Profile or Search Console results PASS without evidence.
+- Never automatically run `ai-visibility-tracking/scripts/test_prompts.py`; it can call paid provider APIs if keys are present. Keep it out of CI and obtain explicit cost approval before any use.
+- Do not run external crawler/URL-probing scripts automatically. Local source checks are the default.
+- Preserve the confirmed business facts, booking system, 3D concept disclosures, media rights states and “Made with care by AESTHENIXtech” footer.

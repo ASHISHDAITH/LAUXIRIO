@@ -10,7 +10,9 @@
     "seo:audit": "node scripts/seo-audit.mjs",
     "seo:check": "node scripts/seo-audit.mjs --strict",
     "audit:media": "node scripts/audit-media.mjs",
-    "db:migrate": "node --env-file-if-exists=.env scripts/migrate.mjs"
+    "db:migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
+    "search:cluster": "node scripts/modern-search-cluster-audit.mjs",
+    "search:cluster:strict": "node scripts/modern-search-cluster-audit.mjs --strict"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",

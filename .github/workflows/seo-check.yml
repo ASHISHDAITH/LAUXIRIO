@@ -7,7 +7,16 @@ on:
       - "src/config/**"
       - "src/lib/seo.ts"
       - "scripts/seo-*.mjs"
-      - ".github/skills/discoverability/**"
+      - ".github/skills/**"
+      - ".github/references/**"
+      - "src/config/modern-search-cluster.json"
+      - "docs/MODERN_SEARCH_CLUSTER*"
+      - "docs/AI_VISIBILITY*"
+      - "docs/LOCAL_SEO_CHECKLIST.md"
+      - "docs/SEARCH_TOPIC_MAP.md"
+      - "docs/BRAND_ENTITY_FACTS.md"
+      - "scripts/modern-search-cluster-audit.mjs"
+      - ".github/copilot-instructions.md"
       - ".github/workflows/seo-check.yml"
       - "package.json"
       - "package-lock.json"
@@ -21,12 +30,23 @@ on:
       - "src/config/**"
       - "src/lib/seo.ts"
       - "scripts/seo-*.mjs"
-      - ".github/skills/discoverability/**"
+      - ".github/skills/**"
+      - ".github/references/**"
+      - "src/config/modern-search-cluster.json"
+      - "docs/MODERN_SEARCH_CLUSTER*"
+      - "docs/AI_VISIBILITY*"
+      - "docs/LOCAL_SEO_CHECKLIST.md"
+      - "docs/SEARCH_TOPIC_MAP.md"
+      - "docs/BRAND_ENTITY_FACTS.md"
+      - "scripts/modern-search-cluster-audit.mjs"
+      - ".github/copilot-instructions.md"
       - ".github/workflows/seo-check.yml"
       - "package.json"
       - "package-lock.json"
       - "next.config.*"
       - "public/**"
+  schedule:
+    - cron: "17 2 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -43,7 +63,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run lint
@@ -67,3 +87,15 @@ jobs:
           fi
           npm run seo:audit -- --base-url http://127.0.0.1:3100 --origin http://127.0.0.1:3100
           npm run seo:check -- --base-url http://127.0.0.1:3100 --origin http://127.0.0.1:3100
+          npm run search:cluster
+          npm run search:cluster:strict
+      - name: Upload search readiness reports
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: modern-search-cluster-${{ github.run_number }}
+          path: |
+            docs/SEO_AUDIT.md
+            docs/MODERN_SEARCH_CLUSTER_AUDIT.md
+            docs/MODERN_SEARCH_CLUSTER_AUDIT.json
+          if-no-files-found: warn
