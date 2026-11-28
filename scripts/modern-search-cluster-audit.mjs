@@ -25,7 +25,7 @@ if (!Array.isArray(registry.components) || registry.components.length !== 31) {
 
 const [
   business, seoConfig, seoLib, seoAudit, home, content, booking, siteChrome,
-  topicMap, promptsCsv
+  answerEngineering, topicMap, promptsCsv
 ] = await Promise.all([
   read("src/config/business.ts"),
   read("src/config/seo.ts"),
@@ -35,6 +35,7 @@ const [
   read("src/config/content.ts"),
   read("src/components/BookingForm.tsx"),
   read("src/components/SiteChrome.tsx"),
+  read(".github/skills/answer-engineering/SKILL.md"),
   read("docs/SEARCH_TOPIC_MAP.md"),
   read("docs/AI_VISIBILITY_PROMPTS.csv")
 ]);
