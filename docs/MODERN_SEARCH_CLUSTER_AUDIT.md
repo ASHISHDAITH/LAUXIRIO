@@ -1,6 +1,6 @@
 # Modern Search Cluster audit
 
-Generated: 2026-11-28T23:41:33.339Z
+Generated: 2026-11-28T23:57:10.818Z
 Scope: repository-level implementation and local evidence only. This is an internal readiness checklist, not a search-engine score.
 
 ## Summary
@@ -21,7 +21,7 @@ Scope: repository-level implementation and local evidence only. This is an inter
 | 1 | SEO | Technical health | **PARTIAL** | Automated | SEO route audit, SEO workflow, robots, sitemap and route manifest are present. | Keep route/status/redirect and broken-resource audits in the SEO workflow. |
 | 2 | SEO | On-page basics | **PARTIAL** | Automated | Shared Next.js metadata helper and rendered metadata audit are present. | Keep titles, descriptions, canonicals, Open Graph, Twitter and alt checks in sync. |
 | 3 | SEO | Topic coverage | **PARTIAL** | Semi-automated | Topic map exists; search-demand volumes still require real data. | Validate topic priorities with Search Console and customer questions; avoid thin location pages. |
-| 4 | SEO | Clear brand facts | **PASS** | Automated | Exact owner-confirmed business name and full address are centralized in business.ts. | Keep one source of truth and never invent phone, hours, prices or coordinates. |
+| 4 | SEO | Clear brand facts | **PASS** | Automated | A business name and formatted address are configured in src/config/business.ts. | Keep one source of truth and never invent phone, hours, prices or coordinates. |
 | 5 | SEO | Backlinks & mentions | **OWNER ACTION** | External evidence / owner | No independently verified backlink/mention dataset is connected. | Earn relevant local/industry mentions; record each published URL and date. Do not buy links. |
 | 6 | SEO | Local SEO | **PARTIAL** | Semi-automated / owner | Confirmed NAP, BeautySalon schema and Maps address-search link exist; Google Business Profile ownership and exact Place pin are unverified. | Owner: verify/claim the exact Google Business Profile and reconcile directories. |
 | 7 | AEO | Featured snippets | **PARTIAL** | Semi-automated | Answer-engineering guidance is installed; no live featured-snippet appearance has been observed. | Structure useful answers and measure actual snippet appearances separately. |

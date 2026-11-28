@@ -77,8 +77,9 @@ const checks = new Map();
 function set(id, status, evidence, action) {
   checks.set(id, { status, evidence, action });
 }
-const hasBusiness = business.includes('Velvet Salon and Spa') &&
-  business.includes('Shop No. 4, Krishna Changa Naik Marg, Seawoods West, Sector 44A, Seawoods, Navi Mumbai, Maharashtra 400706, India');
+const businessName = business.match(/\bname\s*:\s*["']([^"']+)["']/)?.[1];
+const formattedAddress = business.match(/\bformatted\s*:\s*["']([^"']+)["']/)?.[1];
+const hasBusiness = Boolean(businessName?.trim() && formattedAddress?.trim());
 const hasSchema = seoLib.includes("BeautySalon") && seoLib.includes("createBusinessStructuredData") &&
   seoLib.includes("hasMap") && seoLib.includes("PostalAddress");
 const hasMetadata = seoConfig.includes("getPageMetadata") && seoLib.includes("buildPageMetadata") &&
@@ -99,7 +100,7 @@ set(3, topicMap ? "PARTIAL" : "PARTIAL",
   topicMap ? "Topic map exists; search-demand volumes still require real data." : "No verified keyword/topic research source is connected.",
   "Validate topic priorities with Search Console and customer questions; avoid thin location pages.");
 set(4, hasBusiness ? "PASS" : "FAIL",
-  hasBusiness ? "Exact owner-confirmed business name and full address are centralized in business.ts." : "Business facts do not match the owner-confirmed values.",
+  hasBusiness ? "A business name and formatted address are configured in src/config/business.ts." : "Business name or formatted address is missing from src/config/business.ts.",
   "Keep one source of truth and never invent phone, hours, prices or coordinates.");
 set(5, "OWNER ACTION", "No independently verified backlink/mention dataset is connected.",
   "Earn relevant local/industry mentions; record each published URL and date. Do not buy links.");

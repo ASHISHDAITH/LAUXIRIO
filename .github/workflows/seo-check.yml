@@ -3,18 +3,12 @@ name: SEO checks
 on:
   pull_request:
     paths:
-      - "src/app/**"
-      - "src/config/**"
-      - "src/lib/seo.ts"
+      - "src/**"
       - "scripts/seo-*.mjs"
       - ".github/skills/**"
       - ".github/references/**"
-      - "src/config/modern-search-cluster.json"
-      - "docs/MODERN_SEARCH_CLUSTER*"
-      - "docs/AI_VISIBILITY*"
-      - "docs/LOCAL_SEO_CHECKLIST.md"
-      - "docs/SEARCH_TOPIC_MAP.md"
-      - "docs/BRAND_ENTITY_FACTS.md"
+      - "docs/**"
+      - "aeo-foundation.md"
       - "scripts/modern-search-cluster-audit.mjs"
       - ".github/copilot-instructions.md"
       - ".github/workflows/seo-check.yml"
@@ -26,18 +20,12 @@ on:
     branches:
       - main
     paths:
-      - "src/app/**"
-      - "src/config/**"
-      - "src/lib/seo.ts"
+      - "src/**"
       - "scripts/seo-*.mjs"
       - ".github/skills/**"
       - ".github/references/**"
-      - "src/config/modern-search-cluster.json"
-      - "docs/MODERN_SEARCH_CLUSTER*"
-      - "docs/AI_VISIBILITY*"
-      - "docs/LOCAL_SEO_CHECKLIST.md"
-      - "docs/SEARCH_TOPIC_MAP.md"
-      - "docs/BRAND_ENTITY_FACTS.md"
+      - "docs/**"
+      - "aeo-foundation.md"
       - "scripts/modern-search-cluster-audit.mjs"
       - ".github/copilot-instructions.md"
       - ".github/workflows/seo-check.yml"
