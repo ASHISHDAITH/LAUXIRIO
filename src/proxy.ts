@@ -24,7 +24,7 @@ export function proxy(request: NextRequest) {
     pathname.startsWith("/journal/") ||
     pathname.startsWith("/api/") ||
     pathname.startsWith("/_next/") ||
-    /\.(?:avif|gif|ico|jpe?g|mp4|otf|png|svg|ttf|webm|webp|woff2?)$/i.test(pathname)
+    /\.(?:avif|gif|glb|ico|jpe?g|mp4|otf|png|svg|ttf|webm|webp|woff2?)$/i.test(pathname)
   ) {
     return NextResponse.next();
   }

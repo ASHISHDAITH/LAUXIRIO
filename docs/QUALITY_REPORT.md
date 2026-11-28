@@ -12,7 +12,7 @@
 - Phase 2 route smoke test — `/`, all content routes, and all three `/journal/[slug]` pages returned 200. Journal draft pages are marked noindex until owner approval.
 - Responsive browser check — `/`, `/services`, `/gallery`, `/artists` and `/journal` had no horizontal overflow at 360, 390, 430, 768, 1024, 1440 and 1920 CSS-pixel viewport widths.
 - Interaction checks — service and lookbook filters update the visible results; lightbox arrow keys advance, Escape closes and restores focus; mobile navigation opens, Escape closes and restores focus.
-- Media check — all eight lookbook images loaded through Next Image in the browser. The references remain unverified placeholders; loading success is not a license or endorsement check.
+- Phase 2 media check — all eight lookbook images loaded through Next Image in the browser. They were unverified placeholders at that time; loading success is not a license or endorsement check.
 - Database concurrency, duration-overlap and confirmation tests — not run; they require a configured PostgreSQL instance.
 - Production email delivery — not run; it requires a verified Resend sender and credentials.
 
@@ -27,16 +27,49 @@
 - Journal articles are draft previews, without publication dates or expert credentials, pending owner review.
 - No application license has been selected.
 
-## Phase 3 media audit
+## Phase 3 baseline media audit
 
-- `npm.cmd run audit:media` — ran successfully and generated `docs/MEDIA_AUDIT.md`; it exits with code 1 by design because production blockers remain.
-- Audit result: 22 image placement entries; 0 approved assets; 22 unverified placeholders; creator, source page, license record and acquisition date missing for all 22 entries; 6 repeated remote source images; 0 broken local media paths; hero video not configured.
+- The Phase 3 baseline audit found 22 image placement entries, 0 approved assets, 22 unverified placeholders, 6 repeated remote source images, 0 broken local media paths and no configured hero video.
 - Alt descriptions and declared image dimensions exist for all current entries. This audit checks declared dimensions and local file existence; it does not inspect intrinsic pixels, remote availability, visual crops, actual license terms or video playback.
-- No asset purchase, download, video activation, or changes to booking APIs/forms were made.
 - `npm.cmd run lint` — passed after the Phase 3 audit implementation.
 - `npm.cmd run build` — passed with TypeScript checks and static page generation after the Phase 3 media-config changes.
 - The audit's missing-video-path check was exercised with a temporary environment override and correctly reported a missing local file; the environment was restored and the generated report rerun.
 - No Phase 3 browser visual QA was run because no approved media/video was added and no UI behavior changed. The previous responsive, image-loading and reduced-motion checks above are from the existing implementation, not evidence that future campaign files have been verified.
+
+## Phase 4 media update
+
+- Seven Pexels images were converted to local WebP files; the remaining placements are intentionally unverified placeholders and no hero video is configured.
+- `npm.cmd run audit:media` — regenerated `docs/MEDIA_AUDIT.md`; it exits with code 1 because 7 assets await third-party rights review and 15 unverified placeholders remain. The audit found 0 approved assets, 7 source/platform-license URL records, 0 structural errors, 0 broken local files, 3 repeated remote sources and no configured hero video.
+- `npm.cmd run lint` — passed.
+- `npm.cmd run build` — passed with TypeScript checks and static page generation.
+- Responsive browser checks at 1440×900, 768×1024 and 390×844 — all seven local WebP images loaded at each size, the stock disclosure was visible, and none of the viewports had horizontal overflow. The desktop and mobile hero layouts were also reviewed by screenshot.
+- The homepage availability request returned the expected HTTP 503 because salon/database configuration is not present; booking APIs and forms were not changed.
+- No production photography, model/property release records, or hero video were supplied; the Pexels images remain pending rights review, illustrative only, and must not be presented as LAUXIRIO work.
+
+## Phase 4B free-source editorial media
+
+- Reviewed 14 original Pexels asset pages and inspected the photographs; selected seven and rejected seven for visible faces, branding, saturated colour, visual mismatch or redundant photoshoot. Source pages, creators, original dimensions, placements and decisions are recorded in `ASSET_REGISTER.md`.
+- Added seven optimized local WebP references. Together with the original seven, all 14 remain `licensed-review-pending`; no separate model/property releases or other third-party rights evidence were verified.
+- `npm.cmd run audit:media` regenerated `docs/MEDIA_AUDIT.md` and exited 1 as intended: 0 approved, 14 pending rights review, 14 missing third-party rights evidence, 8 placeholders, 0 structural errors, 0 broken local files, 0 repeated image sources and no campaign video.
+- `npm.cmd run lint` — passed.
+- `npm.cmd run build` — passed with TypeScript checks and static page generation after the final disclosure styling update.
+- Production browser checks — `/`, `/services`, `/gallery`, `/artists`, `/experience`, `/journal` and all three journal detail routes returned HTTP 200 at all seven requested viewport sizes (63 route/viewport checks); no horizontal overflow was observed.
+- Image check — all 56 rendered image instances across those nine routes loaded; no broken image paths were observed. Layout-shift observers recorded 0 shifts on the homepage, lookbook and a journal detail page during image loading.
+- Interaction checks — service filter and lookbook filter update results; the lightbox advances with ArrowRight, closes with Escape and restores focus. Stock disclosures are visible at 10px on image overlays and 12px for inline disclosures at mobile and desktop sizes.
+- The site has no `/studio` route; its existing studio page is `/experience`, which was checked instead. The `/booking` page returned HTTP 200; `/api/appointments` returned the expected HTTP 503 because database/salon configuration is not available in this environment. Booking code was not changed.
+- Artist portraits and actual studio imagery remain owner-provided requirements; three lookbook placements, campaign media and the optional hero video remain unresolved. No stock is represented as LAUXIRIO staff, premises or verified client work.
+
+## Supplied 3D salon hero
+
+- `npm.cmd run lint` — passed.
+- `npm.cmd run build` — passed with TypeScript checks and static page generation.
+- Production HTTP checks — `/` returned 200; `/models/salon-colour-session.glb` returned 200 as `model/gltf-binary`, 304,384 bytes.
+- Browser checks at 1920×1080, 1440×900, 1024×768, 768×1024, 430×932, 390×844 and 360×800 — the GLB loaded, no horizontal overflow or heading/scene collision was observed, and both required hero links remained `#booking` and `#services`. On all mobile sizes the booking and menu actions preceded the scene.
+- Interaction checks — the booking and menu links navigated to `#booking` and `#services`. With reduced motion emulated, the scene still loaded and the hero entrance animation was disabled.
+- Fallback checks — with WebGL context creation disabled, the campaign poster loaded, no canvas/model request was made, and the accessible status reported WebGL unavailability. With a deliberately invalid GLB response, the poster remained loaded, the scene status reported the load failure, and no uncaught browser page error occurred.
+- Screenshot review — desktop hero at 1280×900 and mobile hero at 390×844. The mobile layout keeps the headline and both actions above the framed concept scene.
+- The main browser pass had no uncaught page errors, failed requests or failed GLB/texture requests. It did log the expected HTTP 503 from the unconfigured appointment API; booking/database configuration was intentionally not changed. The scene runtime also emitted a Three.js `Clock` deprecation warning from the installed rendering stack.
+- The GLB is stylized, contains no textures, rig or animation clips, and its forearm/brush meshes are not animated. The Pexels poster remains illustrative stock with third-party rights pending.
 
 ## Launch gate
 
