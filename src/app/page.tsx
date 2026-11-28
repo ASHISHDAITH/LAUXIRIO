@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { GalleryExplorer, ServiceExplorer } from "@/components/InteractiveSections";
 import Preloader from "@/components/Preloader";
 import HeroCampaignMedia from "@/components/HeroCampaignMedia";
+import HeroScene from "@/components/HeroScene";
 import { artistProfiles } from "@/config/content";
 import { media } from "@/config/media";
 
@@ -35,20 +36,18 @@ export default function Home() {
             </div>
             <p className="hero-stock-disclosure">Pexels stock · not LAUXIRIO campaign work</p>
           </div>
-          <div className="hero-visual" aria-hidden="true">
+          <div className="hero-visual">
             <div className="hero-visual-frame">
-              <Image
-                src={media.hero.inset.src}
-                alt=""
-                fill
-                loading="eager"
-                sizes="(max-width: 700px) 72vw, (max-width: 1100px) 48vw, 38vw"
-                quality={88}
-              />
+              <HeroScene />
               <div className="hero-visual-shade" />
-              <span className="hero-visual-label">PEXELS STOCK DETAIL</span>
+              <span className="hero-visual-label">A STYLIZED 3D CONCEPT</span>
             </div>
-            <span className="hero-visual-caption">NOT LAUXIRIO WORK</span>
+            <span className="hero-visual-caption">NOT ACTUAL LAUXIRIO PEOPLE OR PREMISES</span>
+            <p className="sr-only">
+              A stylized 3D concept scene depicting a client in a salon chair with
+              a stylist. It is not an actual LAUXIRIO employee, customer, studio,
+              or photograph.
+            </p>
           </div>
           <div className="hero-bottomline">
             <div className="hero-bottom-note"><span>01</span><span>Considered craft</span></div>

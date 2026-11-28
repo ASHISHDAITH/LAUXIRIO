@@ -62,3 +62,11 @@
 - The audit now records missing third-party rights evidence and detects repeated local as well as remote source files. The expected non-zero exit remains while rights reviews and placeholders are outstanding.
 - Eight placements remain unverified: three artist portraits, two actual-studio images and three lookbook images for which a suitable candidate was not verified. The optional campaign video remains disabled.
 - Owner still needs to supply genuine campaign, team, client-result and studio photography, plus relevant rights/release evidence; see `docs/MEDIA_SHOT_LIST.md`.
+
+## 3D editorial hero
+
+- Integrated the supplied local `salon-colour-session.glb` into the existing Next.js homepage hero in place of its secondary static image. The Pexels hero poster remains behind the transparent canvas as its loading and failure fallback; the optional campaign video behavior is unchanged.
+- Added client-only loading/error states, model bounds centering, restrained warm lighting, subtle camera drift/parallax, minimal ambient particles, offscreen render suspension, reduced-motion handling and lower mobile DPR/antialiasing.
+- The supplied 304,384-byte GLB is a stylized concept with no image textures, skeletal rig or embedded animation clips. Its forearm/brush geometry lacks animation-safe pivots, so those parts are not animated. The visual is disclosed as a concept, not actual LAUXIRIO staff, clients, premises or photography.
+- Mobile layout stacks the eyebrow, headline, existing copy and both hero actions before a separately framed scene. Hero anchors and the booking workflow remain unchanged.
+- Browser verification and build/lint outcomes for this integration are recorded in `docs/QUALITY_REPORT.md` after running the checks.

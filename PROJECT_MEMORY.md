@@ -12,5 +12,7 @@
 - Keep generic artist roles only until identities and biographies are confirmed; journal drafts must not imply publication dates or expert credentials.
 - Service UI must continue using the six IDs in `src/lib/booking-config.ts`; do not change booking/backend behavior without a separate request.
 - New public route prefixes must be allowed explicitly by `src/proxy.ts`; `/journal/*` is enabled for generated article previews.
+- The homepage retains the Pexels campaign poster/video fallback and uses the local `public/models/salon-colour-session.glb` as a stylized concept, not actual LAUXIRIO staff, customers, premises or photography. The model has no rig or animation clips; do not animate its origin-pivot forearm/brush meshes.
+- Keep the salon GLB local and routed through `src/proxy.ts`. Preserve reduced-motion, offscreen render suspension, responsive DPR, accessible scene description, and booking/menu actions before the scene on mobile.
 - Read `AGENTS.md` and the installed Next.js docs before framework/API changes.
 - Keep quality claims aligned with actual lint/build/browser/database test evidence in `docs/QUALITY_REPORT.md`.

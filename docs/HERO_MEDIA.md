@@ -4,7 +4,13 @@
 
 The homepage hero always renders its still-image poster. A video is optional and is enabled only when `NEXT_PUBLIC_LAUXIRIO_HERO_VIDEO_SRC` is configured. The video is muted, loops inline and fades in only after playback starts. If playback fails, the still image remains. It does not attempt autoplay when the visitor requests reduced motion or the browser reports data saver / 2G.
 
-The prioritized poster is `/media/hero/hero-stylist-detail.webp`, a locally optimized Pexels craft-detail image with a recorded platform-license URL. Separate model/property and third-party rights review is pending, so a visible notice identifies it as illustrative stock, not LAUXIRIO campaign work. The image is not an actual salon or client result. The responsive image request is sized to the viewport; when a separately composed mobile campaign crop is supplied, document and integrate it without removing the desktop poster or still fallback. There is currently no LAUXIRIO-owned mobile image or fully cleared campaign video.
+The prioritized poster is `/media/hero/hero-stylist-detail.webp`, a locally optimized Pexels craft-detail image with a recorded platform-license URL. Separate model/property and third-party rights review is pending, so a visible notice identifies it as illustrative stock, not LAUXIRIO campaign work. The image is not an actual salon or client result.
+
+The framed secondary hero visual is the local GLB at `/models/salon-colour-session.glb`. Keep the full-bleed poster beneath the transparent scene as the loading and WebGL/model-error fallback. The GLB is a stylized procedural concept with PBR materials, no image textures, no skeletal rig and no embedded animation clips; its individual arm/brush meshes have no animation-safe pivots. Do not describe the scene as an actual LAUXIRIO employee, customer, studio or photograph. Only subtle camera parallax/drift and minimal ambient dust are used.
+
+The WebGL client island uses viewport suspension, reduced-motion handling and a lower DPR/antialias setting on small screens. On mobile, keep both hero links before the scene and use a separately sized/framed scene rather than compressing the desktop layout. An accessible description remains in the document outside the canvas. No gzip/decompression is used, so no additional model extension handling is needed beyond allowing `.glb` through `src/proxy.ts`.
+
+The hero inset image record remains in `src/config/media.ts` for provenance/history but is no longer rendered on the homepage. There is currently no LAUXIRIO-owned mobile image or fully cleared campaign video.
 
 ## Enable a licensed campaign video
 

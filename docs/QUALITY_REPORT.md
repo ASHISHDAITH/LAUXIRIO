@@ -59,6 +59,18 @@
 - The site has no `/studio` route; its existing studio page is `/experience`, which was checked instead. The `/booking` page returned HTTP 200; `/api/appointments` returned the expected HTTP 503 because database/salon configuration is not available in this environment. Booking code was not changed.
 - Artist portraits and actual studio imagery remain owner-provided requirements; three lookbook placements, campaign media and the optional hero video remain unresolved. No stock is represented as LAUXIRIO staff, premises or verified client work.
 
+## Supplied 3D salon hero
+
+- `npm.cmd run lint` — passed.
+- `npm.cmd run build` — passed with TypeScript checks and static page generation.
+- Production HTTP checks — `/` returned 200; `/models/salon-colour-session.glb` returned 200 as `model/gltf-binary`, 304,384 bytes.
+- Browser checks at 1920×1080, 1440×900, 1024×768, 768×1024, 430×932, 390×844 and 360×800 — the GLB loaded, no horizontal overflow or heading/scene collision was observed, and both required hero links remained `#booking` and `#services`. On all mobile sizes the booking and menu actions preceded the scene.
+- Interaction checks — the booking and menu links navigated to `#booking` and `#services`. With reduced motion emulated, the scene still loaded and the hero entrance animation was disabled.
+- Fallback checks — with WebGL context creation disabled, the campaign poster loaded, no canvas/model request was made, and the accessible status reported WebGL unavailability. With a deliberately invalid GLB response, the poster remained loaded, the scene status reported the load failure, and no uncaught browser page error occurred.
+- Screenshot review — desktop hero at 1280×900 and mobile hero at 390×844. The mobile layout keeps the headline and both actions above the framed concept scene.
+- The main browser pass had no uncaught page errors, failed requests or failed GLB/texture requests. It did log the expected HTTP 503 from the unconfigured appointment API; booking/database configuration was intentionally not changed. The scene runtime also emitted a Three.js `Clock` deprecation warning from the installed rendering stack.
+- The GLB is stylized, contains no textures, rig or animation clips, and its forearm/brush meshes are not animated. The Pexels poster remains illustrative stock with third-party rights pending.
+
 ## Launch gate
 
 Do not represent this concept website as an operating salon until operational business facts, approved media, database/security operations, legal privacy terms, email sender and production URL are configured and verified.
