@@ -70,3 +70,11 @@
 - The supplied 304,384-byte GLB is a stylized concept with no image textures, skeletal rig or embedded animation clips. Its forearm/brush geometry lacks animation-safe pivots, so those parts are not animated. The visual is disclosed as a concept, not actual LAUXIRIO staff, clients, premises or photography.
 - Mobile layout stacks the eyebrow, headline, existing copy and both hero actions before a separately framed scene. Hero anchors and the booking workflow remain unchanged.
 - Browser verification and build/lint outcomes for this integration are recorded in `docs/QUALITY_REPORT.md` after running the checks.
+
+## Velvet Salon and Spa identity
+
+- Updated customer-facing name, accessible brand labels and media disclosures to Velvet Salon and Spa while retaining the LAUXIRIO repository and technical identifiers.
+- Centralized the owner-confirmed address in `src/config/business.ts`; the displayed Maps action is a search constructed from that address, not a verified exact place pin.
+- Added address displays and directions links to the global footer, About, Experience and Contact pages. The booking selector/API remains environment-configured and was not changed.
+- Updated page metadata and local `BeautySalon` structured data with the confirmed name and postal address only. The Maps search URL is included; no phone, opening hours, coordinates, rating or social profile is asserted.
+- Phone, email, public hours, staff identities, schedule and production domain remain unconfirmed.

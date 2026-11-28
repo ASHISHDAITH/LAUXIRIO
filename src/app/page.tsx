@@ -9,6 +9,7 @@ import HeroCampaignMedia from "@/components/HeroCampaignMedia";
 import HeroScene from "@/components/HeroScene";
 import { artistProfiles } from "@/config/content";
 import { media } from "@/config/media";
+import { business } from "@/config/business";
 
 export default function Home() {
   return (
@@ -34,7 +35,7 @@ export default function Home() {
               <a className="primary-button" href="#booking">Reserve your experience <ArrowRight size={15} /></a>
               <a className="text-link" href="#services">Discover the menu <ArrowDown size={14} /></a>
             </div>
-            <p className="hero-stock-disclosure">Pexels stock · not LAUXIRIO campaign work</p>
+            <p className="hero-stock-disclosure">Pexels stock · not {business.name} campaign work</p>
           </div>
           <div className="hero-visual">
             <div className="hero-visual-frame">
@@ -42,24 +43,24 @@ export default function Home() {
               <div className="hero-visual-shade" />
               <span className="hero-visual-label">A STYLIZED 3D CONCEPT</span>
             </div>
-            <span className="hero-visual-caption">NOT ACTUAL LAUXIRIO PEOPLE OR PREMISES</span>
+            <span className="hero-visual-caption">NOT ACTUAL STAFF, CLIENTS OR PREMISES</span>
             <p className="sr-only">
               A stylized 3D concept scene depicting a client in a salon chair with
-              a stylist. It is not an actual LAUXIRIO employee, customer, studio,
-              or photograph.
+              a stylist. It is not an actual {business.name} employee, customer,
+              studio, or photograph.
             </p>
           </div>
           <div className="hero-bottomline">
             <div className="hero-bottom-note"><span>01</span><span>Considered craft</span></div>
             <div className="hero-bottom-center">CUT · COLOUR · FORM · FINISH</div>
-            <a className="scroll-cue" href="#story" aria-label="Discover the Lauxirio philosophy"><span>Scroll to explore</span><ArrowDown size={15} /></a>
+            <a className="scroll-cue" href="#story" aria-label={`Discover the ${business.name} philosophy`}><span>Scroll to explore</span><ArrowDown size={15} /></a>
           </div>
         </section>
 
         <section className="story section" id="story">
           <div className="story-index">01 / Philosophy</div>
           <div className="story-heading">
-            <p className="eyebrow">The Lauxirio philosophy</p>
+            <p className="eyebrow">The {business.name} philosophy</p>
             <h2>Not a trend.<br /><em>A point of view.</em></h2>
           </div>
           <div className="story-image">
@@ -69,11 +70,11 @@ export default function Home() {
               fill
               sizes="(max-width: 700px) 82vw, 45vw"
             />
-            <span className="image-disclosure">Pexels stock · not LAUXIRIO work</span>
+            <span className="image-disclosure">Pexels stock · not Velvet Salon and Spa work</span>
           </div>
           <div className="story-copy">
             <p className="lead">We believe beauty is most powerful when it feels unmistakably yours.</p>
-            <p>Lauxirio brings together exacting technique, intuitive artistry and genuine care. Every cut, color and ritual begins with listening.</p>
+            <p>{business.name} brings together exacting technique, intuitive artistry and genuine care. Every cut, color and ritual begins with listening.</p>
             <a className="text-link dark-link" href="#experts">Meet our artists <ArrowRight size={15} /></a>
           </div>
         </section>
@@ -111,8 +112,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="standard" aria-label="The Lauxirio standard">
-          <div className="standard-heading"><p className="eyebrow">The Lauxirio standard</p><h2>Care, in<br /><em>every detail.</em></h2></div>
+        <section className="standard" aria-label={`The ${business.name} standard`}>
+          <div className="standard-heading"><p className="eyebrow">The {business.name} standard</p><h2>Care, in<br /><em>every detail.</em></h2></div>
           <div className="standard-grid">
             <article><span>01</span><h3>Listen first</h3><p>Each appointment begins with your hair, routine and the way you want to feel.</p></article>
             <article><span>02</span><h3>Design precisely</h3><p>Cut, colour and finishing are considered as one coherent, wearable result.</p></article>
@@ -132,7 +133,7 @@ export default function Home() {
         <section className="booking section" id="booking">
           <div className="booking-intro">
             <p className="eyebrow">Appointment</p><h2>Make time<br />for <em>yourself.</em></h2>
-            <p>Share a few details and begin your Lauxirio experience. We’ll use them to prepare for your visit.</p>
+            <p>Share a few details and begin your {business.name} experience. We’ll use them to prepare for your visit.</p>
             <div className="booking-details">
               <span>Times follow the configured studio timezone.</span>
               <span>Requests remain pending until confirmed by the studio.</span>

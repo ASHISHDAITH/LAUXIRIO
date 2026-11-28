@@ -14,6 +14,7 @@ import {
   isValidFutureDate,
   services,
 } from "@/lib/booking-config";
+import { business } from "@/config/business";
 import { getPool } from "@/lib/database";
 
 const requestSchema = z.object({
@@ -121,7 +122,7 @@ async function notifySalon(appointment: z.infer<typeof requestSchema>) {
       body: JSON.stringify({
         from,
         to: [to],
-        subject: "New Lauxirio appointment request",
+        subject: `New ${business.name} appointment request`,
         text: [
           `Name: ${appointment.name}`,
           `Email: ${appointment.email}`,

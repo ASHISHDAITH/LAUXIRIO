@@ -9,6 +9,7 @@ import { GalleryExplorer as GallerySection, ServiceExplorer } from "@/components
 import InnerHero from "@/components/InnerHero";
 import { artistProfiles, getJournalReadingTime, journalArticles } from "@/config/content";
 import { media } from "@/config/media";
+import { business } from "@/config/business";
 
 const slugs = ["about", "services", "gallery", "artists", "experience", "booking", "contact", "journal", "privacy"];
 
@@ -32,9 +33,20 @@ export function generateMetadata({ params }: { params: Promise<{ slug: string }>
       privacy: "Privacy",
     };
     if (!labels[slug]) return {};
+    const title = `${labels[slug]} | ${business.name}`;
+    const description = `${labels[slug]} at ${business.name}, ${business.address.addressLocality}, ${business.address.addressRegion}.`;
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+    const pageUrl = siteUrl ? new URL(`/${slug}`, siteUrl).toString() : undefined;
     return {
-      title: `${labels[slug]} | Lauxirio`,
-      description: `${labels[slug]} at Lauxirio. Verified business details and approved campaign assets will be added when supplied.`,
+      title,
+      description,
+      ...(pageUrl ? { alternates: { canonical: pageUrl } } : {}),
+      openGraph: {
+        title,
+        description,
+        type: "website",
+        ...(pageUrl ? { url: pageUrl } : {}),
+      },
     };
   });
 }
@@ -48,34 +60,33 @@ const pageContent: Record<string, {
   about: {
     eyebrow: "The studio",
     title: "Beauty, without excess.",
-    copy: "Lauxirio is a developing salon concept: inclusive, artist-led and attentive to the person in the chair.",
+    copy: "Velvet Salon and Spa is attentive to the person in the chair, with an experience shaped around individual style and personal care.",
     sections: [
       ["Our philosophy", "We balance technical discipline with individual interpretation, creating work that feels expressive rather than manufactured."],
       ["Our promise", "Every appointment begins with listening, continues with honest guidance and ends with care you can maintain."],
     ],
   },
   experience: {
-    eyebrow: "Inside Lauxirio",
+    eyebrow: "Inside Velvet Salon and Spa",
     title: "A space for considered ritual.",
     copy: "The studio experience is being shaped around calm hospitality, considered design and personal attention.",
     sections: [
       ["Arrival", "A composed welcome establishes time, intention and the direction of the appointment."],
-      ["The studio", "Studio facilities and accessibility information will be added after the location is confirmed."],
+      ["The studio", "Studio facilities and accessibility information will be added after they are confirmed."],
       ["The finish", "A final review makes the result wearable, understood and genuinely yours."],
     ],
   },
   contact: {
     eyebrow: "Contact",
     title: "Start a conversation.",
-    copy: "Verified location, telephone, email and opening details have not yet been provided. They will be published here once confirmed.",
+    copy: "Visit Velvet Salon and Spa at the owner-confirmed Seawoods address below. Telephone, email and opening details have not been provided.",
     sections: [
-      ["Before launch", "Add the real business address and contact information to the site configuration."],
       ["Appointments", "Appointment requests depend on confirmed salon locations, artists, opening slots and database configuration."],
     ],
   },
   privacy: {
     eyebrow: "Legal",
-    title: "Privacy at Lauxirio.",
+    title: "Privacy at Velvet Salon and Spa.",
     copy: "Appointment and enquiry information is limited to the details needed to handle the salon request.",
     sections: [
       ["Information", "The booking form collects a name, contact details, appointment preference and optional notes."],
@@ -152,7 +163,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
             Artist identities, biographies, qualifications and availability will be published after they are confirmed.
           </p>
           <p className="media-disclosure">
-            Current role labels and portraits are illustrative placeholders, not representations of confirmed Lauxirio staff.
+            Current role labels and portraits are illustrative placeholders, not representations of confirmed Velvet Salon and Spa staff.
           </p>
           <div className="artist-directory">
             {artistProfiles.map((artist) => (
@@ -188,7 +199,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
           <article className="journal-featured">
             <Link className="journal-featured-image" href={`/journal/${featuredArticle.slug}`} aria-label={`Read preview: ${featuredArticle.title}`}>
               <Image src={featuredArticle.image.src} alt={featuredArticle.image.alt} fill sizes="(max-width: 800px) 90vw, 55vw" />
-              <span className="image-disclosure">Illustrative stock · not LAUXIRIO work</span>
+              <span className="image-disclosure">Illustrative stock · not Velvet Salon and Spa work</span>
             </Link>
             <div className="journal-featured-copy">
               <p>{featuredArticle.category} · Featured preview</p>
@@ -203,7 +214,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
               <article key={article.slug}>
                 <Link className="journal-card-image" href={`/journal/${article.slug}`} aria-label={`Read preview: ${article.title}`}>
                   <Image src={article.image.src} alt={article.image.alt} fill sizes="(max-width: 700px) 90vw, 33vw" />
-                  <span className="image-disclosure">Illustrative stock · not LAUXIRIO work</span>
+                  <span className="image-disclosure">Illustrative stock · not Velvet Salon and Spa work</span>
                 </Link>
                 <p>{article.category} · Preview</p>
                 <h2>{article.title}</h2>
@@ -245,13 +256,29 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
               <p className="eyebrow">Studio concept</p>
               <h2>{slug === "about" ? <>A considered point <em>of view.</em></> : <>A space taking <em>shape.</em></>}</h2>
               <p>
-                These images are visual references only. The actual studio, facilities, location and accessibility details are not yet confirmed.
+                These images are visual references only and do not depict the actual Velvet Salon and Spa interior. Facilities and accessibility details are pending confirmation.
               </p>
             </div>
             <div className="studio-editorial-image">
               <Image src={media.studio.detail.src} alt={media.studio.detail.alt} fill sizes="(max-width: 700px) 90vw, 45vw" />
               <span className="image-disclosure">Illustrative concept image</span>
             </div>
+          </div>
+        )}
+        {(slug === "about" || slug === "experience" || slug === "contact") && (
+          <div className="business-location">
+            <p className="eyebrow">Visit Velvet Salon and Spa</p>
+            <address>{business.address.formatted}</address>
+            <a
+              className="text-link dark-link"
+              href={business.googleMapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Get directions to ${business.name}; opens a Google Maps address search`}
+            >
+              Get Directions <ArrowRight size={14} />
+            </a>
+            <p className="business-location-note">Opens a Google Maps search for this address.</p>
           </div>
         )}
         {slug === "contact" && (

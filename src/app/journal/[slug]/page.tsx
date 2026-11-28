@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import InnerHero from "@/components/InnerHero";
 import { getJournalReadingTime, journalArticles } from "@/config/content";
+import { business } from "@/config/business";
 
 export const instant = false;
 
@@ -20,9 +21,20 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = journalArticles.find((item) => item.slug === slug);
   if (!article) return {};
+  const pageUrl = process.env.NEXT_PUBLIC_SITE_URL
+    ? new URL(`/journal/${article.slug}`, process.env.NEXT_PUBLIC_SITE_URL).toString()
+    : undefined;
+  const title = `${article.title} | ${business.name} Journal`;
   return {
-    title: `${article.title} | Lauxirio Journal`,
+    title,
     description: article.excerpt,
+    ...(pageUrl ? { alternates: { canonical: pageUrl } } : {}),
+    openGraph: {
+      title,
+      description: article.excerpt,
+      type: "article",
+      ...(pageUrl ? { url: pageUrl } : {}),
+    },
     robots: { index: false, follow: false },
   };
 }
@@ -53,7 +65,7 @@ export default async function JournalArticlePage({
         </p>
         <figure className="article-image">
           <Image src={article.image.src} alt={article.image.alt} fill sizes="(max-width: 700px) 90vw, 72vw" />
-          <figcaption>Illustrative stock image · Not verified LAUXIRIO work</figcaption>
+          <figcaption>Illustrative stock image · Not verified Velvet Salon and Spa work</figcaption>
         </figure>
         <p className="article-lead">{article.excerpt}</p>
         <div className="article-body">
@@ -77,7 +89,7 @@ export default async function JournalArticlePage({
             <article key={related.slug}>
               <Link className="journal-card-image" href={`/journal/${related.slug}`} aria-label={`Read preview: ${related.title}`}>
                 <Image src={related.image.src} alt={related.image.alt} fill sizes="(max-width: 700px) 90vw, 33vw" />
-                <span className="image-disclosure">Illustrative stock · not LAUXIRIO work</span>
+                <span className="image-disclosure">Illustrative stock · not Velvet Salon and Spa work</span>
               </Link>
               <p>{related.category} · Preview</p>
               <h2>{related.title}</h2>

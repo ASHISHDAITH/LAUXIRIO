@@ -74,3 +74,14 @@
 ## Launch gate
 
 Do not represent this concept website as an operating salon until operational business facts, approved media, database/security operations, legal privacy terms, email sender and production URL are configured and verified.
+
+## Velvet Salon and Spa identity update
+
+- The site uses the owner-confirmed public name and postal address from `src/config/business.ts`; the Maps action is an address search and is not described as an exact verified place pin.
+- Address displays, metadata and local-business structured data use the same centralized data. No phone, public hours, coordinates, review ratings or social accounts were added.
+- Booking form, API, database schema, service IDs, and request-confirmation behavior were not changed.
+- `npm.cmd run lint` — passed.
+- `npm.cmd run build` — passed, including TypeScript checks and static page generation.
+- Production browser checks — 13 public routes, including all three journal detail pages, returned HTTP 200 at all seven requested viewport sizes (91 route/viewport checks); no horizontal overflow was observed.
+- Location checks — the formatted address matched on the homepage footer and on About, Experience and Contact. Every Get Directions link used the owner-provided Google Maps search URL. Rendered `BeautySalon` JSON-LD contained the confirmed name and postal address without an unverified phone, hours, coordinates, rating or social profile.
+- Hero/header checks — the local GLB returned HTTP 200 and the canvas rendered at 360×800, 390×844 and 1440×900. The mobile navigation opened. No uncaught browser page errors were observed; the unconfigured appointment API returned its expected HTTP 503 and the installed Three.js stack logged its existing `Clock` deprecation warning.
