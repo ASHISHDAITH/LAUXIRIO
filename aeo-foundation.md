@@ -1,0 +1,101 @@
+# AEO foundation — Velvet Salon and Spa
+
+_Last updated: 2026-11-29_
+
+> Sources: owner-confirmed business details in `src/config/business.ts`; configured service list in `src/config/content.ts`; local SEO facts in `docs/BRAND_ENTITY_FACTS.md`; seed prompts in `docs/AI_VISIBILITY_PROMPTS.csv`. This file is an AEO context summary, not an independent claim of ranking, reputation or customer research.
+
+## One-liner
+
+Velvet Salon and Spa is a unisex salon in Seawoods, Navi Mumbai, with a configured menu covering haircuts, styling, colour, hair and scalp care, grooming, and bridal/occasion beauty.
+
+## Brand entity
+
+- **Official name:** Velvet Salon and Spa (owner confirmed).
+- **Category:** Unisex salon and beauty/grooming business, based on the current website and service configuration.
+- **Address:** Shop No. 4, Krishna Changa Naik Marg, Seawoods West, Sector 44A, Seawoods, Navi Mumbai, Maharashtra 400706, India (owner confirmed).
+- **Maps:** The configured URL is an address-search URL. It is not a verified Maps place pin or Place ID.
+- **Founded / owner / key people:** Not supplied or verified.
+- **Canonical website origin:** Not confirmed/configured. Do not infer the production website domain from the repository or a preview deployment.
+- **Canonical social/review profiles:** None supplied or verified.
+
+## Offering
+
+The site's current service configuration contains:
+
+- Signature cut (`signature-cut`).
+- Dimensional colour (`dimensional-colour`).
+- Hair & scalp ritual (`hair-scalp-ritual`).
+- Grooming ritual (`grooming-ritual`).
+- Bridal & occasion beauty (`bridal-beauty`).
+- Personal consultation (`consultation`).
+
+Descriptions, scope and service IDs are in `src/config/content.ts` and the booking configuration. Public pricing, durations, availability, product brands and detailed inclusions are not confirmed. An appointment request remains pending until the salon confirms it.
+
+## Audience & personas
+
+The following are **(assumption)** hypotheses based on configured services and locality, not measured customer segments:
+
+- Local residents/visitors comparing salons in Seawoods and nearby Navi Mumbai.
+- Customers planning a haircut or styling consultation.
+- Customers considering colour and asking about maintenance.
+- Customers interested in hair/scalp care or grooming.
+- Bridal/occasion customers planning a consultation.
+
+Actual segment sizes, age groups, gender mix, booking frequency and customer language are unknown. Do not state demographic or customer research claims without evidence.
+
+## Target prompts
+
+`docs/AI_VISIBILITY_PROMPTS.csv` contains 18 initial prompts across awareness, consideration and decision stages. They are labelled as hypotheses, not observed customer questions or live search demand. Replace/prioritize them only when customer conversations, Search Console or live search evidence is collected.
+
+Examples include finding a unisex salon in Seawoods, checking the confirmed address, preparing for a haircut or colour consultation, and understanding how an appointment request is confirmed.
+
+## Competitor / alternative set
+
+- **Direct competitors:** Not researched or verified.
+- **Indirect / status quo:** Not researched or verified.
+- **Comparison points:** Do not claim superiority, awards, service quality, prices or customer preference without evidence. A future comparison should use verified service scope, real pricing, location, hours and genuine customer reviews.
+
+## Positioning & differentiators
+
+- **Current website positioning:** Consultation-led hair, beauty and personal style, expressed through the site's editorial copy.
+- **Verified differentiator:** No unique or exclusive mechanism has been independently established.
+- **Proof points:** No owner-provided client results, confirmed artist biographies, verified reviews, press mentions or original research currently substantiate superiority claims.
+- Do not use terms such as “best”, “number one”, “award-winning” or “most recommended” without independent proof.
+
+## Authority assets
+
+- **Original data/research:** None supplied.
+- **Named experts/authors:** None verified.
+- **Third-party coverage/press:** No verified mentions recorded.
+- **Reviews:** No review-platform records supplied or connected.
+- **Media:** Existing Pexels assets have platform/source records but remain pending third-party rights review; placeholders remain unverified. The 3D GLB is a stylized concept, not real salon staff, clients, work or premises.
+
+## Current AI-visibility baseline
+
+**Not measured as of 2026-11-29.** No verified ChatGPT, Perplexity, Gemini, Claude or Google AI Overviews response/citation baseline is recorded. Do not infer presence or absence from the installed skills. Capture dated responses and source URLs in `docs/AI_VISIBILITY_TRACKER.csv`.
+
+## Voice & boundaries
+
+- Keep copy clear, warm, restrained and premium-editorial, consistent with the existing website.
+- Describe only configured/verified services and the confirmed address.
+- Do not invent phone/email, hours, prices, durations, staff, qualifications, reviews, ratings, awards, customer numbers, outcomes or product partnerships.
+- Do not make medical, dermatological or therapeutic claims about scalp/hair treatments.
+- Do not describe stock images or the 3D concept as actual customer results, employees or premises.
+- Never state an appointment is booked/confirmed unless the existing booking backend confirms it.
+
+## Technical context
+
+- **Platform:** Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4.
+- **Rendering:** Server Components by default; client components for navigation, booking, filters and WebGL scene.
+- **CMS:** No external CMS configured; page/service content is maintained in repository configuration.
+- **Crawler policy:** `src/app/robots.ts` permits general root crawling and disallows internal `/api/` paths. Actual CDN/WAF behavior and verified AI-crawler fetch access are unknown.
+- **Structured data:** `BeautySalon` JSON-LD is generated from `src/config/business.ts`; only confirmed facts should be included.
+- **Search audit:** `npm run seo:audit`, `npm run seo:check`, `npm run search:cluster` and `npm run search:cluster:strict` provide local checks.
+- **External analytics:** Search Console, Bing Webmaster Tools and AI referral analytics are not connected.
+
+## Assumptions to verify
+
+- (assumption) Local customers search using “salon in Seawoods” and service-specific phrasing. Validate with Search Console/customer questions.
+- (assumption) The salon serves customers across nearby Navi Mumbai localities. Do not name specific service areas until the owner confirms them.
+- (assumption) Consultation-led language reflects actual salon operations. Confirm the staff process before making stronger claims.
+- The exact Google Maps place pin, website production origin, official social accounts, phone/email, hours, prices, service durations, staff, reviews and competitor set remain unverified.

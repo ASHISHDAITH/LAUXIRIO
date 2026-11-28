@@ -28,3 +28,5 @@
 - Never automatically run `ai-visibility-tracking/scripts/test_prompts.py`; it can call paid provider APIs if keys are present. Keep it out of CI and obtain explicit cost approval before any use.
 - Do not run external crawler/URL-probing scripts automatically. Local source checks are the default.
 - Preserve the confirmed business facts, booking system, 3D concept disclosures, media rights states and “Made with care by AESTHENIXtech” footer.
+
+- Keep the root `aeo-foundation.md` current whenever verified business facts, offering, audience hypotheses, positioning, prompt evidence or technical context changes. Reference `docs/BRAND_ENTITY_FACTS.md` and `src/config/business.ts`; never invent missing brand details.

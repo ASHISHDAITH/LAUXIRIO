@@ -125,3 +125,6 @@ npm run search:cluster:strict
 The first command generates `docs/MODERN_SEARCH_CLUSTER_AUDIT.md` and JSON. The strict command fails only for concrete technical FAIL results. OWNER ACTION and NOT MEASURED statuses are expected until real business/account evidence is available. GitHub Actions runs these checks on relevant PRs/pushes, weekly and manually, and uploads the reports as an artifact.
 
 Read `docs/MODERN_SEARCH_CLUSTER.md` for the 31 components, `docs/AI_VISIBILITY_TRACKING.md` for evidence capture, `docs/LOCAL_SEO_CHECKLIST.md` for owner actions and `docs/SEARCH_PERFORMANCE_SETUP.md` for optional Search Console/Bing setup. This is an internal engineering checklist, not a search ranking score; external citations and search performance are not fabricated.
+## AEO brand context
+
+`aeo-foundation.md` is the single AEO context file used by specialist Agent Skills. It references verified business/service facts and clearly labels customer/persona assumptions and unmeasured external visibility.

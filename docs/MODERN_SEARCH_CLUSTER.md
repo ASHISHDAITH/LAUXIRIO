@@ -96,3 +96,7 @@ Do not count PARTIAL, OWNER ACTION or NOT MEASURED as a PASS. Any optional inter
 - Core Web Vitals: https://developers.google.com/search/docs/appearance/core-web-vitals
 - OpenAI crawlers: https://developers.openai.com/api/docs/bots
 - Bing Webmaster Guidelines: https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a
+
+## AEO brand context
+
+`aeo-foundation.md` is the root context file required by the installed AEO Foundation skill. It links the canonical business facts and service configuration, records hypotheses separately from observed demand, and keeps competitors, authority assets and AI-visibility baseline explicitly unverified until real evidence exists.

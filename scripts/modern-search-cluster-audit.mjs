@@ -25,7 +25,7 @@ if (!Array.isArray(registry.components) || registry.components.length !== 31) {
 
 const [
   business, seoConfig, seoLib, seoAudit, home, content, booking, siteChrome,
-  answerEngineering, topicMap, promptsCsv
+  answerEngineering, aeoFoundation, topicMap, promptsCsv
 ] = await Promise.all([
   read("src/config/business.ts"),
   read("src/config/seo.ts"),
@@ -36,6 +36,7 @@ const [
   read("src/components/BookingForm.tsx"),
   read("src/components/SiteChrome.tsx"),
   read(".github/skills/answer-engineering/SKILL.md"),
+  read("aeo-foundation.md"),
   read("docs/SEARCH_TOPIC_MAP.md"),
   read("docs/AI_VISIBILITY_PROMPTS.csv")
 ]);
@@ -47,6 +48,7 @@ const requiredFiles = [
   "src/app/page.tsx", "src/components/BookingForm.tsx", "src/components/SiteChrome.tsx",
   ".github/skills/discoverability/SKILL.md",
   ".github/skills/modern-search-cluster/SKILL.md",
+  "aeo-foundation.md",
   ".github/skills/aeo-foundation/SKILL.md",
   ".github/skills/ai-visibility-audit/SKILL.md",
   ".github/skills/answer-engineering/SKILL.md",
@@ -110,8 +112,8 @@ set(7, answerEngineering ? "PARTIAL" : "OWNER ACTION",
 set(8, answerEngineering && content ? "PARTIAL" : "OWNER ACTION",
   "Answer-engineering skill and structured service/article content are present; every answer still needs factual/editorial review.",
   "Use concise direct answers for real customer questions and retain owner approval.");
-set(9, promptRows > 1 ? "PARTIAL" : "OWNER ACTION",
-  `${Math.max(0,promptRows-1)} seed prompt rows exist; these are research hypotheses, not observed query demand.`,
+set(9, promptRows > 1 && aeoFoundation ? "PARTIAL" : "OWNER ACTION",
+  `${Math.max(0,promptRows-1)} seed prompt rows and the AEO foundation context exist; these are research hypotheses, not observed query demand.`,
   "Validate personas and decision stages against customer questions and Search Console.");
 set(10, "PARTIAL", "Conversational question guidance and service/location facts exist; no voice-assistant answer test has been run.",
   "Test natural spoken questions and verify responses against current business facts.");
