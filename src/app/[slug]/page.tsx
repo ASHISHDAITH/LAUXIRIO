@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
-import BookingForm from "@/components/BookingForm";
-import { GalleryExplorer as GallerySection, ServiceExplorer } from "@/components/InteractiveSections";
 import InnerHero from "@/components/InnerHero";
 import { artistProfiles, getJournalReadingTime, journalArticles } from "@/config/content";
 import { media } from "@/config/media";
@@ -13,6 +11,18 @@ import { business } from "@/config/business";
 import { contentRouteSlugs, getPageMetadata } from "@/config/seo";
 
 const slugs = [...contentRouteSlugs];
+
+const BookingForm = dynamic(() => import("@/components/BookingForm"), {
+  loading: () => <div className="booking-form" aria-label="Loading booking form" />,
+});
+
+const ServiceExplorer = dynamic(() => import("@/components/ServiceExplorer"), {
+  loading: () => <div className="service-list" aria-label="Loading service menu" />,
+});
+
+const GallerySection = dynamic(() => import("@/components/GalleryExplorer"), {
+  loading: () => <div className="gallery-grid" aria-label="Loading lookbook" />,
+});
 
 export const instant = false;
 
@@ -100,9 +110,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
             <h2>Tell us what<br /><em>you have in mind.</em></h2>
             <p>Choose a service, preferred artist and time. Your request is reviewed before it is confirmed.</p>
           </div>
-          <Suspense fallback={<div className="booking-form" aria-label="Loading booking form" />}>
-            <BookingForm />
-          </Suspense>
+          <BookingForm />
         </section>
       </main>
     );
