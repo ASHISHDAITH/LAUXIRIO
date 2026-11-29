@@ -25,7 +25,7 @@ if (!Array.isArray(registry.components) || registry.components.length !== 31) {
 
 const [
   business, seoConfig, seoLib, seoAudit, home, content, booking, siteChrome,
-  answerEngineering, aeoFoundation, topicMap, promptsCsv
+  answerEngineering, aeoFoundation, topicMap, promptsCsv, lighthouseConfig, seoWorkflow
 ] = await Promise.all([
   read("src/config/business.ts"),
   read("src/config/seo.ts"),
@@ -38,7 +38,9 @@ const [
   read(".github/skills/answer-engineering/SKILL.md"),
   read("aeo-foundation.md"),
   read("docs/SEARCH_TOPIC_MAP.md"),
-  read("docs/AI_VISIBILITY_PROMPTS.csv")
+  read("docs/AI_VISIBILITY_PROMPTS.csv"),
+  read("lighthouserc.json"),
+  read(".github/workflows/seo-check.yml")
 ]);
 
 const requiredFiles = [
@@ -68,7 +70,8 @@ const requiredFiles = [
   "docs/AI_VISIBILITY_TRACKING.md",
   "docs/AI_VISIBILITY_PROMPTS.csv",
   "docs/AI_VISIBILITY_TRACKER.csv",
-  "docs/SEARCH_PERFORMANCE_SETUP.md"
+  "docs/SEARCH_PERFORMANCE_SETUP.md",
+  "lighthouserc.json"
 ];
 const missingRequired = [];
 for (const file of requiredFiles) if (!(await exists(file))) missingRequired.push(file);
@@ -89,6 +92,12 @@ const hasBookingPath = home.includes('id="booking"') && home.includes('href="#se
   booking.length > 0;
 const hasMapLink = siteChrome.includes("Get Directions") && siteChrome.includes("googleMapsUrl");
 const promptRows = countCsvRows(promptsCsv);
+const hasLighthouseLab = lighthouseConfig.includes('"formFactor": "mobile"') &&
+  lighthouseConfig.includes('"numberOfRuns": 2') &&
+  lighthouseConfig.includes('127.0.0.1:3101/services') &&
+  lighthouseConfig.includes('127.0.0.1:3101/booking') &&
+  seoWorkflow.includes('@lhci/cli@0.16.1 autorun') &&
+  seoWorkflow.includes('artifacts/lighthouse/');
 
 set(1, missingRequired.length ? "FAIL" : "PARTIAL",
   missingRequired.length ? `Missing required files: ${missingRequired.join(", ")}` : "SEO route audit, SEO workflow, robots, sitemap and route manifest are present.",
@@ -151,8 +160,11 @@ set(24, "NOT MEASURED", "Search Console, Bing Webmaster Tools and AI referral an
 set(25, hasBookingPath ? "PARTIAL" : "FAIL",
   hasBookingPath ? "Service/booking anchors and an existing booking form are present; actual customer journey testing remains needed." : "Booking/service action path is incomplete.",
   "Test query-to-page mapping, form validation, and truthful pending/confirmed states.");
-set(26, "NOT MEASURED", "No CrUX/field Core Web Vitals dataset is available in this repository audit.",
-  "Measure lab performance and, after domain verification, field LCP/INP/CLS separately.");
+set(26, hasLighthouseLab ? "PARTIAL" : "NOT MEASURED",
+  hasLighthouseLab
+    ? "A mobile Lighthouse CI lab run is configured for the homepage, services, contact and booking routes with two runs per route; field CrUX/real-user Core Web Vitals remain unavailable."
+    : "No repeatable mobile Lighthouse lab workflow is configured; field CrUX/real-user Core Web Vitals are unavailable.",
+  "Review the uploaded mobile Lighthouse reports, fix reproducible bottlenecks, then connect verified Search Console/CrUX data for field LCP, INP and CLS.");
 set(27, hasBookingPath ? "PARTIAL" : "FAIL",
   "Booking CTA and form exist; database-backed appointment writes are not verified in this audit.",
   "Verify runtime database configuration and appointment confirmation path before claiming end-to-end booking.");
