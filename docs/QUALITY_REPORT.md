@@ -118,3 +118,14 @@ Do not represent this concept website as an operating salon until operational bu
 - The generated reports were uploaded as artifact [modern-search-cluster-6](https://github.com/ASHISHDAITH/LAUXIRIO/actions/runs/46202746927/artifacts/15286068224).
 - CI used `http://127.0.0.1:3100` as a loopback test origin. No production domain, Search Console, Google Business Profile, external AI citations, backlinks, reviews or field Core Web Vitals were measured.
 - The 31-item results are internal readiness statuses, not search-engine ranking scores or guarantees.
+
+## Contact page visit information (PR #9)
+
+- Added a server-rendered "Visit information" section to the Contact page covering appointment-request status, service/pricing confirmation, unpublished opening hours and the absence of a supplied public telephone number.
+- Kept the existing owner-confirmed postal address, Google Maps address-search link and appointment-request CTA unchanged. No FAQPage schema, booking API, database, service ID or business configuration changes were made.
+- GitHub Actions [SEO checks run #10](https://github.com/ASHISHDAITH/LAUXIRIO/actions/runs/46206205539) — **passed** on the Contact-page implementation commit. Dependency installation, lint, production build, SEO audits and Modern Search Cluster audits all succeeded.
+- `npm run seo:audit` and `npm run seo:check` — passed against 14 routes (10 configured public routes, 3 linked journal drafts and the private admin route), with 0 technical errors, 0 warnings, 0 recommendations and 1 loopback-origin configuration notice.
+- `npm run search:cluster` and `npm run search:cluster:strict` — passed; 31/31 components assessed: 1 PASS, 20 PARTIAL, 0 FAIL, 6 OWNER ACTION and 4 NOT MEASURED. These are internal readiness statuses, not ranking scores.
+- The run used `http://127.0.0.1:3100` as a loopback test origin. No production domain, external search ranking, AI citation, analytics, customer-review or field Core Web Vitals results were measured.
+- A dedicated cross-device browser visual/interaction review for this Contact-page section has not been run; CI confirms install, lint, build and repository audits only.
+- Search readiness reports were uploaded as artifact [modern-search-cluster-10](https://github.com/ASHISHDAITH/LAUXIRIO/actions/runs/46206205539/artifacts/15287851175).
