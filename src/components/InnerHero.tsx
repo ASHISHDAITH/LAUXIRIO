@@ -23,7 +23,7 @@ export default function InnerHero({
         alt=""
         fill
         sizes="100vw"
-        quality={75}
+        quality={65}
         preload
         fetchPriority="high"
       />
