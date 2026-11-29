@@ -17,11 +17,12 @@ Apply the five-system, 31-component framework documented in `docs/MODERN_SEARCH_
 
 1. Read `src/config/business.ts`, `src/config/seo.ts`, `src/config/seo-routes.json`, `src/config/modern-search-cluster.json`, and relevant content/service data.
 2. Identify affected routes and component IDs.
-3. Load the relevant specialist skills: discoverability for SEO; aeo-foundation, prompt-research and answer-engineering for AEO; ai-visibility-audit, entity-optimization, community-and-reviews, digital-pr, ai-visibility-tracking and content-freshness for GEO; ai-crawler-access, ai-retrievability and structured-data for AIO; this skill's `references/sxo.md` for SXO.
-4. Make the smallest accurate changes supported by repository facts or supplied owner evidence.
-5. Run `npm run seo:audit`, `npm run seo:check`, `npm run search:cluster`, relevant lint/build and browser checks.
-6. Regenerate `docs/MODERN_SEARCH_CLUSTER_AUDIT.md` with the audit command.
-7. Report evidence, changed components, failures, owner actions and unmeasured outcomes.
+3. Read the project playbook(s) for every affected system: `references/seo.md`, `references/aeo.md`, `references/geo.md`, `references/aio.md`, and `references/sxo.md`. These concise guides capture project-specific rules, measurement boundaries and source links; they supplement rather than replace the specialist workflows.
+4. Load the relevant specialist skills: discoverability for SEO; aeo-foundation, prompt-research and answer-engineering for AEO; ai-visibility-audit, entity-optimization, community-and-reviews, digital-pr, ai-visibility-tracking and content-freshness for GEO; ai-crawler-access, ai-retrievability and structured-data for AIO.
+5. Make the smallest accurate changes supported by repository facts or supplied owner evidence.
+6. Run `npm run seo:audit`, `npm run seo:check`, `npm run search:cluster`, relevant lint/build and browser checks.
+7. Regenerate `docs/MODERN_SEARCH_CLUSTER_AUDIT.md` with the audit command.
+8. Report evidence, changed components, failures, owner actions and unmeasured outcomes.
 
 Do not run unrelated work on all 31 components for a small edit. Use impact-based checks, but run the full audit for broad search tasks or scheduled checks.
 
@@ -54,6 +55,10 @@ Never convert owner actions or unmeasured external outcomes into PASS. An intern
 ## Reference guides
 
 - Five systems and component map: `docs/MODERN_SEARCH_CLUSTER.md`
+- SEO project playbook: `references/seo.md`
+- AEO project playbook: `references/aeo.md`
+- GEO project playbook: `references/geo.md`
+- AIO project playbook: `references/aio.md`
 - SXO guidance: `references/sxo.md`
 - 31 component rubric: `references/31-point-checklist.md`
 - Local facts: `docs/BRAND_ENTITY_FACTS.md`
