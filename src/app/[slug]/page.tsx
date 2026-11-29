@@ -264,6 +264,40 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
             <Link className="primary-button" href="/booking">Request appointment</Link>
           </div>
         )}
+        {slug === "contact" && (
+          <section className="contact-visit" aria-labelledby="contact-visit-title">
+            <p className="eyebrow">Visit information</p>
+            <h2 id="contact-visit-title">Before your visit.</h2>
+            <div className="contact-visit-grid">
+              <article>
+                <h3>Appointment requests</h3>
+                <p>
+                  Use the booking page to send an appointment request. A request remains pending until the salon reviews it and confirms availability.
+                </p>
+                <Link href="/booking">Request an appointment <ArrowRight size={14} /></Link>
+              </article>
+              <article>
+                <h3>Services and pricing</h3>
+                <p>
+                  Service scope, timing, availability and any applicable price should be confirmed with the salon before an appointment is arranged.
+                </p>
+              </article>
+              <article>
+                <h3>Opening hours</h3>
+                <p>
+                  Confirmed public opening hours have not been supplied for this website. Please request confirmation before planning a visit.
+                </p>
+              </article>
+              <article>
+                <h3>Telephone contact</h3>
+                <p>
+                  A public telephone number has not been supplied for publication. Use the booking page to send an appointment request.
+                </p>
+                <Link href="/booking">Send an appointment request <ArrowRight size={14} /></Link>
+              </article>
+            </div>
+          </section>
+        )}
       </section>
     </main>
   );
