@@ -82,7 +82,7 @@ export const media = {
       "A stylist's hands combing dark hair during a close-up salon service; illustrative stock image.",
       "Matheus Wladeka",
       "https://www.pexels.com/photo/close-up-of-the-hands-of-a-hairdresser-at-work-6487888/",
-      ["Homepage hero poster"],
+      ["Homepage hero poster", "Contact page hero"],
     ),
     inset: pexelsStockImage(
       "4066506",
@@ -114,7 +114,7 @@ export const media = {
       "A stylist combing a section of long light hair; illustrative stock image.",
       "Nadezhda Moryak",
       "https://www.pexels.com/photo/close-up-photo-of-person-combing-a-hair-6503332/",
-      ["Service menu: signature cut"],
+      ["Service menu: signature cut", "Services page hero"],
     ),
     dimensionalColour: pexelsStockImage(
       "6391646",

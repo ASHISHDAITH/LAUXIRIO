@@ -120,7 +120,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
   if (slug === "services") {
     return (
       <main className="inner-page">
-        <InnerHero eyebrow="Service menu" image={media.studio.interior}>
+        <InnerHero eyebrow="Service menu" image={media.services.signatureCut}>
           Precision,<br /><em>made personal.</em>
         </InnerHero>
         <ServiceExplorer variant="page" />
@@ -223,7 +223,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
       ? media.story
       : slug === "experience"
         ? media.studio.interior
-        : media.studio.detail;
+        : media.hero.poster;
 
   return (
     <main className="inner-page">
