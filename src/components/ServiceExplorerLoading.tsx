@@ -1,5 +1,3 @@
-"use client";
-
 import { serviceFilters, services } from "@/config/content";
 
 export default function ServiceExplorerLoading() {
