@@ -48,3 +48,13 @@ Still unconfirmed: production origin, phone/email, public hours, staff identitie
 ## Design references
 
 The salon and credit references were reviewed for general principles only: clear booking/service paths, readable editorial hierarchy and discreet text attribution. No code, copy, images, logos or brand identity were copied. The Aesop reference returned HTTP 403 to the inspection tool and could not be reviewed.
+
+## Modern Search Cluster (added in PR #8)
+
+The five-system Modern Search Cluster (SEO, AEO, GEO, AIO and SXO) is maintained in `.github/skills/modern-search-cluster/` and defined by the 31-component JSON register at `src/config/modern-search-cluster.json`. Selected AEO specialist skills from the MIT-licensed `jstanx/aeo-toolkit` are pinned and attributed in `.github/skills/aeo-toolkit-UPSTREAM.md`. Existing `discoverability` remains in place.
+
+Run `npm run search:cluster` to generate `docs/MODERN_SEARCH_CLUSTER_AUDIT.md` and its JSON companion. Run `npm run search:cluster:strict` to fail only on concrete technical FAIL states. Owner actions and external outcomes remain explicit and do not fail CI.
+
+`.github/workflows/seo-check.yml` runs on relevant PRs/pushes, manual dispatch and a weekly schedule. It runs SEO and cluster checks and uploads the generated reports as an artifact; it does not commit generated files to `main`.
+
+Local source/config checks cannot measure actual rankings, AI answers/citations, GBP verification, reviews, backlinks or real-user Core Web Vitals. See `docs/MODERN_SEARCH_CLUSTER.md`, `docs/AI_VISIBILITY_TRACKING.md`, `docs/LOCAL_SEO_CHECKLIST.md` and `docs/SEARCH_PERFORMANCE_SETUP.md`.

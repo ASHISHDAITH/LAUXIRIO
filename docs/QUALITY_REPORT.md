@@ -97,3 +97,24 @@ Do not represent this concept website as an operating salon until operational bu
 - Homepage screenshot review — the supplied salon concept rendered in the client-side canvas; the existing campaign poster and stock/concept disclosures remained visible.
 - Booking/database writes were not exercised. A standalone browser reload returned HTTP 503 from the existing appointment-options API without salon/database configuration; the booking API and database were not changed. The browser route sweep itself recorded no failed page responses.
 - Search Console, analytics, a verified production origin and real search performance were not available or measured. Journal entries remain draft/noindex until owner approval.
+
+## Modern Search Cluster implementation (PR #8)
+
+- Added a machine-readable register containing all 31 components across SEO, AEO, GEO, AIO and SXO.
+- Added the project master Copilot skill and selected MIT Agent Skills from `jstanx/aeo-toolkit`, pinned at `d76492eb9eb8dee414f41bfdb2a8ac7e23d80437`, preserving shared references, scripts, templates, MIT licence and provenance.
+- Added `scripts/modern-search-cluster-audit.mjs`, npm commands `search:cluster` and `search:cluster:strict`, and documentation for brand facts, topic hypotheses, owner local SEO actions, AI prompt evidence and search performance setup.
+- Extended Copilot repository instructions and GitHub Actions for impact-based cluster audits, weekly/manual checks and report artifact upload.
+- Validation status for this PR must be taken from the actual PR checks and generated workflow artifact. No local machine build/browser test is claimed by this documentation update.
+- External AI citations/recommendations, third-party mentions, reviews, Google Business Profile verification, Search Console, backlinks and field Core Web Vitals remain OWNER ACTION or NOT MEASURED until evidence exists.
+## Modern Search Cluster CI verification (PR #8, workflow run #6)
+
+- GitHub Actions: [SEO checks run #6](https://github.com/ASHISHDAITH/LAUXIRIO/actions/runs/46202746927) — **passed** on commit `689918ecc2157f9f04c97f1a8a9d434dbd8af6c9`.
+- `npm ci` — passed.
+- `npm run lint` — passed.
+- `npm run build` — passed.
+- `npm run seo:audit` — passed against 14 routes: 10 configured public routes, 3 linked journal drafts and the private admin route; 0 errors, 0 warnings, 0 recommendations and 1 loopback-origin configuration notice.
+- `npm run seo:check` — passed with the same results.
+- `npm run search:cluster` and `npm run search:cluster:strict` — passed; all 31 components assessed, 1 PASS, 20 PARTIAL, 0 FAIL, 6 OWNER ACTION and 4 NOT MEASURED. Required-file failures: 0.
+- The generated reports were uploaded as artifact [modern-search-cluster-6](https://github.com/ASHISHDAITH/LAUXIRIO/actions/runs/46202746927/artifacts/15286068224).
+- CI used `http://127.0.0.1:3100` as a loopback test origin. No production domain, Search Console, Google Business Profile, external AI citations, backlinks, reviews or field Core Web Vitals were measured.
+- The 31-item results are internal readiness statuses, not search-engine ranking scores or guarantees.

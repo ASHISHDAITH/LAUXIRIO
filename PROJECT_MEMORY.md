@@ -19,3 +19,8 @@
 - For relevant content, route, media, navigation, metadata, structured-data, sitemap or robots changes, load `.github/skills/discoverability/SKILL.md`, update `src/config/seo.ts` from real shared content, run both SEO audits and lint/build, and refresh `docs/SEO_AUDIT.md`. Do not invent a production origin or index unapproved journal drafts.
 - The SEO route inventory is `src/config/seo-routes.json`; `NEXT_PUBLIC_SITE_URL` is still unconfigured. Search Console/Analytics and external search performance have not been accessed.
 - The shared footer includes the owner-requested “Made with care by AESTHENIXtech” link; preserve its exact visible wording and destination.
+
+- The 31-component Modern Search Cluster register is `src/config/modern-search-cluster.json`; the master Copilot skill is `.github/skills/modern-search-cluster/SKILL.md`.
+- Selected AEO/GEO/AIO specialist skills are pinned to `jstanx/aeo-toolkit` commit `d76492eb9eb8dee414f41bfdb2a8ac7e23d80437` under the MIT licence; see `.github/skills/aeo-toolkit-UPSTREAM.md` and preserve attribution.
+- `npm run search:cluster` generates the internal 31-item status report; `npm run search:cluster:strict` fails on concrete technical FAIL items. External SEO/AI visibility, reviews, backlinks and field data require independent evidence.
+- Weekly GitHub Actions reports are uploaded as workflow artifacts; no report is automatically committed to main.

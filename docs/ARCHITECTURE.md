@@ -41,3 +41,12 @@ PostgreSQL is provider-neutral; no database host has been selected. Admin token 
 The business name and Seawoods postal address are owner-confirmed in `src/config/business.ts`. Telephone, email, public hours, schedule, stylist names, service prices and production URL remain unverified. Booking locations, stylists and weekly opening slots are supplied by server-only environment configuration. Technical SEO checks do not measure rankings, search impressions or AI-citation outcomes.
 
 Current staff portraits, studio photos and lookbook images are marked illustrative placeholders. Editorial pages do not claim publication dates or expert credentials until supplied and approved. Service cards use only IDs supported by the existing booking configuration; the booking API and PostgreSQL workflow are not changed by the Phase 2 UI work.
+
+## Modern Search Cluster
+
+- `src/config/modern-search-cluster.json` is the 31-component registry across SEO, AEO, GEO, AIO and SXO.
+- `.github/skills/modern-search-cluster/SKILL.md` orchestrates impact-based use of the existing discoverability skill and selected MIT AEO Toolkit skills in `.github/skills/`.
+- `scripts/modern-search-cluster-audit.mjs` generates Markdown and JSON status reports. It deliberately distinguishes source/config checks from owner actions and external visibility measurements.
+- `docs/AI_VISIBILITY_PROMPTS.csv` contains a research hypothesis seed set, not observed search demand. `docs/AI_VISIBILITY_TRACKER.csv` is an evidence ledger and is initially empty.
+- `.github/workflows/seo-check.yml` runs SEO/cluster checks on relevant pull requests and main pushes, weekly and manually; reports are uploaded as workflow artifacts and are not committed by CI.
+- Actual AI citations, Google Business Profile verification, genuine reviews, third-party mentions, Search Console performance and field Core Web Vitals require independent observations or owner-authorized account data.

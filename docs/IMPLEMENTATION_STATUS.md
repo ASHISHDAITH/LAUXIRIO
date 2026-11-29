@@ -87,3 +87,10 @@
 - Journal articles remain draft/noindex until approved and are omitted from the indexable sitemap. `/admin` is noindex; `/api/` is disallowed in robots.txt.
 - Added `npm run seo:audit`, `npm run seo:check` and a GitHub Actions workflow for lint/build/production-route SEO checks. The production domain remains unconfigured, so deployment URLs are not invented.
 - Added the exact global footer credit “Made with care by AESTHENIXtech”, linked to `https://aesthenixtech.com`.
+
+## Modern Search Cluster
+
+- Five-system/31-component framework: added on feature branch `feat/modern-search-cluster`.
+- Specialist skills: selected upstream AEO Toolkit skills under MIT, pinned to commit `d76492eb9eb8dee414f41bfdb2a8ac7e23d80437`.
+- Automation: master Copilot skill, source-of-truth registry, generated audit commands and scheduled GitHub Actions artifact.
+- External reputation and AI visibility are not measured from local source code.
