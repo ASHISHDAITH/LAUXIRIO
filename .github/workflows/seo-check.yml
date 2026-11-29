@@ -14,6 +14,7 @@ on:
       - ".github/workflows/seo-check.yml"
       - "package.json"
       - "package-lock.json"
+      - "lighthouserc.json"
       - "next.config.*"
       - "public/**"
   push:
@@ -31,6 +32,7 @@ on:
       - ".github/workflows/seo-check.yml"
       - "package.json"
       - "package-lock.json"
+      - "lighthouserc.json"
       - "next.config.*"
       - "public/**"
   schedule:
@@ -77,6 +79,16 @@ jobs:
           npm run seo:check -- --base-url http://127.0.0.1:3100 --origin http://127.0.0.1:3100
           npm run search:cluster
           npm run search:cluster:strict
+      - name: Measure mobile performance with Lighthouse CI
+        run: npx --yes @lhci/cli@0.16.1 autorun
+      - name: Upload mobile Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: mobile-lighthouse-${{ github.run_number }}
+          path: artifacts/lighthouse/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Upload search readiness reports
         if: always()
         uses: actions/upload-artifact@v7.0.2
