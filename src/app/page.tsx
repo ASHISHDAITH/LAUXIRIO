@@ -41,13 +41,13 @@ export default function Home() {
             <div className="hero-visual-frame">
               <HeroScene />
               <div className="hero-visual-shade" />
-              <span className="hero-visual-label">A STYLIZED 3D CONCEPT</span>
+              <span className="hero-visual-label">A STYLIZED CONCEPT VISUAL</span>
             </div>
             <span className="hero-visual-caption">NOT ACTUAL STAFF, CLIENTS OR PREMISES</span>
             <p className="sr-only">
-              A stylized 3D concept scene depicting a client in a salon chair with
-              a stylist. It is not an actual {business.name} employee, customer,
-              studio, or photograph.
+              A stylized visual concept for the salon experience. It is illustrative
+              and is not an actual {business.name} employee, customer, studio, or
+              photograph.
             </p>
           </div>
           <div className="hero-bottomline">

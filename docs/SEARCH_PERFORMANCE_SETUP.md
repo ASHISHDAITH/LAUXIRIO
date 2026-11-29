@@ -13,6 +13,8 @@ GitHub Actions runs Lighthouse CI against the built Next.js production server on
 
 The run uses mobile emulation at 390×844, simulated network/CPU throttling and two runs per route. JSON and HTML reports are written to the workflow artifact `mobile-lighthouse-{run number}` for 14 days. The upload target is the local filesystem first; the workflow does not send reports to Lighthouse's public temporary storage.
 
+At viewport widths up to 820 CSS pixels, the homepage keeps the static concept surface and does not mount the Three.js hero scene. Wider viewports retain the interactive 3D scene. This keeps the desktop-only 3D runtime out of the measured mobile experience.
+
 Initial performance, accessibility, best-practices, SEO, LCP, CLS and TBT assertions are warning-level. These are baseline signals, not release gates. Tighten them only after reviewing repeated runs and accounting for lab variability.
 
 To run the same configuration locally after dependencies are installed and the production build exists:
