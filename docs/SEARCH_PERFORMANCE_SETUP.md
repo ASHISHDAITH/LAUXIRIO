@@ -2,6 +2,29 @@
 
 External search data is not currently connected.
 
+## Mobile Lighthouse lab checks
+
+GitHub Actions runs Lighthouse CI against the built Next.js production server on these routes:
+
+- `/`
+- `/services`
+- `/contact`
+- `/booking`
+
+The run uses mobile emulation at 390×844, simulated network/CPU throttling and two runs per route. JSON and HTML reports are written to the workflow artifact `mobile-lighthouse-{run number}` for 14 days. The upload target is the local filesystem first; the workflow does not send reports to Lighthouse's public temporary storage.
+
+Initial performance, accessibility, best-practices, SEO, LCP, CLS and TBT assertions are warning-level. These are baseline signals, not release gates. Tighten them only after reviewing repeated runs and accounting for lab variability.
+
+To run the same configuration locally after dependencies are installed and the production build exists:
+
+```bash
+npx --yes @lhci/cli@0.16.1 autorun
+```
+
+Lighthouse lab data is not CrUX or field Core Web Vitals. It cannot establish real-user INP, real-device distributions, Search Console performance or rankings. Keep those outcomes marked NOT MEASURED until real field data is available.
+
+Official setup and configuration references: https://github.com/GoogleChrome/lighthouse-ci/blob/main/docs/configuration.md
+
 ## Google Search Console
 
 1. Confirm the production domain with the business owner.
