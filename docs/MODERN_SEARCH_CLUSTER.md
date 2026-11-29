@@ -63,6 +63,7 @@ The master orchestrator is `.github/skills/modern-search-cluster/SKILL.md`. Copi
 - Copilot Agent Skills guide relevant code and content work. They are not a background process and cannot independently change external profiles.
 - `npm run seo:audit` and `npm run seo:check` inspect the built, server-rendered website and existing SEO contract.
 - `npm run search:cluster` and `npm run search:cluster:strict` create an evidence-labelled 31-item repository assessment.
+- GitHub Actions also runs mobile Lighthouse CI on the homepage, services, contact and booking routes. Two lab runs per route are stored as workflow artifacts; warning-level assertions provide an initial baseline, not a production performance guarantee.
 - GitHub Actions runs lint, build, the rendered SEO audits and the cluster report on pull requests, pushes to `main`, weekly schedule and manual dispatch. The report is uploaded as a workflow artifact; CI does not commit generated output to `main`.
 
 ## Status meanings
@@ -80,6 +81,7 @@ Do not count PARTIAL, OWNER ACTION or NOT MEASURED as a PASS. Any optional inter
 
 - Business identity/address are centralized in `src/config/business.ts`. The Maps link is an address-search URL, not a confirmed business-place pin.
 - Production origin is not configured. The loopback origin used in CI is only a test origin.
+- Lighthouse CI uses a local production build and mobile simulation. Its lab reports do not replace field Core Web Vitals/CrUX, especially real-user INP.
 - Journal pieces are draft previews and stay noindex/out of the sitemap until owner approval and actual publication.
 - No Google Business Profile, Search Console, Bing Webmaster Tools or analytics account has been connected.
 - No verified third-party reviews, AI citations, external mentions, backlink dataset or AI recommendation baseline is in the repository.
