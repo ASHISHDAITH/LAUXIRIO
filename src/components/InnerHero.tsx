@@ -25,6 +25,7 @@ export default function InnerHero({
         sizes="100vw"
         quality={75}
         preload
+        fetchPriority="high"
       />
       <div className="inner-hero-copy">
         <p className="eyebrow">{eyebrow}</p>

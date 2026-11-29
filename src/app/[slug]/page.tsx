@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import InnerHero from "@/components/InnerHero";
+import ServiceExplorerLoading from "@/components/ServiceExplorerLoading";
 import { artistProfiles, getJournalReadingTime, journalArticles } from "@/config/content";
 import { media } from "@/config/media";
 import { business } from "@/config/business";
@@ -17,7 +18,7 @@ const BookingForm = dynamic(() => import("@/components/BookingForm"), {
 });
 
 const ServiceExplorer = dynamic(() => import("@/components/ServiceExplorer"), {
-  loading: () => <div className="service-list" aria-label="Loading service menu" />,
+  loading: () => <ServiceExplorerLoading />,
 });
 
 const GallerySection = dynamic(() => import("@/components/GalleryExplorer"), {

@@ -336,6 +336,11 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
 .service-row:hover { background: rgba(245,240,232,.55); padding: 0 14px; }
 .service-number { font-size: 10px; letter-spacing: .12em; }
 .service-image { position: relative; height: 130px; overflow: hidden; }
+.service-image-placeholder {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(33,23,20,.1), rgba(183,154,114,.22) 48%, rgba(33,23,20,.08));
+}
 .service-image img { height: 100%; object-fit: cover; filter: saturate(.7); transition: transform .5s; }
 .service-row:hover .service-image img { transform: scale(1.04); }
 .service-category { margin: 0 0 5px !important; color: var(--gold) !important; font-size: 9px !important; letter-spacing: .14em; text-transform: uppercase; }
