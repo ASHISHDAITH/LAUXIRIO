@@ -71,7 +71,7 @@ export default function HeroCampaignMedia({
         fill
         priority
         sizes="100vw"
-        quality={90}
+        quality={75}
       />
       {videoSrc && !videoFailed ? (
         <video
