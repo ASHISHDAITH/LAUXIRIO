@@ -60,3 +60,9 @@ Use privacy-compliant analytics or server/CDN logs only after owner approval. Do
 - Google Business Profile views/actions/reviews.
 
 Do not invent these values. A local CI audit cannot measure them.
+
+## Bundle composition analysis
+
+The repository includes `npm run bundle:analyze`, using the built-in Turbopack analyzer available in the pinned Next.js 16.4.6 release. The `Bundle analysis` GitHub Actions workflow uploads the route/module graph to the `next-bundle-analysis-{run number}` artifact for 14 days. Use this report to trace large client chunks to their import chains before changing application code.
+
+The analyzer is diagnostic only. It does not measure runtime usage or replace the mobile Lighthouse reports. Full operating notes and recent run evidence are in [BUNDLE_ANALYSIS.md](BUNDLE_ANALYSIS.md).

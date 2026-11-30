@@ -356,3 +356,6 @@ export const galleryFilters = [
   "Bridal",
   "Editorial",
 ] as const;
+
+export type GalleryFilter = (typeof galleryFilters)[number];
+export type GalleryItem = (typeof media.gallery)[number];

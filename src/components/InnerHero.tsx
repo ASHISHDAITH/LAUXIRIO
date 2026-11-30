@@ -1,4 +1,5 @@
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element -- getImageProps supplies Next.js optimized srcSet and sizing without the Image client runtime. */
+import { getImageProps } from "next/image";
 import type { ReactNode } from "react";
 import type { MediaImage } from "@/config/media";
 
@@ -15,16 +16,30 @@ export default function InnerHero({
   children,
   className = "",
 }: InnerHeroProps) {
+  const { props: imageProps } = getImageProps({
+    src: image.src,
+    alt: "",
+    width: image.width ?? 1600,
+    height: image.height ?? 1100,
+    sizes: "100vw",
+    quality: 65,
+  });
+
   return (
     <section className={`inner-hero ${className}`}>
-      <Image
+      <link
+        rel="preload"
+        as="image"
+        href={imageProps.src}
+        imageSrcSet={imageProps.srcSet}
+        imageSizes={imageProps.sizes}
+        fetchPriority="high"
+      />
+      <img
+        {...imageProps}
         className="inner-hero-image"
-        src={image.src}
-        alt=""
-        fill
-        sizes="100vw"
-        quality={65}
-        preload
+        loading="eager"
+        decoding="async"
         fetchPriority="high"
       />
       <div className="inner-hero-copy">

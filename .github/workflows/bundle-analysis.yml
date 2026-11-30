@@ -1,0 +1,38 @@
+name: Bundle analysis
+
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "package.json"
+      - "package-lock.json"
+      - "next.config.*"
+      - ".github/workflows/bundle-analysis.yml"
+      - "docs/BUNDLE_ANALYSIS.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Generate Turbopack module graph
+        run: npm run bundle:analyze
+      - name: Upload route-aware bundle analysis
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: next-bundle-analysis-${{ github.run_number }}
+          path: .next/diagnostics/analyze/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14
