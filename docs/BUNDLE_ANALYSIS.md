@@ -56,3 +56,11 @@ The built-in analyzer is experimental in Next.js; review the official documentat
 The first Turbopack analyzer snapshot for the shared dynamic `/[slug]` route identifies `next/dist/client/image-component.js` as a separate client output of 141,777 source bytes / 46,835 compressed bytes. The route graph references the Next Image component through the inner-page hero and the service/lookbook explorers. This is consistent with the approximately 46 KiB shared script request seen in the Lighthouse route runs, although the hash-to-request correlation is not a direct proof of identity across separate builds.
 
 PR #20 tests `getImageProps()` for those inner-route image placements. It retains the optimizer-generated `srcSet`, `sizes`, quality and local/remote image-loader behavior while rendering native `img` elements. The homepage campaign media keeps the existing Image component, so the homepage bundle is not expected to lose that runtime. Compare the next route-aware analyzer artifact and Lighthouse reports before treating the experiment as a win.
+
+## PR #20 image boundary experiment
+
+The first client-side `getImageProps()` attempt left `next/dist/client/image-component.js` in the `/[slug]` graph, with almost no size change. The helper was imported from inside `use client` explorer modules, so it remained part of the client dependency graph.
+
+The corrected implementation moves all `getImageProps()` calls into the Server Component wrappers `ServiceExplorer` and `GalleryExplorer`. The interactive client files receive only serializable image attributes (`src`, `srcSet`, `sizes`, dimensions, alt text and related native image attributes). `InteractiveSections.tsx` is now a server re-export barrel. The homepage campaign media remains unchanged.
+
+The next bundle artifact is the acceptance test. Confirm whether `next/dist/client/image-component.js` is absent from the shared `/[slug]` client graph, then use the Lighthouse artifact to check responsive image requests, hero preload priority, CLS and route performance. Do not claim savings until both reports are reviewed.
