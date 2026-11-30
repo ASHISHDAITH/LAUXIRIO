@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element -- getImageProps preserves Next.js responsive optimization without hydrating the Image component. */
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
@@ -124,15 +125,20 @@ export default function GalleryExplorer({ variant = "home" }: { variant?: Explor
               }}
               aria-label={`Open ${item.title}, illustrative concept image`}
             >
-              <Image
-                src={item.image.src}
-                alt={item.image.alt}
-                fill
-                sizes={
-                  variant === "page"
-                    ? "(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw"
-                    : "(max-width: 700px) 50vw, 33vw"
-                }
+              <img
+                {...getImageProps({
+                  src: item.image.src,
+                  alt: item.image.alt,
+                  width: item.image.width ?? (item.orientation === "landscape" ? 1200 : 1000),
+                  height: item.image.height ?? 1250,
+                  sizes:
+                    variant === "page"
+                      ? "(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw"
+                      : "(max-width: 700px) 50vw, 33vw",
+                  quality: 75,
+                }).props}
+                loading="lazy"
+                decoding="async"
               />
               <span>{item.label} · Concept</span>
             </button>
@@ -180,11 +186,17 @@ export default function GalleryExplorer({ variant = "home" }: { variant?: Explor
             }}
             onTouchEnd={handleTouchEnd}
           >
-            <Image
-              src={selectedItem.image.src}
-              alt={selectedItem.image.alt}
-              fill
-              sizes="90vw"
+            <img
+              {...getImageProps({
+                src: selectedItem.image.src,
+                alt: selectedItem.image.alt,
+                width: selectedItem.image.width ?? (selectedItem.orientation === "landscape" ? 1200 : 1000),
+                height: selectedItem.image.height ?? 1250,
+                sizes: "90vw",
+                quality: 85,
+              }).props}
+              loading="eager"
+              decoding="async"
             />
             <p className="lightbox-caption">
               {selectedItem.title} · {selectedIndex + 1} / {visibleItems.length} · Concept image
