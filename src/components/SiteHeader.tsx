@@ -43,7 +43,7 @@ export default function SiteHeader({ businessName }: SiteHeaderProps) {
 
   return (
     <header className={scrolled ? "nav-wrap scrolled" : "nav-wrap"}>
-      <Link className="brand" href="/" aria-label={`${businessName} home`}>
+      <Link className="brand" href="/" prefetch={false} aria-label={`${businessName} home`}>
         {businessName}
       </Link>
       <nav

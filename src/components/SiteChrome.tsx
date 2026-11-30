@@ -11,7 +11,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
       <footer id="contact">
         <div className="footer-main">
           <div>
-            <Link className="brand footer-brand" href="/">
+            <Link className="brand footer-brand" href="/" prefetch={false}>
               {business.name}
             </Link>
             <p>Beauty, considered.</p>
