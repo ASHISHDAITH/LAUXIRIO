@@ -50,3 +50,9 @@ These are local, simulated Lighthouse lab runs, not production traffic or field 
 - Next.js CLI reference: https://nextjs.org/docs/app/api-reference/cli/next
 
 The built-in analyzer is experimental in Next.js; review the official documentation for the version pinned by `package.json`.
+
+## PR #19 module-graph finding
+
+The first Turbopack analyzer snapshot for the shared dynamic `/[slug]` route identifies `next/dist/client/image-component.js` as a separate client output of 141,777 source bytes / 46,835 compressed bytes. The route graph references the Next Image component through the inner-page hero and the service/lookbook explorers. This is consistent with the approximately 46 KiB shared script request seen in the Lighthouse route runs, although the hash-to-request correlation is not a direct proof of identity across separate builds.
+
+PR #20 tests `getImageProps()` for those inner-route image placements. It retains the optimizer-generated `srcSet`, `sizes`, quality and local/remote image-loader behavior while rendering native `img` elements. The homepage campaign media keeps the existing Image component, so the homepage bundle is not expected to lose that runtime. Compare the next route-aware analyzer artifact and Lighthouse reports before treating the experiment as a win.
