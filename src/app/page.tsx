@@ -1,4 +1,5 @@
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element -- getImageProps retains optimized responsive sources without the Image client runtime. */
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import BookingForm from "@/components/BookingForm";
@@ -12,13 +13,39 @@ import { media } from "@/config/media";
 import { business } from "@/config/business";
 
 export default function Home() {
+  const heroPosterImageProps = getImageProps({
+    src: media.hero.poster.src,
+    alt: "",
+    width: media.hero.poster.width ?? 2400,
+    height: media.hero.poster.height ?? 1600,
+    sizes: "100vw",
+    quality: 75,
+  }).props;
+  const storyImageProps = getImageProps({
+    src: media.story.src,
+    alt: media.story.alt,
+    width: media.story.width ?? 1400,
+    height: media.story.height ?? 1100,
+    sizes: "(max-width: 700px) 82vw, 45vw",
+    quality: 75,
+  }).props;
+
   return (
     <>
       <Preloader />
       <main id="top">
         <section className="hero hero-editorial" aria-labelledby="hero-title">
+          <link
+            rel="preload"
+            as="image"
+            href={heroPosterImageProps.src}
+            imageSrcSet={heroPosterImageProps.srcSet}
+            imageSizes={heroPosterImageProps.sizes}
+            fetchPriority="high"
+          />
           <HeroCampaignMedia
             posterSrc={media.hero.poster.src}
+            posterImageProps={heroPosterImageProps}
             videoSrc={process.env.NEXT_PUBLIC_LAUXIRIO_HERO_VIDEO_SRC}
           />
           <div className="hero-grain" aria-hidden="true" />
@@ -64,11 +91,10 @@ export default function Home() {
             <h2>Not a trend.<br /><em>A point of view.</em></h2>
           </div>
           <div className="story-image">
-            <Image
-              src={media.story.src}
-              alt={media.story.alt}
-              fill
-              sizes="(max-width: 700px) 82vw, 45vw"
+            <img
+              {...storyImageProps}
+              loading="lazy"
+              decoding="async"
             />
             <span className="image-disclosure">Pexels stock · not Velvet Salon and Spa work</span>
           </div>
@@ -102,7 +128,18 @@ export default function Home() {
             {artistProfiles.map((artist) => (
               <article className="expert-card" key={artist.id}>
                 <div className="expert-image">
-                  <Image src={artist.image.src} alt={artist.image.alt} fill sizes="(max-width: 700px) 90vw, 33vw" />
+                  <img
+                    {...getImageProps({
+                      src: artist.image.src,
+                      alt: artist.image.alt,
+                      width: artist.image.width ?? 900,
+                      height: artist.image.height ?? 1200,
+                      sizes: "(max-width: 700px) 90vw, 33vw",
+                      quality: 75,
+                    }).props}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <span className="image-disclosure">Illustrative portrait</span>
                 </div>
                 <p>{artist.specialties}</p><h3>{artist.role}</h3>
