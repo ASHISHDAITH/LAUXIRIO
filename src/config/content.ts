@@ -85,6 +85,8 @@ export const services = [
   image: (typeof media.services)[keyof typeof media.services];
 }>;
 
+export type Service = (typeof services)[number];
+
 export const artistProfiles = [
   {
     id: "hair-artist",
