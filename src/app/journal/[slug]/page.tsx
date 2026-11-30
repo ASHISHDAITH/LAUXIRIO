@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element -- getImageProps preserves Next.js optimizer output without the Image client runtime. */
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
@@ -49,7 +50,18 @@ export default async function JournalArticlePage({
           This original editorial draft is awaiting review. It is general salon content, not expert or medical advice.
         </p>
         <figure className="article-image">
-          <Image src={article.image.src} alt={article.image.alt} fill sizes="(max-width: 700px) 90vw, 72vw" />
+          <img
+            {...getImageProps({
+              src: article.image.src,
+              alt: article.image.alt,
+              width: article.image.width ?? 1000,
+              height: article.image.height ?? 1250,
+              sizes: "(max-width: 700px) 90vw, 72vw",
+              quality: 75,
+            }).props}
+            loading="lazy"
+            decoding="async"
+          />
           <figcaption>Illustrative stock image · Not verified Velvet Salon and Spa work</figcaption>
         </figure>
         <p className="article-lead">{article.excerpt}</p>
@@ -73,7 +85,18 @@ export default async function JournalArticlePage({
           {relatedArticles.map((related) => (
             <article key={related.slug}>
               <Link className="journal-card-image" href={`/journal/${related.slug}`} aria-label={`Read preview: ${related.title}`}>
-                <Image src={related.image.src} alt={related.image.alt} fill sizes="(max-width: 700px) 90vw, 33vw" />
+                <img
+                  {...getImageProps({
+                    src: related.image.src,
+                    alt: related.image.alt,
+                    width: related.image.width ?? 1000,
+                    height: related.image.height ?? 1250,
+                    sizes: "(max-width: 700px) 90vw, 33vw",
+                    quality: 75,
+                  }).props}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <span className="image-disclosure">Illustrative stock · not Velvet Salon and Spa work</span>
               </Link>
               <p>{related.category} · Preview</p>
