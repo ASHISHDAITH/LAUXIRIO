@@ -1,17 +1,6 @@
 import { getImageProps } from "next/image";
-import type { ImgHTMLAttributes } from "react";
-import GalleryExplorerClient from "@/components/GalleryExplorerClient";
+import GalleryExplorerClient, { type GalleryCard } from "@/components/GalleryExplorerClient";
 import { galleryFilters, media } from "@/config/media";
-
-type GalleryCard = {
-  id: (typeof media.gallery)[number]["id"];
-  title: (typeof media.gallery)[number]["title"];
-  label: (typeof media.gallery)[number]["label"];
-  categories: readonly string[];
-  orientation: (typeof media.gallery)[number]["orientation"];
-  gridImageProps: ImgHTMLAttributes<HTMLImageElement>;
-  lightboxImageProps: ImgHTMLAttributes<HTMLImageElement>;
-};
 
 export default function GalleryExplorer({
   variant = "home",
