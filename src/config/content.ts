@@ -87,6 +87,8 @@ export const services = [
 
 export type Service = (typeof services)[number];
 
+export type Service = (typeof services)[number];
+
 export const artistProfiles = [
   {
     id: "hair-artist",
