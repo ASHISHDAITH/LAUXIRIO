@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element -- getImageProps preserves Next.js responsive optimization without hydrating the Image component. */
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
@@ -69,11 +70,17 @@ export default function ServiceExplorer({ variant = "home" }: { variant?: Explor
           <article className="service-row" key={service.id}>
             <span className="service-number">{service.number}</span>
             <div className="service-image">
-              <Image
-                src={service.image.src}
-                alt={service.image.alt}
-                fill
-                sizes="(max-width: 700px) 85vw, (max-width: 1100px) 28vw, 210px"
+              <img
+                {...getImageProps({
+                  src: service.image.src,
+                  alt: service.image.alt,
+                  width: service.image.width ?? 1200,
+                  height: service.image.height ?? 900,
+                  sizes: "(max-width: 700px) 85vw, (max-width: 1100px) 28vw, 210px",
+                  quality: 75,
+                }).props}
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="service-detail">
