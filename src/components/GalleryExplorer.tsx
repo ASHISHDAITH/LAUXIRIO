@@ -193,7 +193,7 @@ export default function GalleryExplorer({ variant = "home" }: { variant?: Explor
                 width: selectedItem.image.width ?? (selectedItem.orientation === "landscape" ? 1200 : 1000),
                 height: selectedItem.image.height ?? 1250,
                 sizes: "90vw",
-                quality: 85,
+                quality: 75,
               }).props}
               loading="eager"
               decoding="async"
