@@ -1,10 +1,12 @@
+/* eslint-disable @next/next/no-img-element -- server-generated getImageProps retains optimized responsive sources without the Image client runtime. */
 "use client";
 
-import Image from "next/image";
+import type { ImgHTMLAttributes } from "react";
 import { useEffect, useRef, useState } from "react";
 
 type HeroCampaignMediaProps = {
   posterSrc: string;
+  posterImageProps: ImgHTMLAttributes<HTMLImageElement>;
   videoSrc?: string;
 };
 
@@ -15,6 +17,7 @@ type NetworkInformation = {
 
 export default function HeroCampaignMedia({
   posterSrc,
+  posterImageProps,
   videoSrc,
 }: HeroCampaignMediaProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -64,14 +67,12 @@ export default function HeroCampaignMedia({
 
   return (
     <div className="hero-photo" aria-hidden="true">
-      <Image
+      <img
+        {...posterImageProps}
         className="hero-photo-image"
-        src={posterSrc}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        quality={75}
+        loading="eager"
+        decoding="async"
+        fetchPriority="high"
       />
       {videoSrc && !videoFailed ? (
         <video
