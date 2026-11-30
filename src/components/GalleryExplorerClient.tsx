@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import type { GalleryFilter, GalleryItem } from "@/config/media";
 
-type GalleryCard = Pick<GalleryItem, "id" | "title" | "label" | "categories" | "orientation"> & {
+export type GalleryCard = Pick<GalleryItem, "id" | "title" | "label" | "categories" | "orientation"> & {
   gridImageProps: ImgHTMLAttributes<HTMLImageElement>;
   lightboxImageProps: ImgHTMLAttributes<HTMLImageElement>;
 };
