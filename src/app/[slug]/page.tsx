@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element -- getImageProps keeps Next.js image optimization without importing the client Image component into the shared route. */
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { ArrowRight } from "lucide-react";
@@ -156,7 +157,18 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
             {artistProfiles.map((artist) => (
               <article key={artist.id}>
                 <div className="artist-image">
-                  <Image src={artist.image.src} alt={artist.image.alt} fill sizes="(max-width: 700px) 90vw, 33vw" />
+                  <img
+                    {...getImageProps({
+                      src: artist.image.src,
+                      alt: artist.image.alt,
+                      width: artist.image.width ?? 900,
+                      height: artist.image.height ?? 1200,
+                      sizes: "(max-width: 700px) 90vw, 33vw",
+                      quality: 75,
+                    }).props}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <span className="image-disclosure">Illustrative portrait</span>
                 </div>
                 <p>Profile in progress</p>
@@ -185,7 +197,18 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
           </p>
           <article className="journal-featured">
             <Link className="journal-featured-image" href={`/journal/${featuredArticle.slug}`} aria-label={`Read preview: ${featuredArticle.title}`}>
-              <Image src={featuredArticle.image.src} alt={featuredArticle.image.alt} fill sizes="(max-width: 800px) 90vw, 55vw" />
+              <img
+                {...getImageProps({
+                  src: featuredArticle.image.src,
+                  alt: featuredArticle.image.alt,
+                  width: featuredArticle.image.width ?? 1200,
+                  height: featuredArticle.image.height ?? 900,
+                  sizes: "(max-width: 800px) 90vw, 55vw",
+                  quality: 75,
+                }).props}
+                loading="lazy"
+                decoding="async"
+              />
               <span className="image-disclosure">Illustrative stock · not Velvet Salon and Spa work</span>
             </Link>
             <div className="journal-featured-copy">
@@ -200,7 +223,18 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
             {articles.map((article) => (
               <article key={article.slug}>
                 <Link className="journal-card-image" href={`/journal/${article.slug}`} aria-label={`Read preview: ${article.title}`}>
-                  <Image src={article.image.src} alt={article.image.alt} fill sizes="(max-width: 700px) 90vw, 33vw" />
+                  <img
+                    {...getImageProps({
+                      src: article.image.src,
+                      alt: article.image.alt,
+                      width: article.image.width ?? 1200,
+                      height: article.image.height ?? 900,
+                      sizes: "(max-width: 700px) 90vw, 33vw",
+                      quality: 75,
+                    }).props}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <span className="image-disclosure">Illustrative stock · not Velvet Salon and Spa work</span>
                 </Link>
                 <p>{article.category} · Preview</p>
@@ -247,7 +281,18 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
               </p>
             </div>
             <div className="studio-editorial-image">
-              <Image src={media.studio.detail.src} alt={media.studio.detail.alt} fill sizes="(max-width: 700px) 90vw, 45vw" />
+              <img
+                {...getImageProps({
+                  src: media.studio.detail.src,
+                  alt: media.studio.detail.alt,
+                  width: media.studio.detail.width ?? 1200,
+                  height: media.studio.detail.height ?? 1400,
+                  sizes: "(max-width: 700px) 90vw, 45vw",
+                  quality: 75,
+                }).props}
+                loading="lazy"
+                decoding="async"
+              />
               <span className="image-disclosure">Illustrative concept image</span>
             </div>
           </div>
