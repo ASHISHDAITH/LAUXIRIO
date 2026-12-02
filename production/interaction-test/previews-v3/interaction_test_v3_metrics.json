@@ -1,0 +1,1803 @@
+{
+  "blender_version": "5.3.0",
+  "engine": "BLENDER_EEVEE",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "render_samples": 16,
+  "fps": 30,
+  "frame_start": 1,
+  "frame_end": 72,
+  "frames": 72,
+  "duration_seconds": 2.4,
+  "render_elapsed_seconds": 421.9,
+  "average_frame_seconds": 5.86,
+  "memory": {
+    "peak_working_set_mb": 3349.5,
+    "current_working_set_mb": 2199.8
+  },
+  "frame_validation": {
+    "frame_count": 72,
+    "first_frame": 1,
+    "last_frame": 72,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "freshness_check": "new staging directory and per-file modification timestamps"
+  },
+  "collision_audit": {
+    "passed": true,
+    "frame_count": 72,
+    "contact_frames": [
+      40,
+      42
+    ],
+    "pair_summaries": [
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Hand_Index_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Hand_Index_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Hand_Index_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Hand_Little_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Hand_Little_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Hand_Little_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Hand_Middle_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Hand_Middle_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Hand_Middle_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Hand_Palm",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Hand_Ring_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Hand_Ring_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Hand_Ring_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Hand_Thumb_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Hand_Thumb_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Hand_Thumb_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Hand_Wrist",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_head",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Mannequin_Head",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_neck",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Mannequin_Neck",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hair",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Distinct_Hair_Lock",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hair",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Hair_Lock_Strand_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hair",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Hair_Lock_Strand_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hair",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Hair_Lock_Strand_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hair",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Hair_Lock_Strand_04",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hair",
+        "object_a": "TEMP_Scissors_Upper_Blade",
+        "object_b": "TEMP_Hair_Lock_Strand_05",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Hand_Index_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Hand_Index_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Hand_Index_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Hand_Little_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Hand_Little_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Hand_Little_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Hand_Middle_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Hand_Middle_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Hand_Middle_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Hand_Palm",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Hand_Ring_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Hand_Ring_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Hand_Ring_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Hand_Thumb_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Hand_Thumb_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Hand_Thumb_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hand",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Hand_Wrist",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_head",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Mannequin_Head",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_neck",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Mannequin_Neck",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hair",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Distinct_Hair_Lock",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hair",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Hair_Lock_Strand_01",
+        "overlap_by_frame": [
+          {
+            "frame": 40,
+            "triangle_pair_count": 4,
+            "classification": "intended_contact"
+          },
+          {
+            "frame": 41,
+            "triangle_pair_count": 4,
+            "classification": "intended_contact"
+          },
+          {
+            "frame": 42,
+            "triangle_pair_count": 4,
+            "classification": "intended_contact"
+          }
+        ],
+        "frame_ranges": [
+          [
+            40,
+            42
+          ]
+        ],
+        "max_triangle_pair_count": 4
+      },
+      {
+        "category": "blade_hair",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Hair_Lock_Strand_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hair",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Hair_Lock_Strand_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hair",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Hair_Lock_Strand_04",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "blade_hair",
+        "object_a": "TEMP_Scissors_Lower_Blade",
+        "object_b": "TEMP_Hair_Lock_Strand_05",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_1",
+        "object_b": "TEMP_Hand_Index_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_1",
+        "object_b": "TEMP_Hand_Index_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_1",
+        "object_b": "TEMP_Hand_Index_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_1",
+        "object_b": "TEMP_Hand_Little_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_1",
+        "object_b": "TEMP_Hand_Little_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_1",
+        "object_b": "TEMP_Hand_Little_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_1",
+        "object_b": "TEMP_Hand_Middle_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_1",
+        "object_b": "TEMP_Hand_Middle_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_1",
+        "object_b": "TEMP_Hand_Middle_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_1",
+        "object_b": "TEMP_Hand_Ring_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_1",
+        "object_b": "TEMP_Hand_Ring_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_1",
+        "object_b": "TEMP_Hand_Ring_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_1",
+        "object_b": "TEMP_Hand_Thumb_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_1",
+        "object_b": "TEMP_Hand_Thumb_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_1",
+        "object_b": "TEMP_Hand_Thumb_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_2",
+        "object_b": "TEMP_Hand_Index_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_2",
+        "object_b": "TEMP_Hand_Index_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_2",
+        "object_b": "TEMP_Hand_Index_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_2",
+        "object_b": "TEMP_Hand_Little_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_2",
+        "object_b": "TEMP_Hand_Little_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_2",
+        "object_b": "TEMP_Hand_Little_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_2",
+        "object_b": "TEMP_Hand_Middle_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_2",
+        "object_b": "TEMP_Hand_Middle_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_2",
+        "object_b": "TEMP_Hand_Middle_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_2",
+        "object_b": "TEMP_Hand_Ring_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_2",
+        "object_b": "TEMP_Hand_Ring_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_2",
+        "object_b": "TEMP_Hand_Ring_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_2",
+        "object_b": "TEMP_Hand_Thumb_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_2",
+        "object_b": "TEMP_Hand_Thumb_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "loop_finger",
+        "object_a": "TEMP_Scissors_Handle_Loop_2",
+        "object_b": "TEMP_Hand_Thumb_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_01",
+        "object_b": "TEMP_Mannequin_Head",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_01",
+        "object_b": "TEMP_Hair_Cap",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_01",
+        "object_b": "TEMP_Distinct_Hair_Lock",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_01",
+        "object_b": "TEMP_Hair_Lock_Strand_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_01",
+        "object_b": "TEMP_Hair_Lock_Strand_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_01",
+        "object_b": "TEMP_Hair_Lock_Strand_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_01",
+        "object_b": "TEMP_Hair_Lock_Strand_04",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_01",
+        "object_b": "TEMP_Hair_Lock_Strand_05",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_02",
+        "object_b": "TEMP_Mannequin_Head",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_02",
+        "object_b": "TEMP_Hair_Cap",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_02",
+        "object_b": "TEMP_Distinct_Hair_Lock",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_02",
+        "object_b": "TEMP_Hair_Lock_Strand_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_02",
+        "object_b": "TEMP_Hair_Lock_Strand_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_02",
+        "object_b": "TEMP_Hair_Lock_Strand_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_02",
+        "object_b": "TEMP_Hair_Lock_Strand_04",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_02",
+        "object_b": "TEMP_Hair_Lock_Strand_05",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_03",
+        "object_b": "TEMP_Mannequin_Head",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_03",
+        "object_b": "TEMP_Hair_Cap",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_03",
+        "object_b": "TEMP_Distinct_Hair_Lock",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_03",
+        "object_b": "TEMP_Hair_Lock_Strand_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_03",
+        "object_b": "TEMP_Hair_Lock_Strand_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_03",
+        "object_b": "TEMP_Hair_Lock_Strand_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_03",
+        "object_b": "TEMP_Hair_Lock_Strand_04",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Index_03",
+        "object_b": "TEMP_Hair_Lock_Strand_05",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_01",
+        "object_b": "TEMP_Mannequin_Head",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_01",
+        "object_b": "TEMP_Hair_Cap",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_01",
+        "object_b": "TEMP_Distinct_Hair_Lock",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_01",
+        "object_b": "TEMP_Hair_Lock_Strand_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_01",
+        "object_b": "TEMP_Hair_Lock_Strand_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_01",
+        "object_b": "TEMP_Hair_Lock_Strand_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_01",
+        "object_b": "TEMP_Hair_Lock_Strand_04",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_01",
+        "object_b": "TEMP_Hair_Lock_Strand_05",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_02",
+        "object_b": "TEMP_Mannequin_Head",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_02",
+        "object_b": "TEMP_Hair_Cap",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_02",
+        "object_b": "TEMP_Distinct_Hair_Lock",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_02",
+        "object_b": "TEMP_Hair_Lock_Strand_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_02",
+        "object_b": "TEMP_Hair_Lock_Strand_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_02",
+        "object_b": "TEMP_Hair_Lock_Strand_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_02",
+        "object_b": "TEMP_Hair_Lock_Strand_04",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_02",
+        "object_b": "TEMP_Hair_Lock_Strand_05",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_03",
+        "object_b": "TEMP_Mannequin_Head",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_03",
+        "object_b": "TEMP_Hair_Cap",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_03",
+        "object_b": "TEMP_Distinct_Hair_Lock",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_03",
+        "object_b": "TEMP_Hair_Lock_Strand_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_03",
+        "object_b": "TEMP_Hair_Lock_Strand_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_03",
+        "object_b": "TEMP_Hair_Lock_Strand_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_03",
+        "object_b": "TEMP_Hair_Lock_Strand_04",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Little_03",
+        "object_b": "TEMP_Hair_Lock_Strand_05",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_01",
+        "object_b": "TEMP_Mannequin_Head",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_01",
+        "object_b": "TEMP_Hair_Cap",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_01",
+        "object_b": "TEMP_Distinct_Hair_Lock",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_01",
+        "object_b": "TEMP_Hair_Lock_Strand_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_01",
+        "object_b": "TEMP_Hair_Lock_Strand_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_01",
+        "object_b": "TEMP_Hair_Lock_Strand_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_01",
+        "object_b": "TEMP_Hair_Lock_Strand_04",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_01",
+        "object_b": "TEMP_Hair_Lock_Strand_05",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_02",
+        "object_b": "TEMP_Mannequin_Head",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_02",
+        "object_b": "TEMP_Hair_Cap",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_02",
+        "object_b": "TEMP_Distinct_Hair_Lock",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_02",
+        "object_b": "TEMP_Hair_Lock_Strand_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_02",
+        "object_b": "TEMP_Hair_Lock_Strand_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_02",
+        "object_b": "TEMP_Hair_Lock_Strand_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_02",
+        "object_b": "TEMP_Hair_Lock_Strand_04",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_02",
+        "object_b": "TEMP_Hair_Lock_Strand_05",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_03",
+        "object_b": "TEMP_Mannequin_Head",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_03",
+        "object_b": "TEMP_Hair_Cap",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_03",
+        "object_b": "TEMP_Distinct_Hair_Lock",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_03",
+        "object_b": "TEMP_Hair_Lock_Strand_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_03",
+        "object_b": "TEMP_Hair_Lock_Strand_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_03",
+        "object_b": "TEMP_Hair_Lock_Strand_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_03",
+        "object_b": "TEMP_Hair_Lock_Strand_04",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Middle_03",
+        "object_b": "TEMP_Hair_Lock_Strand_05",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Palm",
+        "object_b": "TEMP_Mannequin_Head",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Palm",
+        "object_b": "TEMP_Hair_Cap",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Palm",
+        "object_b": "TEMP_Distinct_Hair_Lock",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Palm",
+        "object_b": "TEMP_Hair_Lock_Strand_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Palm",
+        "object_b": "TEMP_Hair_Lock_Strand_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Palm",
+        "object_b": "TEMP_Hair_Lock_Strand_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Palm",
+        "object_b": "TEMP_Hair_Lock_Strand_04",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Palm",
+        "object_b": "TEMP_Hair_Lock_Strand_05",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_01",
+        "object_b": "TEMP_Mannequin_Head",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_01",
+        "object_b": "TEMP_Hair_Cap",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_01",
+        "object_b": "TEMP_Distinct_Hair_Lock",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_01",
+        "object_b": "TEMP_Hair_Lock_Strand_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_01",
+        "object_b": "TEMP_Hair_Lock_Strand_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_01",
+        "object_b": "TEMP_Hair_Lock_Strand_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_01",
+        "object_b": "TEMP_Hair_Lock_Strand_04",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_01",
+        "object_b": "TEMP_Hair_Lock_Strand_05",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_02",
+        "object_b": "TEMP_Mannequin_Head",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_02",
+        "object_b": "TEMP_Hair_Cap",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_02",
+        "object_b": "TEMP_Distinct_Hair_Lock",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_02",
+        "object_b": "TEMP_Hair_Lock_Strand_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_02",
+        "object_b": "TEMP_Hair_Lock_Strand_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_02",
+        "object_b": "TEMP_Hair_Lock_Strand_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_02",
+        "object_b": "TEMP_Hair_Lock_Strand_04",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_02",
+        "object_b": "TEMP_Hair_Lock_Strand_05",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_03",
+        "object_b": "TEMP_Mannequin_Head",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_03",
+        "object_b": "TEMP_Hair_Cap",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_03",
+        "object_b": "TEMP_Distinct_Hair_Lock",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_03",
+        "object_b": "TEMP_Hair_Lock_Strand_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_03",
+        "object_b": "TEMP_Hair_Lock_Strand_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_03",
+        "object_b": "TEMP_Hair_Lock_Strand_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_03",
+        "object_b": "TEMP_Hair_Lock_Strand_04",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Ring_03",
+        "object_b": "TEMP_Hair_Lock_Strand_05",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_01",
+        "object_b": "TEMP_Mannequin_Head",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_01",
+        "object_b": "TEMP_Hair_Cap",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_01",
+        "object_b": "TEMP_Distinct_Hair_Lock",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_01",
+        "object_b": "TEMP_Hair_Lock_Strand_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_01",
+        "object_b": "TEMP_Hair_Lock_Strand_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_01",
+        "object_b": "TEMP_Hair_Lock_Strand_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_01",
+        "object_b": "TEMP_Hair_Lock_Strand_04",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_01",
+        "object_b": "TEMP_Hair_Lock_Strand_05",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_02",
+        "object_b": "TEMP_Mannequin_Head",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_02",
+        "object_b": "TEMP_Hair_Cap",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_02",
+        "object_b": "TEMP_Distinct_Hair_Lock",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_02",
+        "object_b": "TEMP_Hair_Lock_Strand_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_02",
+        "object_b": "TEMP_Hair_Lock_Strand_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_02",
+        "object_b": "TEMP_Hair_Lock_Strand_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_02",
+        "object_b": "TEMP_Hair_Lock_Strand_04",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_02",
+        "object_b": "TEMP_Hair_Lock_Strand_05",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_03",
+        "object_b": "TEMP_Mannequin_Head",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_03",
+        "object_b": "TEMP_Hair_Cap",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_03",
+        "object_b": "TEMP_Distinct_Hair_Lock",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_03",
+        "object_b": "TEMP_Hair_Lock_Strand_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_03",
+        "object_b": "TEMP_Hair_Lock_Strand_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_03",
+        "object_b": "TEMP_Hair_Lock_Strand_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_03",
+        "object_b": "TEMP_Hair_Lock_Strand_04",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Thumb_03",
+        "object_b": "TEMP_Hair_Lock_Strand_05",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Wrist",
+        "object_b": "TEMP_Mannequin_Head",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Wrist",
+        "object_b": "TEMP_Hair_Cap",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Wrist",
+        "object_b": "TEMP_Distinct_Hair_Lock",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Wrist",
+        "object_b": "TEMP_Hair_Lock_Strand_01",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Wrist",
+        "object_b": "TEMP_Hair_Lock_Strand_02",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Wrist",
+        "object_b": "TEMP_Hair_Lock_Strand_03",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Wrist",
+        "object_b": "TEMP_Hair_Lock_Strand_04",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      },
+      {
+        "category": "hand_head_hair",
+        "object_a": "TEMP_Hand_Wrist",
+        "object_b": "TEMP_Hair_Lock_Strand_05",
+        "overlap_by_frame": [],
+        "frame_ranges": [],
+        "max_triangle_pair_count": 0
+      }
+    ]
+  },
+  "missing_image_textures": [],
+  "animation_scope": "Visible hand approach, controlled grip, one scissor closure and release, and restrained shape-key lock deflection; not a physical hair simulation or finished haircut.",
+  "temporary_assets_only": true,
+  "contact_sheet_frames": [
+    1,
+    18,
+    24,
+    30,
+    37,
+    40,
+    44,
+    52,
+    72
+  ]
+}
