@@ -17,7 +17,8 @@
  *   9  CSP checks                  inline CSP directive analysis
  *  10  SEO strict audit            scripts/seo-audit.mjs --strict
  *  11  responsive Playwright       smoke.spec.ts "Responsive layout integrity" @9 widths
- *  12  WebGL verification          playwright webgl.spec.ts
+ *  12  (retired) WebGL verification — the WebGL hero was replaced by static
+ *      salon media; responsive + smoke specs cover the homepage hero.
  *  13  production build            next build
  *  14  production server smoke     smoke.spec.ts "Route availability" + "Application shell"
  *
@@ -550,7 +551,6 @@ async function main() {
     markNotRun(9, "csp-checks", "Content-Security-Policy analysis", "inline CSP checks", reason);
     markNotRun(10, "seo-strict", "SEO audit (strict)", "node scripts/seo-audit.mjs --strict", reason);
     markNotRun(11, "responsive-playwright", "Responsive Playwright tests (9 widths)", "npx playwright test tests/e2e/smoke.spec.ts -g Responsive", reason);
-    markNotRun(12, "webgl-verification", "WebGL scene verification", "npx playwright test tests/e2e/webgl.spec.ts", reason);
     markNotRun(14, "production-smoke", "Production server smoke test", "npx playwright test tests/e2e/smoke.spec.ts -g \"Route availability\", then \"Application shell\", then \"Performance regression protection\"", reason);
   } else {
     console.log(`\nStarting production server on ${baseUrl} ...`);
@@ -572,7 +572,6 @@ async function main() {
           [9, "csp-checks", "Content-Security-Policy analysis", "inline CSP checks"],
           [10, "seo-strict", "SEO audit (strict)", "node scripts/seo-audit.mjs --strict"],
           [11, "responsive-playwright", "Responsive Playwright tests (9 widths)", "npx playwright test tests/e2e/smoke.spec.ts -g Responsive"],
-          [12, "webgl-verification", "WebGL scene verification", "npx playwright test tests/e2e/webgl.spec.ts"],
           [14, "production-smoke", "Production server smoke test", "npx playwright test tests/e2e/smoke.spec.ts -g \"Route availability\", then \"Application shell\", then \"Performance regression protection\""],
         ]) {
           markNotRun(category, id, label, command, reason);
@@ -606,7 +605,6 @@ async function main() {
 
         await runPlaywright(6, "accessibility-automation", "Accessibility automation (axe WCAG 2.2 AA)", ["tests/e2e/accessibility.spec.ts"]);
         await runPlaywright(11, "responsive-playwright", "Responsive Playwright tests (9 widths)", ["tests/e2e/smoke.spec.ts", "-g", "Responsive layout integrity"]);
-        await runPlaywright(12, "webgl-verification", "WebGL scene verification", ["tests/e2e/webgl.spec.ts"]);
         await runProductionSmoke();
       }
     } finally {
