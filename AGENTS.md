@@ -47,3 +47,8 @@ For homepage art direction and provenance checks, also use:
 - `.agents/agents/visual-qa-reviewer.md`
 
 Do not describe the Phase 30 AI concept imagery as the salon's actual interior, staff, client work or results. Keep its `unverified-placeholder` status until owner approval and replacement/rights evidence are documented.
+
+
+## Phase 31 homepage visual standard
+
+Read `docs/PHASE31_HOMEPAGE_REDESIGN.md` before homepage changes. Maintain the new full-height editorial hero, image-led service menu, secondary 3D craft section, real Seawoods address and WhatsApp-only enquiry path. Keep all Pexels images `licensed-review-pending` and visibly disclosed as stock imagery. Do not imply stock subjects are Velvet staff/clients, stock salon interiors are the actual premises, or photos document services performed by Velvet. Do not invent artist bios, reviews, prices, durations or booking confirmations.
