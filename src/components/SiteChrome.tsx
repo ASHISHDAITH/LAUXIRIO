@@ -2,6 +2,7 @@
 
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { business } from "@/config/business";
 import WhatsAppInquiry from "@/components/WhatsAppInquiry";
@@ -18,6 +19,7 @@ const links = [
 ];
 
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -38,7 +40,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKey);
     };
-  }, [menuOpen]);
+  }, [menuOpen, pathname]);
 
   return (
     <>
