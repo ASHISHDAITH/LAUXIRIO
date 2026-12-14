@@ -122,7 +122,7 @@ export const media = {
       "hero-portrait-29991415",
       "https://images.pexels.com/photos/29991415/pexels-photo-29991415.jpeg?cs=srgb&dl=pexels-toni-29991415.jpg&fm=jpg",
       "Toni (Pexels contributor)",
-      "https://www.pexels.com/search/long%20dark%20hair%20portrait/",
+      "https://images.pexels.com/photos/29991415/pexels-photo-29991415.jpeg?cs=srgb&dl=pexels-toni-29991415.jpg&fm=jpg",
       "Editorial portrait of a woman with long dark hair. Pexels stock photography; not a Velvet stylist, customer or client result.",
       ["Homepage hero portrait; illustrative stock only"],
     ),
