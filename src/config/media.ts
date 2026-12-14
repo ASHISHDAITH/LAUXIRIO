@@ -347,7 +347,7 @@ export const media = {
       "Green and gold salon interior with mirrors and styling chairs. Pexels stock image; not the actual Velvet Salon and Spa premises.",
       ["Homepage studio atmosphere; illustrative stock only"],
     ),
-  },,
+  },
   homepageServices: [
     pexelsArtwork(
       "signature-cut-9992816",
