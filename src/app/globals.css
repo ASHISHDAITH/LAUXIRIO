@@ -2174,7 +2174,18 @@ body:has(.velvet-home) footer .developer-credit { color: var(--vh-champagne); }
   width: 100%;
   height: 100%;
 }
-.vh-craft-stage .salon-scene-status { display: none; }
+.vh-craft-stage .salon-scene-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 .vh-craft-stage .salon-scene-unavailable {
   position: absolute;
   inset: 80px 8% 70px;
