@@ -1,86 +1,151 @@
 # Media asset register
 
-## Readiness
+## Current status (2026-12-13)
 
-The media catalog contains 14 `licensed-review-pending` Pexels stock references stored as optimized local WebP files and eight `unverified-placeholder` placements. Their source pages and Pexels platform-license URL are recorded, but separate model/property releases and other third-party permissions have not been verified; none is approved for final production use. They do not depict LAUXIRIO, constitute official campaign results, or imply endorsement. Do not repurpose them as staff, client results, or actual studio photography. No paid asset or subscription has been acquired.
+All 22 public media placements are served from original, project-owned SVG artwork created inside this repository. The catalog uses **14 unique SVG files** under `public/media/original/` across those 22 placements. No third-party images remain in public usage. The 14 Pexels stock references and eight Unsplash placeholder references that previously populated the catalog have been removed from public placements and are retained below for audit history only.
 
-The canonical per-placement metadata is in [`src/config/media.ts`](./src/config/media.ts). Run `npm run audit:media` to regenerate [`docs/MEDIA_AUDIT.md`](./docs/MEDIA_AUDIT.md). Eight placeholders remain: three artist portraits, two actual-studio images, and three lookbook images that did not have suitable face-free candidates. No real LAUXIRIO campaign, team, client-result, or studio media has been supplied; the optional campaign video remains unconfigured.
+| Item | Current record |
+|---|---|
+| Owner / creator recorded for current artwork | Velvet Salon and Spa |
+| Acquisition / creation date recorded | 2026-12-13 |
+| Rights classification | First-party artwork authored in this repository; no third-party rights holder is recorded |
+| Generator | [`scripts/generate-original-media.mjs`](./scripts/generate-original-media.mjs) |
+| Unique artwork files | `public/media/original/*.svg` (14 files) |
+| Public catalog placements | 22 |
+| Per-placement metadata | [`src/config/media.ts`](./src/config/media.ts) |
+| Replacement manifest | [`production/MASTER_MEDIA_REPLACEMENT_MANIFEST.csv`](./production/MASTER_MEDIA_REPLACEMENT_MANIFEST.csv) |
+| Audit command | `npm run audit:media` (regenerates [`docs/MEDIA_AUDIT.md`](./docs/MEDIA_AUDIT.md)) |
 
-## Selected free-source stock references
+The artwork is abstract and editorial: procedural line, texture and colour-field studies in the brand palette (obsidian `#11110f`, porcelain `#f4efe7`, bronze `#9c8061`, antique gold `#c8a878`, warm muted `#cfc7bb`). It does **not** depict identifiable people, customers, staff, the premises, or a trademarked product. It must not be described as real salon photography, an actual client result, actual staff, the physical premises, or verified campaign output.
 
-Each item is an illustrative reference only. Pexels' platform license is recorded for the free commercial-use terms; creator names are retained as provenance. Platform permission is distinct from full rights clearance. No separate model/property release documents or other third-party permission records are held, so keep the visible stock disclosures in place and do not imply endorsement.
+Each SVG is expected to carry a `<title>`, a `<desc>`, a `viewBox` and `preserveAspectRatio`. The project serves these SVGs through `next/image` with `dangerouslyAllowSVG: true` and `contentDispositionType: "attachment"`; retain the security and download behaviour documented in `next.config.ts`.
 
-| Pexels photo | Creator | Placement | Local optimized file | Original asset page |
-|---|---|---|---|---|
-| `6487888` | Matheus Wladeka | Homepage hero poster; Contact page hero | `public/media/hero/hero-stylist-detail.webp` | [Pexels](https://www.pexels.com/photo/close-up-of-the-hands-of-a-hairdresser-at-work-6487888/) |
-| `6503332` | Nadezhda Moryak | Signature cut service; Services page hero | `public/media/services/signature-cut-process.webp` | [Pexels](https://www.pexels.com/photo/close-up-photo-of-person-combing-a-hair-6503332/) |
-| `6391646` | Lyn [Lynbot] Michelle | Dimensional colour service | `public/media/services/dimensional-colour-curls.webp` | [Pexels](https://www.pexels.com/photo/a-back-view-of-a-woman-in-denim-jacket-with-a-curly-hair-6391646/) |
-| `23349912` | Oleskandra Biliak | Hair and scalp service | `public/media/services/hair-scalp-care-detail.webp` | [Pexels](https://www.pexels.com/photo/a-hairdresser-combing-clients-hair-23349912/) |
-| `15507425` | Alina Skazka | Bridal and occasion service | `public/media/services/bridal-updo-detail.webp` | [Pexels](https://www.pexels.com/photo/close-up-shot-of-woman-s-hair-15507425/) |
-| `28868043` | Jonathan Borba | Personal consultation service | `public/media/services/consultation-colour-swatches.webp` | [Pexels](https://www.pexels.com/photo/person-choosing-hair-color-from-sample-palette-28868043/) |
-| `23349887` | Oleskandra Biliak | Lookbook texture reference | `public/media/gallery/wet-hair-texture-study.webp` | [Pexels](https://www.pexels.com/photo/a-hand-holding-wet-hair-23349887/) |
-| `4066506` | Alexander Krivitskiy | Homepage secondary editorial image | `public/media/hero/hero-inset-hair-texture.webp` | [Pexels](https://www.pexels.com/photo/shallow-focus-photo-of-hair-4066506/) |
-| `3356170` | Engin Akyurt | Homepage philosophy image | `public/media/services/precision-cut-detail.webp` | [Pexels](https://www.pexels.com/photo/person-cutting-hair-3356170/) |
-| `12464843` | Izzet Çakallı | Grooming service | `public/media/services/grooming-detail.webp` | [Pexels](https://www.pexels.com/photo/shaving-and-equipment-at-the-barbershop-12464843/) |
-| `3993442` | cottonbro studio | Lookbook haircut and journal preview | `public/media/gallery/editorial-cut-process.webp` | [Pexels](https://www.pexels.com/photo/woman-getting-a-haircut-3993442/) |
-| `29555682` | Doğan Alpaslan Demir | Lookbook colour-process reference and journal preview | `public/media/gallery/colour-process-reference.webp` | [Pexels](https://www.pexels.com/photo/professional-hair-coloring-session-in-salon-29555682/) |
-| `38530649` | Luis Morales Torres | Lookbook bridal and occasion inspiration | `public/media/gallery/bridal-updo-inspiration.webp` | [Pexels](https://www.pexels.com/photo/wedding-hairstyle-preparation-in-bright-room-38530649/) |
-| `32329615` | Bulat843 🌙 | Lookbook grooming reference | `public/media/gallery/grooming-cut-detail.webp` | [Pexels](https://www.pexels.com/photo/professional-haircut-at-modern-barbershop-32329615/) |
+The current per-placement catalog records `status: "approved-owned"`, `creator: "Velvet Salon and Spa"`, a first-party source path, this register as the ownership record, in-repository authorship evidence, and `acquisitionDate: "2026-12-13"`. The Phase 28 audit reported 22 approved placements, zero pending rights review, zero placeholders and zero structural errors. Re-run the media audit after any asset or metadata changes; this register does not replace the audit output or any owner approval required for future photography.
 
-Every selected record links to the [Pexels License](https://www.pexels.com/license/) and has an acquisition date of 2026-11-25. The per-file derivative dimensions, alt text and intended placements are in `src/config/media.ts`. The selected stock photographs are not verified LAUXIRIO work and must remain visibly disclosed as illustrative.
+### Current replacement map
 
-The seven Phase 4B derivatives were also downloaded from the original Pexels pages on 2026-11-25 and optimized locally. Their derivatives retain the source aspect ratio or use a deliberate crop for the displayed card. Original source dimensions, crop notes, intended placements and the visible-person/branding review are in the assessment table below. Temporary assessment copies of rejected candidates were not retained.
+All 22 rows below refer to placements, not 22 distinct artwork files.
 
-## Phase 4B candidate assessment
-
-Fourteen original Pexels asset pages were reviewed on 2026-11-25. Original images were inspected before selection; all entries below link to the original page and the official [Pexels License](https://www.pexels.com/license/). A recorded platform license is not proof of model/property releases, trademark permissions or endorsement rights. Every selected derivative remains `licensed-review-pending`, with no third-party release evidence recorded.
-
-| Photo | Creator | Original page | License | Source dimensions | Placement evaluated | Visual / rights review | Decision |
-|---|---|---|---|---:|---|---|---|
-| `4066506` | Alexander Krivitskiy | [Pexels](https://www.pexels.com/photo/shallow-focus-photo-of-hair-4066506/) | [Pexels License](https://www.pexels.com/license/) | 4560 × 6000 | Homepage secondary editorial image | Warm, dark hair texture and negative space; original includes part of a face, excluded from the shipped crop. Model/property permissions are still unverified. | Selected; `licensed-review-pending` |
-| `3356170` | Engin Akyurt | [Pexels](https://www.pexels.com/photo/person-cutting-hair-3356170/) | [Pexels License](https://www.pexels.com/license/) | 6720 × 4480 | Homepage philosophy image | Precise scissors/comb detail; hands and client hair are visible, with no face in the crop. Any relevant model/property permissions remain unverified. | Selected; `licensed-review-pending` |
-| `12464843` | Izzet Çakallı | [Pexels](https://www.pexels.com/photo/shaving-and-equipment-at-the-barbershop-12464843/) | [Pexels License](https://www.pexels.com/license/) | 6000 × 4000 | Grooming service | Short-hair craft detail; the displayed crop excludes the barber's partial face. Client hair and hands remain visible; releases are not documented. | Selected; `licensed-review-pending` |
-| `3993442` | cottonbro studio | [Pexels](https://www.pexels.com/photo/woman-getting-a-haircut-3993442/) | [Pexels License](https://www.pexels.com/license/) | 3572 × 5358 | Lookbook haircut / journal preview | Dark, close process framing with no face in the crop. Client/stylist and salon-setting permissions remain unverified. | Selected; `licensed-review-pending` |
-| `29555682` | Doğan Alpaslan Demir | [Pexels](https://www.pexels.com/photo/professional-hair-coloring-session-in-salon-29555682/) | [Pexels License](https://www.pexels.com/license/) | 7728 × 5152 | Lookbook colour-process reference / journal preview | Foil placement and hands are visible; no face or legible brand is in the crop. This depicts a process, not a finished result. Releases and property permissions remain unverified. | Selected; `licensed-review-pending` |
-| `38530649` | Luis Morales Torres | [Pexels](https://www.pexels.com/photo/wedding-hairstyle-preparation-in-bright-room-38530649/) | [Pexels License](https://www.pexels.com/license/) | 3376 × 6000 | Lookbook bridal/occasion inspiration | Rear updo and stylist's hand; no face or visible logo in the selected crop. Model, wardrobe and property permissions remain unverified. | Selected; `licensed-review-pending` |
-| `32329615` | Bulat843 🌙 | [Pexels](https://www.pexels.com/photo/professional-haircut-at-modern-barbershop-32329615/) | [Pexels License](https://www.pexels.com/license/) | 1999 × 3553 | Lookbook grooming | Tight crop shows a short haircut and stylist's hand while excluding the barber's face. Client/property releases are not documented. | Selected; `licensed-review-pending` |
-| `34602190` | Caleb Oquendo | [Pexels](https://www.pexels.com/photo/elegant-bridal-hairstyle-with-butterfly-clips-34602190/) | [Pexels License](https://www.pexels.com/license/) | 3648 × 5472 | Lookbook bridal/occasion | Stylist's face is visible; butterfly clips and red wardrobe feel less aligned with the quiet-luxury direction. Separate releases are not documented. | Rejected |
-| `7752412` | Arina Krasnikova | [Pexels](https://www.pexels.com/photo/a-beautiful-woman-with-dyed-hair-7752412/) | [Pexels License](https://www.pexels.com/license/) | 4000 × 2670 | Lookbook colour | Identifiable profile and highly saturated pink hair; model-release evidence is absent and the colour treatment is not a fit. | Rejected |
-| `3993132` | cottonbro studio | [Pexels](https://www.pexels.com/photo/person-holding-a-stainless-steel-spoon-3993132/) | [Pexels License](https://www.pexels.com/license/) | 3928 × 5892 | Homepage/service colour process | Product packaging and possible trademarks are visible; it is from the same cottonbro salon series as `3993442`, so only one image from that series was selected. | Rejected |
-| `4981476` | Maria Geller | [Pexels](https://www.pexels.com/photo/close-up-shot-of-an-applying-hair-coloring-4981476/) | [Pexels License](https://www.pexels.com/license/) | 6000 × 4000 | Lookbook colour study | No face is visible, but the coral/red dye is unusually vivid for the natural, restrained palette. Rights releases remain unverified. | Rejected |
-| `14581433` | Trần Long | [Pexels](https://www.pexels.com/photo/hand-behind-sitting-woman-14581433/) | [Pexels License](https://www.pexels.com/license/) | 5304 × 7952 | Editorial styling | Identifiable client profile and strongly coloured wardrobe dominate; model-release evidence is absent and the frame is visually busy. | Rejected |
-| `17387800` | sergio carvajal | [Pexels](https://www.pexels.com/photo/beautiful-brunette-woman-with-hands-on-face-17387800/) | [Pexels License](https://www.pexels.com/license/) | 4000 × 6000 | Beauty editorial | Face-dominant makeup portrait with no hair-service context; model release is unverified and a face-free candidate was preferred. | Rejected |
-| `9146943` | Лена Gromakova | [Pexels](https://www.pexels.com/photo/interior-of-hairdresser-saloon-9146943/) | [Pexels License](https://www.pexels.com/license/) | 4032 × 3024 | Homepage/studio concept | Empty barbershop includes visible `UPPERCUT` branding and branded products. It could also be mistaken for LAUXIRIO's premises; not used. | Rejected |
-
-Pexels search-result thumbnails whose original asset pages returned 403 were not treated as verified candidates, downloaded or integrated. One unrelated search false-positive (`4076442`) was excluded after its official page described animal fur rather than human hair.
-
-## Candidate source terms research
-
-Official pages checked 2026-11-25. This is a sourcing checklist, not legal advice or an approval of any asset:
-
-| Source | Official information reviewed | What still requires asset-level review |
+| Placement | Previous source | Current artwork |
 |---|---|---|
-| [Adobe Stock licensing](https://stock.adobe.com/license-terms) | Multiple license types and restrictions apply; editorial-only content is not a general commercial campaign asset. | Chosen license tier, creator, releases, permitted website use and applicable restrictions. |
-| [Artgrid licensing](https://artgrid.io/license) | The official page returned a JavaScript loading shell in this research environment; its terms could not be verified. | Read current terms and confirm subscription, project and commercial use directly before selecting anything. |
-| [Motion Array licensing](https://motionarray.com/license/) | Its official overview describes member-project coverage and flags editorial-use-only material as restricted for commercial use. | Asset restrictions, active-subscription/project conditions, releases and retained proof of license. |
-| [Envato Elements license](https://help.elements.envato.com/hc/en-us/articles/360000628966-Envato-Elements-License) | Items are licensed for a specified project/end product; the license record must be registered for each use. | Project registration, subscription/terms at acquisition, creator, releases and permitted commercial use. |
-| [Unsplash License](https://unsplash.com/license) | The platform publishes a general license; use of a CDN image does not identify its original page or resolve model, property, trademark or endorsement concerns. | Original photo page, contributor, current terms, commercial context and any necessary releases. |
-| [Pexels License](https://www.pexels.com/license/) | Its official page allows free commercial use without required attribution, with restrictions including no implied endorsement and limits involving identifiable people/brands. | Original asset page, creator, consent/releases, trademarks, context and accurate attribution records for internal audit. |
+| Homepage hero poster | Pexels `6487888` | `public/media/original/hero-poster.svg` |
+| Homepage secondary editorial image | Pexels `4066506` | `public/media/original/hero-inset.svg` |
+| Homepage philosophy section | Pexels `3356170` | `public/media/original/service-detail.svg` |
+| Service menu: signature cut | Pexels `6503332` | `public/media/original/gallery-editorial.svg` |
+| Service menu: dimensional colour | Pexels `6391646` | `public/media/original/gallery-colour.svg` |
+| Service menu: hair and scalp care | Pexels `23349912` | `public/media/original/gallery-texture.svg` |
+| Service menu: grooming | Pexels `12464843` | `public/media/original/gallery-grooming.svg` |
+| Service menu: bridal and occasion | Pexels `15507425` | `public/media/original/gallery-bridal.svg` |
+| Service menu: consultation | Pexels `28868043` | `public/media/original/gallery-styling.svg` |
+| Lookbook: haircuts and styling | Pexels `3993442` | `public/media/original/gallery-editorial.svg` |
+| Lookbook: colour | Pexels `29555682` | `public/media/original/gallery-colour.svg` |
+| Lookbook: bridal and occasion styling | Pexels `38530649` | `public/media/original/gallery-bridal.svg` |
+| Lookbook: grooming | Pexels `32329615` | `public/media/original/gallery-grooming.svg` |
+| Lookbook: texture | Pexels `23349887` | `public/media/original/gallery-texture.svg` |
+| Lookbook: editorial styling | Unsplash placeholder | `public/media/original/gallery-styling.svg` |
+| Lookbook: beauty editorial | Unsplash placeholder | `public/media/original/gallery-portrait.svg` |
+| Lookbook: colour study | Unsplash placeholder | `public/media/original/gallery-colour-study.svg` |
+| Artists: hair artist placeholder | Unsplash placeholder | `public/media/original/artist-profile.svg` |
+| Artists: colour artist placeholder | Unsplash placeholder | `public/media/original/artist-profile.svg` |
+| Artists: beauty and grooming placeholder | Unsplash placeholder | `public/media/original/artist-profile.svg` |
+| Studio: interior concept | Unsplash placeholder | `public/media/original/studio-interior.svg` |
+| Studio: detail concept | Unsplash placeholder | `public/media/original/studio-detail.svg` |
 
-Free availability is not the same as ownership, endorsement, or a separate model/property release. No stock artist portraits, campaign video, or actual-studio photographs have been selected.
+---
 
-## Registering approved files
+## Historical archive — `REMOVED_FROM_PUBLIC_USAGE`
 
-For each approved item:
+The following sections are retained for provenance and audit history only. **None of these third-party assets remains in current public usage.** Historical optimized `.webp` derivatives may still exist under `public/media/{hero,services,gallery}/`; their presence on disk does not mean they are approved or referenced by the current public catalog. The old remote `images.unsplash.com` placeholder URLs were removed from current placements.
 
-1. Retain the original asset page, creator name, license terms/receipt, acquisition date, model/property release evidence where relevant, and owner approval.
-2. Record `src`, accurate alt text, intrinsic width/height, `creator`, `sourceUrl`, `licenseUrl`, `acquisitionDate`, all `intendedPlacement` values and an explicit approved status in `src/config/media.ts`.
-3. Use `licensed-review-pending` when the source and platform-license record are present but model/property releases or other third-party permissions remain unverified. Use `approved-owned` or `approved-licensed` only after applicable ownership/license evidence and relevant releases/permissions are documented.
-4. Put optimized approved images under `public/media/{hero,studio,services,artists,gallery}/`; put approved MP4/WebM files under `public/media/video/`.
-5. Run `npm run audit:media`; investigate every error and review the local image on desktop and mobile before removing its placeholder disclosure.
+### Archived Pexels stock references (14; all `REMOVED_FROM_PUBLIC_USAGE`)
 
-Do not scrape competitor sites, reuse competitor campaigns, use watermarked previews, bypass paywalls, imply that stock models are employees/customers, or buy assets/start paid subscriptions without owner approval.
+These references were previously recorded as `licensed-review-pending`, with an acquisition date of 2026-11-25 and a Pexels platform-license URL. The platform license and creator attribution were recorded as provenance, but separate model/property releases and other third-party permission records were not held. Therefore, none of these assets was approved for final public use.
+
+| Pexels photo | Creator as recorded | Former placement | Former local file | Original asset page | Disposition |
+|---|---|---|---|---|---|
+| `6487888` | Matheus Wladeka | Homepage hero poster | `public/media/hero/hero-stylist-detail.webp` | [Pexels](https://www.pexels.com/photo/close-up-of-the-hands-of-a-hairdresser-at-work-6487888/) | `REMOVED_FROM_PUBLIC_USAGE` |
+| `4066506` | Alexander Krivitskiy | Homepage secondary editorial image | `public/media/hero/hero-inset-hair-texture.webp` | [Pexels](https://www.pexels.com/photo/shallow-focus-photo-of-hair-4066506/) | `REMOVED_FROM_PUBLIC_USAGE` |
+| `3356170` | Engin Akyurt | Homepage philosophy image | `public/media/services/precision-cut-detail.webp` | [Pexels](https://www.pexels.com/photo/person-cutting-hair-3356170/) | `REMOVED_FROM_PUBLIC_USAGE` |
+| `6503332` | Nadezhda Moryak | Signature cut service | `public/media/services/signature-cut-process.webp` | [Pexels](https://www.pexels.com/photo/close-up-photo-of-person-combing-a-hair-6503332/) | `REMOVED_FROM_PUBLIC_USAGE` |
+| `6391646` | Lyn [Lynbot] Michelle | Dimensional colour service | `public/media/services/dimensional-colour-curls.webp` | [Pexels](https://www.pexels.com/photo/a-back-view-of-a-woman-in-denim-jacket-with-a-curly-hair-6391646/) | `REMOVED_FROM_PUBLIC_USAGE` |
+| `23349912` | Oleskandra Biliak | Hair and scalp service | `public/media/services/hair-scalp-care-detail.webp` | [Pexels](https://www.pexels.com/photo/a-hairdresser-combing-clients-hair-23349912/) | `REMOVED_FROM_PUBLIC_USAGE` |
+| `12464843` | Izzet Çakallı | Grooming service | `public/media/services/grooming-detail.webp` | [Pexels](https://www.pexels.com/photo/shaving-and-equipment-at-the-barbershop-12464843/) | `REMOVED_FROM_PUBLIC_USAGE` |
+| `15507425` | Alina Skazka | Bridal and occasion service | `public/media/services/bridal-updo-detail.webp` | [Pexels](https://www.pexels.com/photo/close-up-shot-of-woman-s-hair-15507425/) | `REMOVED_FROM_PUBLIC_USAGE` |
+| `28868043` | Jonathan Borba | Personal consultation service | `public/media/services/consultation-colour-swatches.webp` | [Pexels](https://www.pexels.com/photo/person-choosing-hair-color-from-sample-palette-28868043/) | `REMOVED_FROM_PUBLIC_USAGE` |
+| `3993442` | cottonbro studio | Lookbook haircut / journal preview | `public/media/gallery/editorial-cut-process.webp` | [Pexels](https://www.pexels.com/photo/woman-getting-a-haircut-3993442/) | `REMOVED_FROM_PUBLIC_USAGE` |
+| `29555682` | Doğan Alpaslan Demir | Lookbook colour-process / journal preview | `public/media/gallery/colour-process-reference.webp` | [Pexels](https://www.pexels.com/photo/professional-hair-coloring-session-in-salon-29555682/) | `REMOVED_FROM_PUBLIC_USAGE` |
+| `38530649` | Luis Morales Torres | Lookbook bridal / occasion | `public/media/gallery/bridal-updo-inspiration.webp` | [Pexels](https://www.pexels.com/photo/wedding-hairstyle-preparation-in-bright-room-38530649/) | `REMOVED_FROM_PUBLIC_USAGE` |
+| `32329615` | Bulat843 | Lookbook grooming | `public/media/gallery/grooming-cut-detail.webp` | [Pexels](https://www.pexels.com/photo/professional-haircut-at-modern-barbershop-32329615/) | `REMOVED_FROM_PUBLIC_USAGE` |
+| `23349887` | Oleskandra Biliak | Lookbook texture | `public/media/gallery/wet-hair-texture-study.webp` | [Pexels](https://www.pexels.com/photo/a-hand-holding-wet-hair-23349887/) | `REMOVED_FROM_PUBLIC_USAGE` |
+
+### Archived Unsplash placeholders (8; all `REMOVED_FROM_PUBLIC_USAGE`)
+
+These were illustrative placeholders referenced through `images.unsplash.com`, without recorded creator, original asset page, license record or acquisition date. They were not verified salon content and are no longer referenced by the current public catalog.
+
+| Former placement | Former reference | Disposition |
+|---|---|---|
+| Lookbook: editorial styling | `https://images.unsplash.com/photo-1526047932273-341f2a7631f9?...` | `REMOVED_FROM_PUBLIC_USAGE` |
+| Lookbook: beauty editorial | `https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?...` | `REMOVED_FROM_PUBLIC_USAGE` |
+| Lookbook: colour study | `https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?...` | `REMOVED_FROM_PUBLIC_USAGE` |
+| Artists: hair artist placeholder | `https://images.unsplash.com/photo-1494790108377-be9c29b29330?...` | `REMOVED_FROM_PUBLIC_USAGE` |
+| Artists: colour artist placeholder | `https://images.unsplash.com/photo-1500648767791-00dcc994a43e?...` | `REMOVED_FROM_PUBLIC_USAGE` |
+| Artists: beauty and grooming placeholder | `https://images.unsplash.com/photo-1534528741775-53994a69daeb?...` | `REMOVED_FROM_PUBLIC_USAGE` |
+| Studio: interior concept | `https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?...` | `REMOVED_FROM_PUBLIC_USAGE` |
+| Studio: detail concept | `https://images.unsplash.com/photo-1560869713-7d0a29430803?...` | `REMOVED_FROM_PUBLIC_USAGE` |
+
+### Archived Phase 4B candidate assessment (historical)
+
+Fourteen original Pexels asset pages were reviewed on 2026-11-25. The table documents the selection decision at that time. Every selected derivative was subsequently removed from public usage and replaced with first-party artwork. A recorded platform license was never treated as proof of model/property releases, trademark permissions or endorsement rights.
+
+| Photo | Creator as recorded | Original page | Source dimensions | Placement evaluated | Historical visual / rights review | Former decision |
+|---|---|---|---:|---|---|---|
+| `4066506` | Alexander Krivitskiy | [Pexels](https://www.pexels.com/photo/shallow-focus-photo-of-hair-4066506/) | 4560 × 6000 | Homepage secondary editorial image | Warm, dark hair texture and negative space; original included part of a face, excluded from the shipped crop. Model/property permissions were unverified. | Selected; later removed from public usage |
+| `3356170` | Engin Akyurt | [Pexels](https://www.pexels.com/photo/person-cutting-hair-3356170/) | 6720 × 4480 | Homepage philosophy image | Scissors/comb detail; hands and client hair visible, no face in the crop. Relevant permissions were unverified. | Selected; later removed from public usage |
+| `12464843` | Izzet Çakallı | [Pexels](https://www.pexels.com/photo/shaving-and-equipment-at-the-barbershop-12464843/) | 6000 × 4000 | Grooming service | Short-hair craft detail; crop excluded the barber's partial face. Client hair and hands remained visible; releases were not documented. | Selected; later removed from public usage |
+| `3993442` | cottonbro studio | [Pexels](https://www.pexels.com/photo/woman-getting-a-haircut-3993442/) | 3572 × 5358 | Lookbook haircut / journal preview | Dark, close process framing with no face in the crop. Client/stylist and salon-setting permissions were unverified. | Selected; later removed from public usage |
+| `29555682` | Doğan Alpaslan Demir | [Pexels](https://www.pexels.com/photo/professional-hair-coloring-session-in-salon-29555682/) | 7728 × 5152 | Lookbook colour-process / journal preview | Foil placement and hands visible; no face or legible brand in crop. Depicted a process, not a finished result. Releases/property permissions were unverified. | Selected; later removed from public usage |
+| `38530649` | Luis Morales Torres | [Pexels](https://www.pexels.com/photo/wedding-hairstyle-preparation-in-bright-room-38530649/) | 3376 × 6000 | Lookbook bridal / occasion | Rear updo and stylist's hand; no face or visible logo in selected crop. Model, wardrobe and property permissions were unverified. | Selected; later removed from public usage |
+| `32329615` | Bulat843 | [Pexels](https://www.pexels.com/photo/professional-haircut-at-modern-barbershop-32329615/) | 1999 × 3553 | Lookbook grooming | Tight crop showed a short haircut and stylist's hand while excluding the barber's face. Client/property releases were not documented. | Selected; later removed from public usage |
+| `34602190` | Caleb Oquendo | [Pexels](https://www.pexels.com/photo/elegant-bridal-hairstyle-with-butterfly-clips-34602190/) | 3648 × 5472 | Lookbook bridal / occasion | Stylist's face visible; butterfly clips and red wardrobe were less aligned with the intended direction. Separate releases were not documented. | Rejected |
+| `7752412` | Arina Krasnikova | [Pexels](https://www.pexels.com/photo/a-beautiful-woman-with-dyed-hair-7752412/) | 4000 × 2670 | Lookbook colour | Identifiable profile and saturated pink hair; model-release evidence absent and colour treatment was not a fit. | Rejected |
+| `3993132` | cottonbro studio | [Pexels](https://www.pexels.com/photo/person-holding-a-stainless-steel-spoon-3993132/) | 3928 × 5892 | Homepage / service colour process | Product packaging and possible trademarks visible; same creator series as `3993442`, so only one from that series was selected. | Rejected |
+| `4981476` | Maria Geller | [Pexels](https://www.pexels.com/photo/close-up-shot-of-an-applying-hair-coloring-4981476/) | 6000 × 4000 | Lookbook colour study | No face visible, but coral/red dye was unusually vivid for the intended restrained palette. Releases remained unverified. | Rejected |
+| `14581433` | Trần Long | [Pexels](https://www.pexels.com/photo/hand-behind-sitting-woman-14581433/) | 5304 × 7952 | Editorial styling | Identifiable client profile and strongly coloured wardrobe dominated the frame; model-release evidence absent. | Rejected |
+| `17387800` | sergio carvajal | [Pexels](https://www.pexels.com/photo/beautiful-brunette-woman-with-hands-on-face-17387800/) | 4000 × 6000 | Beauty editorial | Face-dominant makeup portrait without hair-service context; model release unverified. | Rejected |
+| `9146943` | Лена Gromakova | [Pexels](https://www.pexels.com/photo/interior-of-hairdresser-saloon-9146943/) | 4032 × 3024 | Homepage / studio concept | Empty barbershop included visible `UPPERCUT` branding and branded products and could be mistaken for the salon's premises. | Rejected |
+
+Pexels search-result thumbnails whose original asset pages returned 403 were not treated as verified candidates, downloaded or integrated. One unrelated search false-positive (`4076442`) was excluded after its official page described animal fur rather than human hair. Temporary assessment copies of rejected candidates were not retained.
+
+### Archived candidate source-terms research (historical)
+
+Official pages were checked on 2026-11-25. This table is a sourcing checklist, not legal advice or approval of any asset. The terms research does not change the current first-party media status.
+
+| Source | Historical note | Asset-level checks that would still have been required |
+|---|---|---|
+| [Adobe Stock licensing](https://stock.adobe.com/license-terms) | License tiers and restrictions vary; editorial-only content is not a general commercial asset. | Chosen tier, creator, releases, permitted website use and applicable restrictions. |
+| [Artgrid licensing](https://artgrid.io/license) | The official page returned a JavaScript loading shell in the research environment; terms could not be verified then. | Read current terms and confirm subscription, project and commercial use directly before selection. |
+| [Motion Array licensing](https://motionarray.com/license/) | Member-project coverage and restrictions for editorial-use-only material were noted. | Asset restrictions, subscription/project conditions, releases and retained proof of license. |
+| [Envato Elements license](https://help.elements.envato.com/hc/en-us/articles/360000628966-Envato-Elements-License) | Items are licensed for a specified project/end product; registration is required for each use. | Project registration, subscription/terms at acquisition, creator, releases and commercial-use permission. |
+| [Unsplash License](https://unsplash.com/license) | A CDN URL alone does not identify the original page or resolve model, property, trademark or endorsement concerns. | Original photo page, contributor, applicable terms, commercial context and required releases. |
+| [Pexels License](https://www.pexels.com/license/) | The platform license was recorded as allowing free commercial use subject to restrictions, including no implied endorsement and limits involving identifiable people/brands. | Original asset page, creator, consent/releases, trademarks, context and accurate provenance. |
+
+Free availability is not ownership, endorsement or a substitute for a separate model/property release. No stock artist portraits, campaign video or actual-studio photographs were selected for the current public site.
+
+---
+
+## Registering future approved files
+
+For each future approved asset:
+
+1. Retain the original source or authorship record, creator name, applicable license/ownership terms, acquisition date, model/property release evidence where relevant, and owner approval.
+2. Record `src`, accurate alt text, intrinsic width/height, `creator`, `sourceUrl`, `licenseUrl`, `thirdPartyRightsEvidence`, `acquisitionDate`, all `intendedPlacement` values and an explicit status in `src/config/media.ts`.
+3. Use `approved-owned` only for first-party artwork with documented authorship. Use `approved-licensed` only after the applicable third-party license and relevant releases/permissions are documented. Use a pending or placeholder status when evidence is incomplete.
+4. Put approved original artwork under `public/media/original/`; put approved MP4/WebM campaign files under `public/media/video/`.
+5. Run `npm run audit:media` and investigate every error before changing an asset's status.
+6. Keep visible disclosures accurate. Do not imply that abstract artwork is real photography, staff, clients, salon premises or a completed client result.
+
+Do not scrape competitor sites, reuse competitor campaigns, use watermarked previews, bypass paywalls, imply that stock models are employees/customers, or purchase assets/start paid subscriptions without owner approval.
 
 ## Hero video slot
 
-No campaign video is present or configured. Keep `NEXT_PUBLIC_LAUXIRIO_HERO_VIDEO_SRC` unset until an actual licensed/owned file exists under `public/media/video/` and its provenance is registered. See [`docs/HERO_MEDIA.md`](./docs/HERO_MEDIA.md).
+No campaign video is present or configured. Keep `NEXT_PUBLIC_LAUXIRIO_HERO_VIDEO_SRC` unset until an actual owned or appropriately licensed file exists under `public/media/video/` and its provenance and permissions are registered. See [`docs/HERO_MEDIA.md`](./docs/HERO_MEDIA.md).

@@ -1,0 +1,99 @@
+{
+  "phase": "26",
+  "title": "Velvet Salon and Spa — Phase 26 automated quality manifest",
+  "generatedAt": "2026-12-13T03:47:52.897Z",
+  "mirrors": "production/MASTER_TEST_MANIFEST.json",
+  "gateRunner": "node scripts/quality-gate.mjs (npm run quality)",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "win32",
+    "baseUrl": "http://127.0.0.1:3210"
+  },
+  "statusVocabulary": {
+    "PASS": "the check ran and passed",
+    "FAIL": "the check ran and the application failed it",
+    "BLOCKED": "the check needs an external service that is absent",
+    "NOT_RUN": "the check could not start because an upstream step failed",
+    "INFRASTRUCTURE_FAILURE": "the tooling/browser failed to execute the check"
+  },
+  "exitCode": 0,
+  "gateExitCode": 0,
+  "exitCodeLegend": {
+    "0": "no FAIL and no INFRASTRUCTURE_FAILURE",
+    "1": "at least one FAIL",
+    "2": "no FAIL, but at least one INFRASTRUCTURE_FAILURE"
+  },
+  "checks": [
+    { "category": 1, "id": "lint", "label": "ESLint", "command": "npm run lint", "status": "PASS", "exitCode": 0, "durationMs": 14348, "note": null },
+    { "category": 2, "id": "typescript", "label": "TypeScript (tsc --noEmit)", "command": "npm run typecheck", "status": "PASS", "exitCode": 0, "durationMs": 8069, "note": null },
+    { "category": 3, "id": "vitest", "label": "Vitest — unit tests", "command": "npx vitest run tests/unit", "status": "PASS", "exitCode": 0, "durationMs": 9660, "note": "4 test files, 25 tests passed" },
+    { "category": 4, "id": "integration-tests", "label": "Vitest — integration tests (route handlers, mocked)", "command": "npx vitest run tests/integration", "status": "PASS", "exitCode": 0, "durationMs": 4329, "note": "1 test file, 3 tests passed" },
+    {
+      "category": 5,
+      "id": "api-tests",
+      "label": "API contract tests (live HTTP)",
+      "command": "inline fetch checks against the production server",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 119,
+      "note": "GET /api/health -> 200 (status=ok, content=local, whatsapp=unconfigured, no url/host/credential tokens); GET /api/appointments -> 404 (retired); GET /api/admin/appointments -> 404 (retired); GET unknown API route -> 404"
+    },
+    { "category": 6, "id": "accessibility-automation", "label": "Accessibility automation (axe WCAG 2.2 AA)", "command": "npx playwright test tests/e2e/accessibility.spec.ts", "status": "PASS", "exitCode": 0, "durationMs": 84212, "note": "16 tests passed" },
+    { "category": 7, "id": "security-audit", "label": "npm audit (dependency vulnerabilities)", "command": "npm audit --json", "status": "PASS", "exitCode": 0, "durationMs": 2630, "note": "total=0 info=0 low=0 moderate=0 high=0 critical=0 — no high/critical vulnerabilities" },
+    { "category": 8, "id": "header-checks", "label": "Security headers", "command": "node scripts/verify-headers.mjs <url>", "status": "PASS", "exitCode": 0, "durationMs": 840, "note": "12/12 sampled routes passed" },
+    { "category": 9, "id": "csp-checks", "label": "Content-Security-Policy analysis", "command": "inline CSP directive analysis on / and /contact", "status": "PASS", "exitCode": 0, "durationMs": 58, "note": "mode=report-only" },
+    { "category": 10, "id": "seo-strict", "label": "SEO audit (strict)", "command": "node scripts/seo-audit.mjs --strict --base-url <url>", "status": "PASS", "exitCode": 0, "durationMs": 6900, "note": "12 page records (9 configured public routes + 3 linked journal articles); 0 errors, 0 warnings, 1 configuration notice (NEXT_PUBLIC_SITE_URL unset)" },
+    { "category": 11, "id": "responsive-playwright", "label": "Responsive Playwright tests (9 widths)", "command": "npx playwright test tests/e2e/smoke.spec.ts -g Responsive layout integrity", "status": "PASS", "exitCode": 0, "durationMs": 17002, "note": "9 tests passed across the 9 standard viewport widths" },
+    { "category": 12, "id": "webgl-verification", "label": "WebGL scene verification", "command": "npx playwright test tests/e2e/webgl.spec.ts", "status": "PASS", "exitCode": 0, "durationMs": 177090, "note": "10 tests passed" },
+    { "category": 13, "id": "production-build", "label": "Production build (next build)", "command": "npm run build", "status": "PASS", "exitCode": 0, "durationMs": 36831, "note": "build succeeds; no /admin, /api/appointments or /api/admin/appointments route" },
+    { "category": 14, "id": "production-smoke", "label": "Production server smoke test", "command": "npx playwright test tests/e2e/smoke.spec.ts -g \"<each of: Route availability / Application shell / Performance regression protection>\"", "status": "PASS", "exitCode": 0, "durationMs": 26020, "note": "Route availability 7 passed; Application shell 2 passed; Performance regression protection 2 passed" }
+  ],
+  "auxiliaryChecks": [
+    { "id": "search-cluster-strict", "command": "npm run search:cluster:strict", "status": "PASS", "exitCode": 0, "note": "31/31 components assessed; FAIL 0, PASS 1, PARTIAL 20, OWNER ACTION 6, NOT MEASURED 4, NOT APPLICABLE 0" },
+    { "id": "media-audit", "command": "npm run audit:media", "status": "PASS", "exitCode": 0, "note": "Production media status: READY; 22 entries inspected, 22 approved-owned, 0 placeholders, 0 broken/empty local image files, 0 structural errors" }
+  ],
+  "summary": {
+    "total": 14,
+    "pass": 14,
+    "fail": 0,
+    "blocked": 0,
+    "notRun": 0,
+    "infrastructureFailure": 0,
+    "overall": "PASS"
+  },
+  "ownerBlocked": [
+    {
+      "id": "whatsapp-number",
+      "status": "OWNER REQUIRED",
+      "reason": "The inquiry CTAs need the salon's verified international WhatsApp number (publishable Supabase site_settings.whatsapp_number, or the server-only WHATSAPP_NUMBER). Until then the UI shows an honest unconfigured state and no number is invented."
+    },
+    {
+      "id": "supabase-project",
+      "status": "OWNER REQUIRED",
+      "reason": "The client-owned Supabase project URL and publishable key are not configured in this repository; content currently resolves from the verified local fallback. The owner must supply the URL/key and apply the migration (RLS + grants) in the Dashboard."
+    },
+    {
+      "id": "csp-enforcement",
+      "status": "OWNER REQUIRED",
+      "reason": "Content-Security-Policy remains Report-Only pending a nonce/dynamic-rendering decision that changes caching behaviour."
+    },
+    {
+      "id": "manual-screen-reader-acceptance",
+      "status": "OWNER REQUIRED",
+      "reason": "Automated axe scans cannot replace manual screen-reader review; see production/MASTER_SCREEN_READER_CHECKLIST.md."
+    },
+    {
+      "id": "real-user-core-web-vitals",
+      "status": "NOT MEASURED",
+      "reason": "No field-metrics (RUM) endpoint ships with the site. Lab/structural checks only; real-user Core Web Vitals remain unmeasured."
+    }
+  ],
+  "workspaceSafety": {
+    "branch": "main",
+    "headBefore": "763b6de",
+    "stagedOrCommitted": false,
+    "pushed": false,
+    "deployed": false,
+    "note": "Phase 26 changes remain unstaged working-tree edits; the pre-existing uncommitted Phase 25 tree was preserved."
+  }
+}

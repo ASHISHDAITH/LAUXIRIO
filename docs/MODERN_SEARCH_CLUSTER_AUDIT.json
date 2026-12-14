@@ -1,0 +1,328 @@
+{
+  "generatedAt": "2026-12-14T00:11:15.173Z",
+  "site": "Velvet Salon and Spa",
+  "framework": "SEO + AEO + GEO + AIO + SXO",
+  "internalChecklistOnly": true,
+  "componentCount": 31,
+  "statusCounts": {
+    "PASS": 1,
+    "PARTIAL": 20,
+    "FAIL": 0,
+    "OWNER ACTION": 6,
+    "NOT MEASURED": 4,
+    "NOT APPLICABLE": 0
+  },
+  "components": [
+    {
+      "id": 1,
+      "system": "SEO",
+      "name": "Technical health",
+      "description": "HTTP status, server-rendered HTML, crawlability, indexability, canonical, sitemap, robots, redirects and broken resources.",
+      "automation": "Automated",
+      "status": "PARTIAL",
+      "evidence": "SEO route audit, SEO workflow, robots, sitemap and route manifest are present.",
+      "action": "Keep route/status/redirect and broken-resource audits in the SEO workflow."
+    },
+    {
+      "id": 2,
+      "system": "SEO",
+      "name": "On-page basics",
+      "description": "Unique title/description, headings, image alt, internal links, Open Graph and Twitter metadata.",
+      "automation": "Automated",
+      "status": "PARTIAL",
+      "evidence": "Shared Next.js metadata helper and rendered metadata audit are present.",
+      "action": "Keep titles, descriptions, canonicals, Open Graph, Twitter and alt checks in sync."
+    },
+    {
+      "id": 3,
+      "system": "SEO",
+      "name": "Topic coverage",
+      "description": "Verified topic map tied to existing service and content data; no thin or invented pages.",
+      "automation": "Semi-automated",
+      "status": "PARTIAL",
+      "evidence": "Topic map exists; search-demand volumes still require real data.",
+      "action": "Validate topic priorities with Search Console and customer questions; avoid thin location pages."
+    },
+    {
+      "id": 4,
+      "system": "SEO",
+      "name": "Clear brand facts",
+      "description": "One confirmed source of truth for the business name and address.",
+      "automation": "Automated",
+      "status": "PASS",
+      "evidence": "A business name and formatted address are configured in src/config/business.ts.",
+      "action": "Keep one source of truth and never invent phone, hours, prices or coordinates."
+    },
+    {
+      "id": 5,
+      "system": "SEO",
+      "name": "Backlinks & mentions",
+      "description": "Earned, relevant third-party links and mentions with source evidence.",
+      "automation": "External evidence / owner",
+      "status": "OWNER ACTION",
+      "evidence": "No independently verified backlink/mention dataset is connected.",
+      "action": "Earn relevant local/industry mentions; record each published URL and date. Do not buy links."
+    },
+    {
+      "id": 6,
+      "system": "SEO",
+      "name": "Local SEO",
+      "description": "NAP consistency, local schema, Maps/GBP and local directory accuracy.",
+      "automation": "Semi-automated / owner",
+      "status": "PARTIAL",
+      "evidence": "Confirmed NAP, BeautySalon schema and Maps address-search link exist; Google Business Profile ownership and exact Place pin are unverified.",
+      "action": "Owner: verify/claim the exact Google Business Profile and reconcile directories."
+    },
+    {
+      "id": 7,
+      "system": "AEO",
+      "name": "Featured snippets",
+      "description": "Useful answer, list and table structure; actual snippet placement measured separately.",
+      "automation": "Semi-automated",
+      "status": "PARTIAL",
+      "evidence": "Answer-engineering guidance is installed; no live featured-snippet appearance has been observed.",
+      "action": "Structure useful answers and measure actual snippet appearances separately."
+    },
+    {
+      "id": 8,
+      "system": "AEO",
+      "name": "Answer-first pages",
+      "description": "Direct, self-contained answers supported by the business facts.",
+      "automation": "Semi-automated",
+      "status": "PARTIAL",
+      "evidence": "Answer-engineering skill and structured service/article content are present; every answer still needs factual/editorial review.",
+      "action": "Use concise direct answers for real customer questions and retain owner approval."
+    },
+    {
+      "id": 9,
+      "system": "AEO",
+      "name": "Questions by persona and stage",
+      "description": "Real or clearly labelled hypothesis prompts across awareness, consideration and decision.",
+      "automation": "Semi-automated",
+      "status": "PARTIAL",
+      "evidence": "18 seed prompt rows and the AEO foundation context exist; these are research hypotheses, not observed query demand.",
+      "action": "Validate personas and decision stages against customer questions and Search Console."
+    },
+    {
+      "id": 10,
+      "system": "AEO",
+      "name": "Voice answers",
+      "description": "Conversational wording and concise, readable responses.",
+      "automation": "Semi-automated",
+      "status": "PARTIAL",
+      "evidence": "Conversational question guidance and service/location facts exist; no voice-assistant answer test has been run.",
+      "action": "Test natural spoken questions and verify responses against current business facts."
+    },
+    {
+      "id": 11,
+      "system": "AEO",
+      "name": "FAQ sections",
+      "description": "Genuine customer questions with accurate answers; no invented FAQ facts.",
+      "automation": "Semi-automated",
+      "status": "PARTIAL",
+      "evidence": "FAQ guidance is installed; schema and visible answers must be tied to genuine customer questions.",
+      "action": "Add or adjust FAQs only when the salon confirms the answer and page intent."
+    },
+    {
+      "id": 12,
+      "system": "AEO",
+      "name": "People Also Ask",
+      "description": "PAA/search-question research supported by live SERP or Search Console evidence.",
+      "automation": "External evidence / owner",
+      "status": "OWNER ACTION",
+      "evidence": "No live People Also Ask or Search Console export has been connected.",
+      "action": "Collect dated PAA questions from live search or Search Console; record source and region."
+    },
+    {
+      "id": 13,
+      "system": "GEO",
+      "name": "AI citations",
+      "description": "Observed citations in real answer-engine responses with saved evidence.",
+      "automation": "External measurement",
+      "status": "NOT MEASURED",
+      "evidence": "No captured ChatGPT/Perplexity/Gemini citation responses are in the repository.",
+      "action": "Run the documented prompt set manually or with an authorized source and save evidence."
+    },
+    {
+      "id": 14,
+      "system": "GEO",
+      "name": "Trusted website mentions",
+      "description": "Published independent sources mentioning the business.",
+      "automation": "External evidence / owner",
+      "status": "OWNER ACTION",
+      "evidence": "No verified independent publication/website mentions are recorded.",
+      "action": "Pursue legitimate local/editorial opportunities and log only live published mentions."
+    },
+    {
+      "id": 15,
+      "system": "GEO",
+      "name": "Reviews",
+      "description": "Genuine customer reviews and verified platform records.",
+      "automation": "External evidence / owner",
+      "status": "OWNER ACTION",
+      "evidence": "No verified customer review export or review-platform account evidence is connected.",
+      "action": "Owner: verify profiles and request genuine, unbiased customer feedback."
+    },
+    {
+      "id": 16,
+      "system": "GEO",
+      "name": "Reddit and YouTube",
+      "description": "Authentic participation and useful videos with affiliation disclosed.",
+      "automation": "External evidence / owner",
+      "status": "OWNER ACTION",
+      "evidence": "No verified Reddit activity or YouTube channel/video evidence is recorded.",
+      "action": "Participate authentically, disclose affiliation and only link to real published videos."
+    },
+    {
+      "id": 17,
+      "system": "GEO",
+      "name": "Same brand facts everywhere",
+      "description": "Website source-of-truth plus verified reconciliation of third-party profiles.",
+      "automation": "Semi-automated / owner",
+      "status": "PARTIAL",
+      "evidence": "Website and schema draw from business.ts; external profile consistency is not yet independently checked.",
+      "action": "Reconcile verified directory and profile facts when owner access is available."
+    },
+    {
+      "id": 18,
+      "system": "GEO",
+      "name": "Recommendation tracking",
+      "description": "Dated prompt/engine tests with captured response and citation evidence.",
+      "automation": "External measurement",
+      "status": "NOT MEASURED",
+      "evidence": "No dated, observed multi-engine recommendation baseline is recorded.",
+      "action": "Use AI_VISIBILITY_TRACKER.csv; do not treat prompt hypotheses as observed outcomes."
+    },
+    {
+      "id": 19,
+      "system": "AIO",
+      "name": "Crawler access",
+      "description": "robots policy and available CDN/WAF/live crawler checks.",
+      "automation": "Semi-automated",
+      "status": "PARTIAL",
+      "evidence": "robots.ts provides broad public crawl access and blocks internal API paths; CDN/WAF/live AI crawler access is not checked.",
+      "action": "Review host/CDN bot controls and verify official crawler IP/user-agent policy before changing access."
+    },
+    {
+      "id": 20,
+      "system": "AIO",
+      "name": "Text AI can read",
+      "description": "Important copy in server-rendered semantic HTML, not only canvas or client UI.",
+      "automation": "Automated",
+      "status": "PARTIAL",
+      "evidence": "Homepage is a Next.js Server Component and service/article facts are sourced from structured configuration; an independent no-JavaScript crawler fetch is not included in this source-only check.",
+      "action": "Keep essential business and service information in semantic HTML, not only WebGL or images."
+    },
+    {
+      "id": 21,
+      "system": "AIO",
+      "name": "Structured data",
+      "description": "Valid JSON-LD synchronized with visible, confirmed business facts.",
+      "automation": "Automated",
+      "status": "PARTIAL",
+      "evidence": "A BeautySalon JSON-LD generator maps the centralized confirmed business facts; rendered output validation belongs to the separate SEO audit.",
+      "action": "Keep JSON-LD aligned with visible content; do not add unverified ratings, hours, coordinates or sameAs links."
+    },
+    {
+      "id": 22,
+      "system": "AIO",
+      "name": "Google AI Overviews",
+      "description": "Google search fundamentals implemented; actual appearances measured separately.",
+      "automation": "Semi-automated / external",
+      "status": "PARTIAL",
+      "evidence": "Search fundamentals are implemented; AI Overview appearance has not been measured.",
+      "action": "Use Google's AI feature guidance and monitor Search Console when connected; no special schema guarantees appearance."
+    },
+    {
+      "id": 23,
+      "system": "AIO",
+      "name": "Google AI Mode",
+      "description": "Crawlable, useful content and accurate entity facts; actual appearance measured separately.",
+      "automation": "Semi-automated / external",
+      "status": "PARTIAL",
+      "evidence": "Crawlable content and schema foundations exist; AI Mode inclusion has not been measured.",
+      "action": "Maintain useful indexable content and measure actual appearances only with evidence."
+    },
+    {
+      "id": 24,
+      "system": "AIO",
+      "name": "AI search analytics",
+      "description": "Authorized AI referral/search analytics or actual crawl logs.",
+      "automation": "External measurement / owner",
+      "status": "NOT MEASURED",
+      "evidence": "Search Console, Bing Webmaster Tools and AI referral analytics are not connected.",
+      "action": "Owner: verify domain ownership and choose privacy-compliant analytics access."
+    },
+    {
+      "id": 25,
+      "system": "SXO",
+      "name": "Intent match",
+      "description": "Search intent maps to the page and task that answers it.",
+      "automation": "Semi-automated",
+      "status": "PARTIAL",
+      "evidence": "Service anchors and the WhatsApp enquiry path are present; actual customer journey testing remains needed.",
+      "action": "Test query-to-page mapping and truthful enquiry states."
+    },
+    {
+      "id": 26,
+      "system": "SXO",
+      "name": "Fast mobile pages",
+      "description": "Responsive checks plus lab and real-user performance evidence.",
+      "automation": "Semi-automated / external",
+      "status": "NOT MEASURED",
+      "evidence": "No CrUX/field Core Web Vitals dataset is available in this repository audit.",
+      "action": "Measure lab performance and, after domain verification, field LCP/INP/CLS separately."
+    },
+    {
+      "id": 27,
+      "system": "SXO",
+      "name": "Conversion",
+      "description": "Clear, accessible enquiry and contact journey with an honest pending state.",
+      "automation": "Automated / semi-automated",
+      "status": "PARTIAL",
+      "evidence": "The WhatsApp enquiry CTA and the client-side enquiry composer exist; nothing is stored server-side and delivery is not claimed before the customer sends the message.",
+      "action": "Verify the enquiry link opens WhatsApp with the intended pre-filled message on real devices."
+    },
+    {
+      "id": 28,
+      "system": "SXO",
+      "name": "Scannable content",
+      "description": "Readable headings, short sections, lists and semantic structure.",
+      "automation": "Semi-automated",
+      "status": "PARTIAL",
+      "evidence": "Editorial/service content and semantic route structure exist; a full human readability review is not automated.",
+      "action": "Review heading hierarchy, scannability, contrast and content usefulness on changed routes."
+    },
+    {
+      "id": 29,
+      "system": "SXO",
+      "name": "Proof near the button",
+      "description": "Only genuine reviews, credentials, owned work and verified business facts.",
+      "automation": "External evidence / owner",
+      "status": "OWNER ACTION",
+      "evidence": "Real reviews, verified artist credentials and owned client-work evidence are not currently documented.",
+      "action": "Owner: supply verified proof assets; never use stock imagery as proof of salon work."
+    },
+    {
+      "id": 30,
+      "system": "SXO",
+      "name": "Return visits",
+      "description": "Useful published aftercare/editorial and approved repeat-visit pathways.",
+      "automation": "Semi-automated / owner",
+      "status": "PARTIAL",
+      "evidence": "Journal and enquiry paths exist; article entries remain drafts pending owner approval.",
+      "action": "Publish genuinely useful aftercare content only after factual review and approval."
+    },
+    {
+      "id": 31,
+      "system": "SXO",
+      "name": "Works for AI agents (AX)",
+      "description": "Semantic links/forms, accessible controls and safe public information.",
+      "automation": "Automated / semi-automated",
+      "status": "PARTIAL",
+      "evidence": "Semantic Next.js pages, navigation and form structure exist; no separate public agent API is exposed or required.",
+      "action": "Maintain accessible labels, links, keyboard operation and safe, public-only information."
+    }
+  ],
+  "requiredFileFailures": []
+}

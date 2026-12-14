@@ -7,7 +7,7 @@ const SalonHeroScene = dynamic(() => import("@/components/SalonHeroScene"), {
   ssr: false,
   loading: () => (
     <div className="salon-scene-status" role="status" aria-live="polite">
-      Loading the stylized 3D concept
+      Composing the sculptural scene
     </div>
   ),
 });
@@ -31,7 +31,7 @@ export default function HeroScene() {
 
   if (!renderDesktopScene) {
     return (
-      <div className="salon-scene" aria-hidden="true">
+      <div className="salon-scene" aria-hidden="true" data-scene-status="fallback">
         <div className="salon-scene-unavailable" />
       </div>
     );

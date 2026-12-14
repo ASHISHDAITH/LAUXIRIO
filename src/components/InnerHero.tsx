@@ -46,7 +46,7 @@ export default function InnerHero({
         <p className="eyebrow">{eyebrow}</p>
         <h1>{children}</h1>
       </div>
-      <p className="inner-hero-disclosure">Illustrative concept imagery · Not verified salon photography</p>
+      <p className="inner-hero-disclosure">Original studio artwork · Created for Velvet Salon and Spa</p>
     </section>
   );
 }

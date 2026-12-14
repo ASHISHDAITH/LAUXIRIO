@@ -1,6 +1,6 @@
 # Modern Search Cluster audit
 
-Generated: 2026-11-28T23:57:10.818Z
+Generated: 2026-12-14T00:11:15.173Z
 Scope: repository-level implementation and local evidence only. This is an internal readiness checklist, not a search-engine score.
 
 ## Summary
@@ -42,12 +42,12 @@ Scope: repository-level implementation and local evidence only. This is an inter
 | 22 | AIO | Google AI Overviews | **PARTIAL** | Semi-automated / external | Search fundamentals are implemented; AI Overview appearance has not been measured. | Use Google's AI feature guidance and monitor Search Console when connected; no special schema guarantees appearance. |
 | 23 | AIO | Google AI Mode | **PARTIAL** | Semi-automated / external | Crawlable content and schema foundations exist; AI Mode inclusion has not been measured. | Maintain useful indexable content and measure actual appearances only with evidence. |
 | 24 | AIO | AI search analytics | **NOT MEASURED** | External measurement / owner | Search Console, Bing Webmaster Tools and AI referral analytics are not connected. | Owner: verify domain ownership and choose privacy-compliant analytics access. |
-| 25 | SXO | Intent match | **PARTIAL** | Semi-automated | Service/booking anchors and an existing booking form are present; actual customer journey testing remains needed. | Test query-to-page mapping, form validation, and truthful pending/confirmed states. |
+| 25 | SXO | Intent match | **PARTIAL** | Semi-automated | Service anchors and the WhatsApp enquiry path are present; actual customer journey testing remains needed. | Test query-to-page mapping and truthful enquiry states. |
 | 26 | SXO | Fast mobile pages | **NOT MEASURED** | Semi-automated / external | No CrUX/field Core Web Vitals dataset is available in this repository audit. | Measure lab performance and, after domain verification, field LCP/INP/CLS separately. |
-| 27 | SXO | Conversion | **PARTIAL** | Automated / semi-automated | Booking CTA and form exist; database-backed appointment writes are not verified in this audit. | Verify runtime database configuration and appointment confirmation path before claiming end-to-end booking. |
+| 27 | SXO | Conversion | **PARTIAL** | Automated / semi-automated | The WhatsApp enquiry CTA and the client-side enquiry composer exist; nothing is stored server-side and delivery is not claimed before the customer sends the message. | Verify the enquiry link opens WhatsApp with the intended pre-filled message on real devices. |
 | 28 | SXO | Scannable content | **PARTIAL** | Semi-automated | Editorial/service content and semantic route structure exist; a full human readability review is not automated. | Review heading hierarchy, scannability, contrast and content usefulness on changed routes. |
 | 29 | SXO | Proof near the button | **OWNER ACTION** | External evidence / owner | Real reviews, verified artist credentials and owned client-work evidence are not currently documented. | Owner: supply verified proof assets; never use stock imagery as proof of salon work. |
-| 30 | SXO | Return visits | **PARTIAL** | Semi-automated / owner | Journal and booking paths exist; article entries remain drafts pending owner approval. | Publish genuinely useful aftercare content only after factual review and approval. |
+| 30 | SXO | Return visits | **PARTIAL** | Semi-automated / owner | Journal and enquiry paths exist; article entries remain drafts pending owner approval. | Publish genuinely useful aftercare content only after factual review and approval. |
 | 31 | SXO | Works for AI agents (AX) | **PARTIAL** | Automated / semi-automated | Semantic Next.js pages, navigation and form structure exist; no separate public agent API is exposed or required. | Maintain accessible labels, links, keyboard operation and safe, public-only information. |
 
 ## Technical blockers

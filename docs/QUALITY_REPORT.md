@@ -1,5 +1,13 @@
 # Quality report
 
+> **Superseded (Phase 25).** This log records booking-era verification
+> (Phases 2–24): appointment options, the booking form, the PostgreSQL/Redis
+> backend and email notifications. Those were retired in Phase 25; the current
+> gate is the fourteen-category `npm run quality`
+> (`production/PHASE25_TEST_MANIFEST.json`: 14/14 PASS, exit 0). The booking and
+> appointment references below are retained as history. See
+> `production/PHASE25_BOOKING_COMPLEXITY_RETIREMENT.md`.
+
 ## Verification
 
 - `npm.cmd run lint` — passed.
@@ -129,3 +137,25 @@ Do not represent this concept website as an operating salon until operational bu
 - The run used `http://127.0.0.1:3100` as a loopback test origin. No production domain, external search ranking, AI citation, analytics, customer-review or field Core Web Vitals results were measured.
 - A dedicated cross-device browser visual/interaction review for this Contact-page section has not been run; CI confirms install, lint, build and repository audits only.
 - Search readiness reports were uploaded as artifact [modern-search-cluster-10](https://github.com/ASHISHDAITH/LAUXIRIO/actions/runs/46206205539/artifacts/15287851175).
+
+## Hero concept presentation polish (2026-11-29)
+
+- Removed the secondary scene's CSS card border/backplate so the local GLB composes over the full-bleed campaign poster. The stylized-concept and not-actual-staff/premises disclosures remain visible; no model geometry, materials, animation, campaign video, poster asset or rights status changed.
+- `npm.cmd run lint` — passed.
+- `npm.cmd run build` — passed with TypeScript checks and static page generation.
+- `npm.cmd run seo:audit -- --base-url http://127.0.0.1:3100` and `npm.cmd run seo:check -- --base-url http://127.0.0.1:3100` — passed against the built local production server: 14 routes checked, 0 errors, 0 warnings and 0 recommendations. `NEXT_PUBLIC_SITE_URL` remains unconfigured, so the audit records one configuration notice; the loopback origin is not a production domain.
+- `npm.cmd run search:cluster` — assessed all 31 components: 1 PASS, 20 PARTIAL, 0 FAIL, 6 OWNER ACTION and 4 NOT MEASURED.
+- Browser checks at 1440×900 and 390×844 — canvas and poster loaded, disclosures remained visible, no horizontal overflow was observed, and mobile booking/menu actions remained above the scene. Reduced-motion emulation disabled the hero entrance animation while preserving the poster and concept canvas.
+- No new production media or rights evidence was supplied. The GLB remains a stylized static concept with no haircut/colour/styling animation; Pexels media remains pending rights review. Browser logs still include the expected unconfigured appointment API HTTP 503 and the installed Three.js `Clock` deprecation warning.
+
+## Premium art direction + 3D rebuild (2026-12-11)
+
+- Replaced the GLB hero scene with a code-generated procedural sculpture; the GLB is no longer requested at runtime. Diagnostic evidence (141 meshes, 15 unnamed materials, 0 textures, 0 animations, 0 skins, `trimesh` generator) is in `production/THREE_D_MODEL_DIAGNOSTIC.md`. No animation clips exist, so no `AnimationMixer` is created and no character animation is claimed.
+- Applied one shared editorial image grade (`--campaign-grade`) to `.service-image img`, `.gallery-item img` and `.expert-image img`; converted the booking availability message to neutral guidance (grey) with a dedicated error state.
+- `npm.cmd run lint` — passed (exit 0).
+- `npm.cmd run build` — passed (exit 0): `✓ Compiled successfully in 12.6s`, static generation 24/24.
+- Local production server — `npm run start` ready in ~0.8 s on `http://localhost:3000`.
+- Headless-Chrome (CDP) browser verification at 1440×900, 1024×768, 768×1024, 390×844 and 320×720 — the WebGL canvas painted in **all five** viewports (`paintedWithinTimeout: true`), `horizontalOverflow: 0` at every width, and all `18/18` images loaded. No uncaught page exceptions. Evidence: `production/screenshots/verification.json` and `production/VISUAL_REGRESSION_REPORT.md`.
+- The only console error and the only failed request, in every viewport, is the pre-existing unconfigured `GET /api/appointments` → HTTP 503; `BookingForm` degrades gracefully. This is BLOCKED on owner configuration, not a regression. Non-blocking noise: the installed Three.js `Clock` deprecation and a SwiftShader `GPU stall due to ReadPixels` message.
+- Mobile (390 / 320) stacks eyebrow, headline, copy, the primary booking action and the secondary menu action **before** the sculpture; no text/visual overlap and no horizontal scroll.
+- No dependency was added or upgraded; booking API, schema, service IDs, routes and business facts were unchanged. Nothing was staged, committed, pushed or deployed.

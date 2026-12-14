@@ -1,8 +1,8 @@
 # AEO
 
-Answer likely customer questions directly with verified information, then add useful context and an internal path to the relevant service or booking page. Label demand assumptions as research hypotheses until supported by customer questions, Search Console or dated search-result observation.
+Answer likely customer questions directly with verified information, then add useful context and an internal path to the relevant service page or WhatsApp enquiry path. Label demand assumptions as research hypotheses until supported by customer questions, Search Console or dated search-result observation.
 
-Do not claim featured-snippet, voice-result or People Also Ask placement without a dated source. Do not add FAQPage schema as a ranking tactic; customer questions and answers should first exist as useful, visible page content and follow the structured-data policy.
+Do not claim featured snippet, voice result or People Also Ask placement without a dated source. Do not add FAQPage schema as a ranking tactic; customer questions and answers should first exist as useful, visible page content and follow the structured-data policy. The site's FAQ is ordinary visible content.
 
 References:
 

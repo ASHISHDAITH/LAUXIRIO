@@ -1,30 +1,20 @@
 import type { Metadata } from "next";
-/* eslint-disable @next/next/no-img-element -- getImageProps keeps Next.js image optimization without importing the client Image component into the shared route. */
-import { getImageProps } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { ArrowRight } from "lucide-react";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import InquiryComposer from "@/components/InquiryComposer";
+import WhatsAppInquiry from "@/components/WhatsAppInquiry";
+import { GalleryExplorer as GallerySection, ServiceExplorer } from "@/components/InteractiveSections";
 import InnerHero from "@/components/InnerHero";
-import ServiceExplorerLoading from "@/components/ServiceExplorerLoading";
-import { artistProfiles, getJournalReadingTime, journalArticles } from "@/config/content";
+import { getJournalReadingTime, journalArticles } from "@/config/content";
+import { getSiteContent } from "@/lib/site-content";
+import { whatsappMessages } from "@/lib/whatsapp";
 import { media } from "@/config/media";
 import { business } from "@/config/business";
 import { contentRouteSlugs, getPageMetadata } from "@/config/seo";
 
 const slugs = [...contentRouteSlugs];
-
-const BookingForm = dynamic(() => import("@/components/BookingForm"), {
-  loading: () => <div className="booking-form" aria-label="Loading booking form" />,
-});
-
-const ServiceExplorer = dynamic(() => import("@/components/ServiceExplorer"), {
-  loading: () => <ServiceExplorerLoading />,
-});
-
-const GallerySection = dynamic(() => import("@/components/GalleryExplorer"), {
-  loading: () => <div className="gallery-grid" aria-label="Loading lookbook" />,
-});
 
 export const instant = false;
 
@@ -69,19 +59,19 @@ const pageContent: Record<string, {
   contact: {
     eyebrow: "Contact",
     title: "Start a conversation.",
-    copy: "Visit Velvet Salon and Spa at the owner-confirmed Seawoods address below. Telephone, email and opening details have not been provided.",
+    copy: "Visit Velvet Salon and Spa at the owner-confirmed Seawoods address below. Enquiries are handled directly on WhatsApp; telephone, email and opening details have not been provided.",
     sections: [
-      ["Appointments", "Appointment requests depend on confirmed salon locations, artists, opening slots and database configuration."],
+      ["Enquiries", "Send a short message on WhatsApp and the studio replies from its own WhatsApp. Nothing is stored on this website."],
     ],
   },
   privacy: {
     eyebrow: "Legal",
     title: "Privacy at Velvet Salon and Spa.",
-    copy: "Appointment and enquiry information is limited to the details needed to handle the salon request.",
+    copy: "This website is designed to collect as little personal information as possible.",
     sections: [
-      ["Information", "The booking form collects a name, contact details, appointment preference and optional notes."],
-      ["Storage", "Requests are stored in the configured PostgreSQL database. The salon is responsible for access control, retention, deletion and backup policies."],
-      ["Status", "A submitted request remains pending until the salon confirms availability."],
+      ["Enquiries", "Inquiries open in WhatsApp on your own device. You choose whether to send the message, and the conversation is handled by the studio through WhatsApp."],
+      ["Website data", "This website runs no booking form, account system, checkout or payment step. Enquiry details are not stored on the website."],
+      ["Third parties", "When you use WhatsApp, that conversation is subject to WhatsApp's own terms and privacy policy."],
     ],
   },
 };
@@ -98,51 +88,38 @@ function JournalPreviewMeta({ slug }: { slug: string }) {
 
 export default async function ContentPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  // The former booking route is retired in favour of direct WhatsApp enquiries.
+  // A permanent redirect keeps any existing links or search results working.
+  if (slug === "booking") permanentRedirect("/contact");
   if (!slugs.includes(slug)) notFound();
 
-  if (slug === "booking") {
-    return (
-      <main className="inner-page booking-page">
-        <InnerHero eyebrow="Appointment" image={media.hero.poster} className="booking-inner-hero">
-          Plan your<br /><em>visit.</em>
-        </InnerHero>
-        <section className="inner-content booking-inner">
-          <div className="booking-intro">
-            <p className="eyebrow">How to prepare</p>
-            <h2>Tell us what<br /><em>you have in mind.</em></h2>
-            <p>Choose a service, preferred artist and time. Your request is reviewed before it is confirmed.</p>
-          </div>
-          <BookingForm />
-        </section>
-      </main>
-    );
-  }
+  const site = await getSiteContent();
 
   if (slug === "services") {
     return (
-      <main className="inner-page">
-        <InnerHero eyebrow="Service menu" image={media.services.signatureCut}>
+      <main id="main" tabIndex={-1} className="inner-page">
+        <InnerHero eyebrow="Service menu" image={media.studio.interior}>
           Precision,<br /><em>made personal.</em>
         </InnerHero>
-        <ServiceExplorer variant="page" />
+        <ServiceExplorer variant="page" services={site.services} />
       </main>
     );
   }
 
   if (slug === "gallery") {
     return (
-      <main className="inner-page">
-        <InnerHero eyebrow="Lookbook · Concept imagery" image={media.gallery[0].image}>
+      <main id="main" tabIndex={-1} className="inner-page">
+        <InnerHero eyebrow="Lookbook · Original artwork" image={media.gallery[0].image}>
           Shape. Colour.<br /><em>Character.</em>
         </InnerHero>
-        <GallerySection variant="page" />
+        <GallerySection variant="page" items={site.gallery} />
       </main>
     );
   }
 
   if (slug === "artists") {
     return (
-      <main className="inner-page">
+      <main id="main" tabIndex={-1} className="inner-page">
         <InnerHero eyebrow="Our collective · Profiles in progress" image={media.artists[0].image}>
           Artists with<br /><em>a point of view.</em>
         </InnerHero>
@@ -151,31 +128,26 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
             Artist identities, biographies, qualifications and availability will be published after they are confirmed.
           </p>
           <p className="media-disclosure">
-            Current role labels and portraits are illustrative placeholders, not representations of confirmed Velvet Salon and Spa staff.
+            Current role labels and artwork are illustrative, not representations of confirmed Velvet Salon and Spa staff.
           </p>
           <div className="artist-directory">
-            {artistProfiles.map((artist) => (
+            {site.artists.map((artist) => (
               <article key={artist.id}>
                 <div className="artist-image">
-                  <img
-                    {...getImageProps({
-                      src: artist.image.src,
-                      alt: artist.image.alt,
-                      width: artist.image.width ?? 900,
-                      height: artist.image.height ?? 1200,
-                      sizes: "(max-width: 700px) 90vw, 33vw",
-                      quality: 75,
-                    }).props}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="image-disclosure">Illustrative portrait</span>
+                  <Image src={artist.image.src} alt={artist.image.alt} fill sizes="(max-width: 700px) 90vw, 33vw" />
+                  <span className="image-disclosure">Illustrative artwork</span>
                 </div>
                 <p>Profile in progress</p>
                 <h2>{artist.role}</h2>
                 <span>{artist.specialties}</span>
                 <p>Profile details are pending confirmation.</p>
-                <Link href="/booking">Request an appointment <ArrowRight size={14} /></Link>
+                <WhatsAppInquiry
+                  className="text-link dark-link"
+                  variant="text"
+                  label="Discuss your look"
+                  context={artist.role}
+                  message={whatsappMessages.lookbook}
+                />
               </article>
             ))}
           </div>
@@ -187,7 +159,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
   if (slug === "journal") {
     const [featuredArticle, ...articles] = journalArticles;
     return (
-      <main className="inner-page">
+      <main id="main" tabIndex={-1} className="inner-page">
         <InnerHero eyebrow="Editorial · Draft previews" image={media.studio.detail}>
           Notes on<br /><em>hair & beauty.</em>
         </InnerHero>
@@ -196,20 +168,9 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
             These original editorial previews are awaiting owner review. No publication dates or expert credentials have been supplied.
           </p>
           <article className="journal-featured">
-            <Link className="journal-featured-image" href={`/journal/${featuredArticle.slug}`} aria-label={`Read preview: ${featuredArticle.title}`}>
-              <img
-                {...getImageProps({
-                  src: featuredArticle.image.src,
-                  alt: featuredArticle.image.alt,
-                  width: featuredArticle.image.width ?? 1200,
-                  height: featuredArticle.image.height ?? 900,
-                  sizes: "(max-width: 800px) 90vw, 55vw",
-                  quality: 75,
-                }).props}
-                loading="lazy"
-                decoding="async"
-              />
-              <span className="image-disclosure">Illustrative stock · not Velvet Salon and Spa work</span>
+            <Link className="journal-featured-image" href={`/journal/${featuredArticle.slug}`} aria-label={`Read preview: ${featuredArticle.title} — Original studio artwork`}>
+              <Image src={featuredArticle.image.src} alt={featuredArticle.image.alt} fill sizes="(max-width: 800px) 90vw, 55vw" />
+              <span className="image-disclosure">Original studio artwork</span>
             </Link>
             <div className="journal-featured-copy">
               <p>{featuredArticle.category} · Featured preview</p>
@@ -222,20 +183,9 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
           <div className="journal-grid">
             {articles.map((article) => (
               <article key={article.slug}>
-                <Link className="journal-card-image" href={`/journal/${article.slug}`} aria-label={`Read preview: ${article.title}`}>
-                  <img
-                    {...getImageProps({
-                      src: article.image.src,
-                      alt: article.image.alt,
-                      width: article.image.width ?? 1200,
-                      height: article.image.height ?? 900,
-                      sizes: "(max-width: 700px) 90vw, 33vw",
-                      quality: 75,
-                    }).props}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="image-disclosure">Illustrative stock · not Velvet Salon and Spa work</span>
+                <Link className="journal-card-image" href={`/journal/${article.slug}`} aria-label={`Read preview: ${article.title} — Original studio artwork`}>
+                  <Image src={article.image.src} alt={article.image.alt} fill sizes="(max-width: 700px) 90vw, 33vw" />
+                  <span className="image-disclosure">Original studio artwork</span>
                 </Link>
                 <p>{article.category} · Preview</p>
                 <h2>{article.title}</h2>
@@ -257,10 +207,10 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
       ? media.story
       : slug === "experience"
         ? media.studio.interior
-        : media.hero.poster;
+        : media.studio.detail;
 
   return (
-    <main className="inner-page">
+    <main id="main" tabIndex={-1} className="inner-page">
       <InnerHero eyebrow={content.eyebrow} image={heroImage}>
         {content.title}
       </InnerHero>
@@ -281,19 +231,8 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
               </p>
             </div>
             <div className="studio-editorial-image">
-              <img
-                {...getImageProps({
-                  src: media.studio.detail.src,
-                  alt: media.studio.detail.alt,
-                  width: media.studio.detail.width ?? 1200,
-                  height: media.studio.detail.height ?? 1400,
-                  sizes: "(max-width: 700px) 90vw, 45vw",
-                  quality: 75,
-                }).props}
-                loading="lazy"
-                decoding="async"
-              />
-              <span className="image-disclosure">Illustrative concept image</span>
+              <Image src={media.studio.detail.src} alt={media.studio.detail.alt} fill sizes="(max-width: 700px) 90vw, 45vw" />
+              <span className="image-disclosure">Original studio artwork</span>
             </div>
           </div>
         )}
@@ -313,10 +252,34 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
             <p className="business-location-note">Opens a Google Maps search for this address.</p>
           </div>
         )}
+        {slug === "experience" && (
+          <div className="contact-actions">
+            <WhatsAppInquiry
+              className="primary-button"
+              variant="button"
+              label="Enquire on WhatsApp"
+              context="the studio experience"
+              message={whatsappMessages.studio}
+            />
+            <Link className="text-link dark-link" href="/services">Review the service menu <ArrowRight size={14} /></Link>
+          </div>
+        )}
         {slug === "contact" && (
           <div className="contact-actions">
-            <Link className="primary-button" href="/booking">Request appointment</Link>
+            <WhatsAppInquiry
+              className="primary-button"
+              variant="button"
+              label="Enquire on WhatsApp"
+              message={whatsappMessages.contact}
+            />
+            <Link className="text-link dark-link" href="/services">Review the service menu <ArrowRight size={14} /></Link>
           </div>
+        )}
+        {slug === "contact" && (
+          <InquiryComposer
+            serviceNames={site.services.map((service) => service.title)}
+            idPrefix="contact-inquiry"
+          />
         )}
         {slug === "contact" && (
           <section className="contact-visit" aria-labelledby="contact-visit-title">
@@ -324,16 +287,21 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
             <h2 id="contact-visit-title">Before your visit.</h2>
             <div className="contact-visit-grid">
               <article>
-                <h3>Appointment requests</h3>
+                <h3>WhatsApp enquiries</h3>
                 <p>
-                  Use the booking page to send an appointment request. A request remains pending until the salon reviews it and confirms availability.
+                  Send a short message on WhatsApp and the studio replies from its own WhatsApp. Nothing is stored on this website.
                 </p>
-                <Link href="/booking">Request an appointment <ArrowRight size={14} /></Link>
+                <WhatsAppInquiry
+                  className="text-link dark-link"
+                  variant="text"
+                  label="Contact the studio"
+                  message={whatsappMessages.contact}
+                />
               </article>
               <article>
                 <h3>Services and pricing</h3>
                 <p>
-                  Service scope, timing, availability and any applicable price should be confirmed with the salon before an appointment is arranged.
+                  Service scope, timing, availability and any applicable price are confirmed directly with the salon before your visit.
                 </p>
               </article>
               <article>
@@ -343,11 +311,10 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
                 </p>
               </article>
               <article>
-                <h3>Telephone contact</h3>
+                <h3>Studio address</h3>
                 <p>
-                  A public telephone number has not been supplied for publication. Use the booking page to send an appointment request.
+                  Velvet Salon and Spa is at the owner-confirmed Seawoods West address shown above. Use the directions link to open it in Google Maps.
                 </p>
-                <Link href="/booking">Send an appointment request <ArrowRight size={14} /></Link>
               </article>
             </div>
           </section>

@@ -33,7 +33,7 @@ The Maps URL is a search query for the supplied address. It is not a verified Go
 - Staff biographies or qualifications.
 - Awards or certifications.
 - Customer count, ratings or reviews.
-- Service prices and appointment durations.
+- Service prices and service durations.
 
 Do not add these details to copy, JSON-LD, maps embeds, outreach messages or agent context until confirmed by the owner.
 
@@ -51,6 +51,7 @@ These are the website's configured catalog entries. Public availability, service
 
 ## Media/reputation context
 
-- The 3D salon scene is a stylized concept, not actual staff, customer, premises or photographic evidence.
-- Pexels assets remain subject to their recorded third-party rights review; do not present them as verified client work.
+- The 3D salon scene is a stylized, code-generated concept, not actual staff, customer, premises or photographic evidence.
+- All public placements are original, project-owned artwork under `public/media/original/`; do not describe them as real photography, staff, clients or actual premises.
+- Client-supplied photography, staff portraits and hero video remain pending owner supply and documented rights; do not mark them approved before that.
 - Genuine review data, citations and independent mentions have not been provided.

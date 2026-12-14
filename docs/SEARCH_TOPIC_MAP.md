@@ -10,9 +10,9 @@ This is an initial intent map derived from the current verified website configur
 | Hair/scalp care | Hair and scalp care appointment | `/services` | `hair-scalp-ritual` | Configured service; scope to confirm |
 | Grooming | Unisex grooming appointment | `/services` | `grooming-ritual` | Configured service; scope to confirm |
 | Bridal/occasion | Bridal and occasion styling consultation | `/services` | `bridal-beauty` | Configured service; availability to confirm |
-| Personal consultation | Discuss hair goals before a service | `/services`, `/booking` | `consultation` | Configured service; duration to confirm |
-| Salon visit / booking | Request a salon appointment | `/booking` | Existing booking form and pending-request flow | Database-backed end-to-end booking not proven without configuration |
-| Work inspiration | Hair, colour and texture references | `/gallery` | Lookbook | Illustrative/stock disclosure must remain visible |
+| Personal consultation | Discuss hair goals before a service | `/services`, `/contact` | `consultation` | Configured service; duration to confirm |
+| Salon visit enquiry | Ask about a salon visit, service scope or timing | `/contact` | WhatsApp click-to-chat enquiry; the retired `/booking` path redirects to `/contact` | Availability and any applicable price are confirmed by the studio on WhatsApp |
+| Work inspiration | Hair, colour and texture references | `/gallery` | Lookbook | Illustrative-artwork disclosure must remain visible |
 | Haircare questions | Hair colour upkeep, cut preparation, texture routine | `/journal` | Existing draft articles | Draft/noindex until owner approval and publication |
 
 ## Content rules

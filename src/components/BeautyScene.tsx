@@ -28,18 +28,18 @@ function SculpturalBottle() {
         <mesh position={[0, -0.2, 0]} castShadow>
           <cylinderGeometry args={[1.22, 1.38, 3.15, 64, 1, false]} />
           <meshStandardMaterial
-            color="#cdb08a"
+            color="#c9ab84"
             roughness={0.16}
             metalness={0.45}
           />
         </mesh>
         <mesh position={[0, 1.76, 0]} castShadow>
           <cylinderGeometry args={[0.78, 0.78, 0.38, 64]} />
-          <meshStandardMaterial color="#171514" roughness={0.22} metalness={0.7} />
+          <meshStandardMaterial color="#211b17" roughness={0.22} metalness={0.7} />
         </mesh>
         <mesh position={[0, 2.28, 0]} castShadow>
           <boxGeometry args={[1.05, 0.68, 0.72]} />
-          <meshStandardMaterial color="#c5a477" roughness={0.2} metalness={0.7} />
+          <meshStandardMaterial color="#c8a878" roughness={0.2} metalness={0.7} />
         </mesh>
         <mesh position={[0, -0.1, 0.005]}>
           <cylinderGeometry args={[1.05, 1.18, 2.72, 64]} />
@@ -51,12 +51,12 @@ function SculpturalBottle() {
             transmission={0.68}
             roughness={0.08}
             chromaticAberration={0.02}
-            color="#e7cda4"
+            color="#e3cfa8"
           />
         </mesh>
         <mesh position={[0, 0.2, 1.2]} rotation={[0, 0, 0]}>
           <planeGeometry args={[1.25, 1]} />
-          <meshStandardMaterial color="#211714" roughness={0.7} metalness={0.1} />
+          <meshStandardMaterial color="#211b17" roughness={0.7} metalness={0.1} />
         </mesh>
       </group>
     </Float>
@@ -73,7 +73,7 @@ export default function BeautyScene() {
     >
       <ambientLight intensity={1.1} />
       <directionalLight position={[4, 6, 5]} intensity={3.2} castShadow />
-      <pointLight position={[-4, 1, 3]} intensity={12} color="#c5a477" />
+      <pointLight position={[-4, 1, 3]} intensity={12} color="#c8a878" />
       <SculpturalBottle />
     </Canvas>
   );

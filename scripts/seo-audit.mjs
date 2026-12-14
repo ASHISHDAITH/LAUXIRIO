@@ -258,10 +258,7 @@ function collectUpstreamFindings(result, pageRecords, origin, errors, notices, r
     for (const finding of entry.findings ?? []) {
       const message = finding.msg;
       if (/title is \d+ chars|meta description is \d+ chars/.test(message)) {
-        if (route === "/admin") continue;
         addFinding(recommendations, message, route);
-      } else if (route === "/admin" && /no og:image|no og:url/.test(message)) {
-        continue;
       } else if (/no <link rel="canonical">/.test(message) && (noindex || !origin)) {
         continue;
       } else if (
@@ -379,15 +376,14 @@ async function main() {
     if (record) articleRecords.push(record);
   }
 
-  const privateRecord = await fetchPage("/admin");
-  const pageRecords = [...staticRecords, ...articleRecords, ...(privateRecord ? [privateRecord] : [])];
+  const pageRecords = [...staticRecords, ...articleRecords];
 
   const titleOwners = new Map();
   const descriptionOwners = new Map();
   const expectedStatic = new Map(routeDefinitions.map((route) => [route.path, route.indexable]));
   for (const record of pageRecords) {
     const { path, html, metadata } = record;
-    const shouldIndex = expectedStatic.has(path) ? expectedStatic.get(path) : path !== "/admin" && !/noindex/i.test(metadata.robots);
+    const shouldIndex = expectedStatic.has(path) ? expectedStatic.get(path) : !/noindex/i.test(metadata.robots);
     const noindex = /noindex/i.test(metadata.robots);
 
     if (!metadata.title) addFinding(errors, "Page title is missing.", path);
@@ -431,7 +427,7 @@ async function main() {
     if (!metadata.twitterCard || !metadata.twitterTitle || !metadata.twitterDescription) {
       addFinding(errors, "Twitter card title, description, or card type is missing.", path);
     }
-    if (origin && path !== "/admin") {
+    if (origin) {
       const expectedUrl = new URL(path, `${origin}/`).toString();
       const expectedImage = new URL("/og-image.png", `${origin}/`).toString();
       if (normalizeAbsoluteUrl(metadata.ogUrl ?? "") !== expectedUrl) {
@@ -443,10 +439,6 @@ async function main() {
 
     if (shouldIndex && metadata.robots && /noindex/i.test(metadata.robots)) {
       addFinding(errors, "Robots metadata conflicts with the route's indexable policy.", path);
-    }
-
-    if (path === "/admin" && !noindex) {
-      addFinding(errors, "The private admin route must be noindex.", path);
     }
 
     for (const image of metadata.imageTags) {
@@ -513,7 +505,7 @@ async function main() {
       for (const url of sitemapUrls) {
         if (url.origin !== origin) addFinding(errors, `Sitemap URL uses an unexpected host: ${url.href}`);
         if (!expectedUrls.has(url.toString())) addFinding(errors, `Sitemap contains a non-indexable or unknown route: ${url.href}`);
-        if (url.pathname.startsWith("/admin") || url.pathname.startsWith("/api/")) {
+        if (url.pathname.startsWith("/api/")) {
           addFinding(errors, `Sitemap contains a private route: ${url.pathname}`);
         }
       }
@@ -531,9 +523,6 @@ async function main() {
     }
     if (!/Disallow:\s*\/api\/?/i.test(robotsText)) {
       addFinding(errors, "robots.txt must exclude internal API routes.");
-    }
-    if (/Disallow:\s*\/admin/i.test(robotsText)) {
-      addFinding(errors, "robots.txt blocks /admin and prevents crawlers from reading its noindex directive.");
     }
     const sitemapDirective = robotsText.match(/^Sitemap:\s*(\S+)/im)?.[1];
     if (origin) {
@@ -589,7 +578,7 @@ async function main() {
     "# SEO audit report",
     "",
     `Generated: ${generatedAt}`,
-    `Routes checked: ${pageRecords.length} (${staticRecords.length} configured public routes, ${articleRecords.length} linked journal articles, and the private admin route)`,
+    `Routes checked: ${pageRecords.length} (${staticRecords.length} configured public routes and ${articleRecords.length} linked journal articles)`,
     `Production origin: ${productionOrigin}`,
     `Audit server: ${baseUrl.origin}`,
     "",

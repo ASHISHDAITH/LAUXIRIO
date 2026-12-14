@@ -1,0 +1,52 @@
+# Single-service private staging stack for the Velvet Salon and Spa website.
+#
+# The website owns no self-managed database or cache (Phase 25): content is
+# either published in the repository or read from the client's public,
+# read-only Supabase project, and enquiries leave the site through the
+# customer's own WhatsApp client. The stack is therefore one application
+# container — no Postgres, no Redis, no admin service.
+#
+#   Build : docker compose -f docker-compose.staging.yml build
+#   Start : docker compose -f docker-compose.staging.yml up -d
+#   State : docker compose -f docker-compose.staging.yml ps
+#   Logs  : docker compose -f docker-compose.staging.yml logs -f app
+#   Stop  : docker compose -f docker-compose.staging.yml down
+#
+# Everything binds to 127.0.0.1 only: this stack is NOT publicly reachable and
+# must stay on a single host behind a reverse proxy or VPN. Put TLS/proxy
+# termination in front of it.
+#
+# Rollback: tag and keep each built image (e.g. `docker build -t velvet-app:<sha>`),
+# then point `image:` at the previous tag and re-run `up -d app`.
+
+name: velvet-staging
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Build-time public origin; override for the real staging domain.
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://127.0.0.1:3000}
+        # Public, browser-safe Supabase project values (reads are RLS-limited).
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:-}
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:-}
+    image: velvet-app:staging
+    container_name: velvet-staging-app
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://127.0.0.1:3000}
+      # Server-only configuration — never exposed to the browser bundle.
+      WHATSAPP_NUMBER: ${WHATSAPP_NUMBER:-}
+      SALON_OPENING_HOURS: ${SALON_OPENING_HOURS:-}
+      SALON_CONTACT_EMAIL: ${SALON_CONTACT_EMAIL:-}
+      SALON_CONTACT_PHONE: ${SALON_CONTACT_PHONE:-}
+      SALON_INSTAGRAM_URL: ${SALON_INSTAGRAM_URL:-}
+      # Observability stays OFF unless explicitly enabled.
+      ERROR_REPORTING_ENDPOINT: ${ERROR_REPORTING_ENDPOINT:-}
+      ERROR_REPORTING_TOKEN: ${ERROR_REPORTING_TOKEN:-}
+    ports:
+      # Loopback-only: no public exposure.
+      - "127.0.0.1:3000:3000"

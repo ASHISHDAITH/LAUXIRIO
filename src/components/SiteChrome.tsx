@@ -1,19 +1,87 @@
-import type { ReactNode } from "react";
-import Link from "next/link";
-import SiteHeader from "@/components/SiteHeader";
-import { business } from "@/config/business";
+"use client";
 
-export default function SiteChrome({ children }: { children: ReactNode }) {
+import { Menu, X } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { business } from "@/config/business";
+import WhatsAppInquiry from "@/components/WhatsAppInquiry";
+import { useInquiry } from "@/components/InquiryProvider";
+import { whatsappMessages } from "@/lib/whatsapp";
+
+const links = [
+  ["About", "/about"],
+  ["Services", "/services"],
+  ["Lookbook", "/gallery"],
+  ["Artists", "/artists"],
+  ["Studio", "/experience"],
+  ["Journal", "/journal"],
+];
+
+export default function SiteChrome({ children }: { children: React.ReactNode }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const { openingHours } = useInquiry();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && menuOpen) {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
+
   return (
     <>
-      <SiteHeader businessName={business.name} />
+      <a className="skip-link" href="#main">Skip to content</a>
+      <header className={scrolled ? "nav-wrap scrolled" : "nav-wrap"}>
+        <Link className="brand" href="/" aria-label={`${business.name} home`}>{business.name}</Link>
+        <nav id="primary-navigation" className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Main navigation">
+          {links.map(([label, href]) => (
+            <Link key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</Link>
+          ))}
+          <WhatsAppInquiry
+            className="mobile-nav-inquiry"
+            variant="nav"
+            label="Enquire on WhatsApp"
+            message={whatsappMessages.home}
+            hideWhenUnconfigured
+            onClick={() => setMenuOpen(false)}
+          />
+        </nav>
+        <WhatsAppInquiry
+          className="nav-inquiry"
+          variant="nav"
+          label="Enquire on WhatsApp"
+          message={whatsappMessages.home}
+          hideWhenUnconfigured
+        />
+        <button
+          ref={menuButtonRef}
+          className="menu-button"
+          type="button"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMenuOpen((value) => !value)}
+        >
+          {menuOpen ? <X /> : <Menu />}
+        </button>
+      </header>
       {children}
       <footer id="contact">
         <div className="footer-main">
           <div>
-            <Link className="brand footer-brand" href="/" prefetch={false}>
-              {business.name}
-            </Link>
+            <Link className="brand footer-brand" href="/">{business.name}</Link>
             <p>Beauty, considered.</p>
           </div>
           <div className="footer-column">
@@ -29,20 +97,30 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
             </a>
           </div>
           <div className="footer-column">
-            <p>Appointments</p>
-            <Link href="/booking">Request an appointment</Link>
+            <p>Enquiries</p>
+            <WhatsAppInquiry
+              className="footer-inquiry"
+              variant="text"
+              label="Enquire on WhatsApp"
+              message={whatsappMessages.home}
+              hideWhenUnconfigured
+            />
             <Link href="/contact">Contact information</Link>
           </div>
           <div className="footer-column">
             <p>Hours</p>
-            <span>Schedule details will be published after verification.</span>
+            {openingHours ? (
+              <span>{openingHours}</span>
+            ) : (
+              <span>Schedule details will be published after verification.</span>
+            )}
           </div>
         </div>
         <div className="footer-bottom">
           <span>© 2026 {business.name}</span>
           <div>
             <Link href="/privacy">Privacy</Link>
-            <Link href="/booking">Booking information</Link>
+            <Link href="/contact">Contact</Link>
             <Link href="/journal">Journal</Link>
           </div>
           <a
