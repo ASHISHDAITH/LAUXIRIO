@@ -6,6 +6,9 @@ import { getSiteContent } from "@/lib/site-content";
 import { whatsappMessages } from "@/lib/whatsapp";
 import { business } from "@/config/business";
 
+// Site content is loaded from request-backed settings; block prerendering for this route.
+export const instant = false;
+
 const serviceGroups = [
   { title: "Haircuts & styling", detail: "Cuts, blow-dries and occasion styling shaped around your hair and routine.", icon: Scissors, tag: "CUT · FINISH" },
   { title: "Hair colour", detail: "Colour consultations, dimensional tones, highlights and maintenance planning.", icon: Sparkles, tag: "TONE · DIMENSION" },
