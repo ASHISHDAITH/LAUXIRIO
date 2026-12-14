@@ -887,3 +887,12 @@ decisions. It references, and does not replace, `docs/DESIGN_SYSTEM.md`,
   clean, stash or deploy**; branch `main` @ `763b6de` unchanged; no historical
   report rewritten or deleted; no content invented; no secret printed or
   requested; no blocked/unmeasured check reported as passed.
+
+
+## Phase 32 — complete experience refinement (15 December 2026)
+
+- Feature branch: `feat/complete-luxury-experience-upgrade`, based on current main after PR #29.
+- Added shared CSS finishing layer in `src/app/globals.css` for responsive content gutters, section rhythm, navigation states, homepage type/CTA composition, service and gallery media interaction, service row mobile reflow, contact/journal/footer spacing, visible focus and reduced-motion handling.
+- Reference synthesis is recorded in `docs/REFERENCE_DESIGN_ANALYSIS.md`; implementation scope in `docs/COMPLETE_EXPERIENCE_UPGRADE.md`; release checklist in `production/PHASE32_COMPLETE_EXPERIENCE_QA.md`.
+- Preserve all established facts and integration boundaries. No backend/Supabase/database/API/auth/payment/CRM/booking/env/deployment changes and no new dependencies.
+- Do not mark this phase production-ready until local lint, typecheck, tests, build, responsive browser QA and Vercel preview inspection are complete.
