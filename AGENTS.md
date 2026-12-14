@@ -15,8 +15,11 @@ Before UI work, read:
 - `.agents/skills/frontend-design/SKILL.md`
 - `.agents/skills/web-design-guidelines/SKILL.md`
 - `.agents/skills/design-engineering/SKILL.md`
+- `.agents/skills/design-taste-frontend/SKILL.md`
+- `.agents/skills/impeccable/SKILL.md`
+- `.agents/skills/ui-ux-pro-max/SKILL.md`
 
-For React/Next.js changes, also read `.agents/skills/react-best-practices/SKILL.md` and consult relevant sections of its `REFERENCE.md`.
+For React/Next.js changes, also read `.agents/skills/react-best-practices/SKILL.md` and consult relevant sections of its `REFERENCE.md`, plus `.agents/skills/react-doctor/SKILL.md`. For GSAP work, read the relevant `gsap-react` and `gsap-scrolltrigger` skill.
 
 For SEO/AEO/GEO tasks, read the relevant `seo-content`, `seo-schema`, `seo-local`, and `seo-geo` skills under `.agents/skills/`, plus `.agents/agents/seo-geo-reviewer.md`.
 
