@@ -88,7 +88,7 @@ const nextConfig: NextConfig = {
     // Client-owned Supabase public media plus the Pexels CDN used only for the
     // homepage's explicitly disclosed, review-pending stock placeholders.
     remotePatterns: [
-      ...supabaseRemotePatterns(),
+      ...(supabaseRemotePatterns() ?? []),
       { protocol: "https", hostname: "images.pexels.com", pathname: "/photos/**" },
     ],
   },
