@@ -34,3 +34,11 @@
 - Phase 31 homepage design (2026-12-14): read `docs/PHASE31_HOMEPAGE_REDESIGN.md` before further homepage visual work. The homepage now uses a full-height editorial portrait, an image-led four-service menu with two additional service links, a secondary procedural 3D craft panel, a studio-atmosphere panel, verified Seawoods address and the existing WhatsApp enquiry flow.
 - Phase 31 media: six Pexels stock placeholders are registered as `licensed-review-pending`. They are illustrative only and do not represent Velvet staff, customers, completed work or the actual premises. The stock disclosures are visible in the homepage. Pexels free-use status does not verify separate model/property releases; do not mark these assets approved until review and owner sign-off are recorded.
 - Phase 31 remains frontend-only. Preserve the read-only Supabase content reader, verified business facts, existing WhatsApp click-to-chat behavior, no-online-booking status, SEO/schema and WebGL lifecycle behavior. No API, auth, database, payment, CRM, appointment or infrastructure changes.
+
+
+## Phase 32 — complete experience refinement
+- Branch: `feat/complete-luxury-experience-upgrade`, based on the merged Phase 31 main.
+- Added a shared responsive finishing layer to `src/app/globals.css`: content gutters, page rhythm, nav states, homepage hierarchy, service/gallery image behavior, service row mobile reflow, contact/journal/footer spacing, focus states and reduced-motion handling.
+- Added `docs/REFERENCE_DESIGN_ANALYSIS.md`, `docs/COMPLETE_EXPERIENCE_UPGRADE.md` and `production/PHASE32_COMPLETE_EXPERIENCE_QA.md`.
+- No backend, Supabase, database, API, auth, payment, CRM, booking, environment or deployment changes. No dependencies added.
+- Browser QA, lint, typecheck, tests and build remain to be run in a local/CI environment before merge. Do not claim production-ready until verified.
