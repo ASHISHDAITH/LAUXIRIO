@@ -34,3 +34,8 @@ The existing stylesheet retains additional contextual rose, sage and sand values
 - The 3D canvas is decorative; it is not rendered on small screens or when reduced motion/WebGL limitations are detected. A CSS sculpture fallback is shown.
 - Booking controls expose validation and server errors; live time options are never populated from static demo values.
 - Respect `prefers-reduced-motion` CSS and use animation only for progressive enhancement.
+
+
+## Phase 32 finishing layer
+
+The complete-experience refinement adds shared content gutters, a consistent max-width rhythm, refined sticky navigation, stronger keyboard focus, measured hover/press feedback, editorial homepage type sizing, image-frame hover behavior, clearer service-row reflow, contact/journal/footer spacing and reduced-motion overrides. New page-level work should reuse these tokens and avoid adding competing component-specific scales.
