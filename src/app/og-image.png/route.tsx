@@ -12,8 +12,8 @@ export async function GET() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "72px 84px",
-        background: "linear-gradient(135deg, #171514 0%, #30241e 100%)",
-        color: "#f5f0e8",
+        background: "linear-gradient(135deg, #11110f 0%, #211b17 100%)",
+        color: "#f4efe7",
       }}
     >
       <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
@@ -21,12 +21,12 @@ export async function GET() {
           style={{
             width: 72,
             height: 2,
-            background: "#c5a36d",
+            background: "#9c8061",
           }}
         />
         <div
           style={{
-            color: "#d8c29e",
+            color: "#c8a878",
             fontSize: 20,
             letterSpacing: 7,
           }}
@@ -37,7 +37,7 @@ export async function GET() {
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <div
           style={{
-            color: "#f5f0e8",
+            color: "#f4efe7",
             fontFamily: "Georgia, serif",
             fontSize: 82,
             letterSpacing: -2,
@@ -47,7 +47,7 @@ export async function GET() {
         </div>
         <div
           style={{
-            color: "#d8c29e",
+            color: "#c8a878",
             fontSize: 20,
             letterSpacing: 5,
           }}
@@ -59,9 +59,9 @@ export async function GET() {
         style={{
           display: "flex",
           justifyContent: "space-between",
-          borderTop: "1px solid rgba(245,240,232,.28)",
+          borderTop: "1px solid rgba(244,239,231,.28)",
           paddingTop: 22,
-          color: "rgba(245,240,232,.66)",
+          color: "rgba(244,239,231,.66)",
           fontSize: 15,
           letterSpacing: 3,
         }}

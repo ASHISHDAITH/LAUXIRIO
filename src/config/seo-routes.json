@@ -7,7 +7,6 @@
     { "path": "/artists", "indexable": true },
     { "path": "/experience", "indexable": true },
     { "path": "/journal", "indexable": true },
-    { "path": "/booking", "indexable": true },
     { "path": "/contact", "indexable": true },
     { "path": "/privacy", "indexable": true }
   ]

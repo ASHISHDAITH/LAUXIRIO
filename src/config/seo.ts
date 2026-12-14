@@ -25,19 +25,19 @@ const pageCopy: Record<string, Pick<PageMetadataInput, "title" | "description" |
   "/services": {
     title: "Hair & Beauty Services | Velvet Salon and Spa",
     description:
-      "Explore cuts, dimensional colour, scalp care, grooming and bridal services at Velvet Salon and Spa. Confirm scope and applicable prices before booking.",
+      "Explore cuts, dimensional colour, scalp care, grooming and bridal services at Velvet Salon and Spa. Confirm scope and applicable prices before you enquire.",
     type: "website",
   },
   "/gallery": {
     title: "Salon Lookbook | Velvet Salon and Spa",
     description:
-      "Browse illustrative hair, colour and styling references. Images are concept or stock examples, not verified client results.",
+      "Browse illustrative hair, colour and styling references. Images are original studio artwork, not photographs or verified client results.",
     type: "website",
   },
   "/artists": {
     title: "Salon Artists | Velvet Salon and Spa",
     description:
-      "Artist portraits and role labels are placeholders; confirmed names, biographies and availability will be added after approval.",
+      "Artist artwork and role labels are illustrative; confirmed names, biographies and availability will be added after approval.",
     type: "website",
   },
   "/experience": {
@@ -52,22 +52,16 @@ const pageCopy: Record<string, Pick<PageMetadataInput, "title" | "description" |
       "Read salon editorial previews about hair colour, precision cuts and texture. Draft articles await owner review.",
     type: "website",
   },
-  "/booking": {
-    title: "Book an Appointment | Velvet Salon and Spa",
-    description:
-      "Request an appointment for cuts, colour and grooming at Velvet Salon and Spa. Requests remain pending until confirmed.",
-    type: "website",
-  },
   "/contact": {
     title: "Contact & Location | Velvet Salon and Spa",
     description:
-      "Find the confirmed Seawoods West address for Velvet Salon and Spa. Telephone, email and opening hours are not available.",
+      "Find the confirmed Seawoods West address for Velvet Salon and Spa and enquire directly on WhatsApp. Telephone, email and opening hours are not available.",
     type: "website",
   },
   "/privacy": {
     title: "Privacy | Velvet Salon and Spa",
     description:
-      "Review how Velvet Salon and Spa handles appointment requests, including the information collected and its configured storage.",
+      "How Velvet Salon and Spa handles enquiries: WhatsApp keeps the conversation on your own device, and the website stores no personal data.",
     type: "website",
   },
 };

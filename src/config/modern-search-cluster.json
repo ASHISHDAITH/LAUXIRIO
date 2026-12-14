@@ -190,7 +190,7 @@
       "id": 27,
       "system": "SXO",
       "name": "Conversion",
-      "description": "Clear, accessible booking and contact journey with truthful pending/confirmed states.",
+      "description": "Clear, accessible enquiry and contact journey with an honest pending state.",
       "automation": "Automated / semi-automated"
     },
     {

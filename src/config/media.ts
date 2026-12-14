@@ -19,151 +19,115 @@ export type MediaImage = {
   status: MediaStatus;
 };
 
-const PEXELS_LICENSE_URL = "https://www.pexels.com/license/";
-const MEDIA_ACQUISITION_DATE = "2026-11-25";
+const OWNER = "Velvet Salon and Spa";
+const ACQUISITION_DATE = "2026-12-13";
+const OWNERSHIP_EVIDENCE = [
+  "Original project-owned SVG artwork created in this repository (scripts/generate-original-media.mjs)",
+];
+// There is no third-party source or license for this artwork: it is authored in
+// this repository. `scripts/audit-media.mjs` requires an approved asset to
+// record a source page and a license/ownership record, so both point at the
+// project's own first-party files rather than any external rights holder.
+const REPOSITORY = "https://github.com/ASHISHDAITH/LAUXIRIO";
+const OWNERSHIP_RECORD_URL = `${REPOSITORY}/blob/main/ASSET_REGISTER.md`;
 
-function placeholderImage(
-  photoId: string,
-  width: number,
-  height: number,
-  description: string,
-  intendedPlacement: string[],
-  quality = 85,
-): MediaImage {
-  return {
-    id: `${photoId}-${intendedPlacement[0].toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
-    src: `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${width}&h=${height}&q=${quality}`,
-    alt: `${description} - unverified concept placeholder, not official Velvet Salon and Spa work.`,
-    width,
-    height,
-    creator: null,
-    sourceUrl: null,
-    licenseUrl: null,
-    thirdPartyRightsEvidence: null,
-    acquisitionDate: null,
-    intendedPlacement,
-    status: "unverified-placeholder",
-  };
+function slugify(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
 
-function pexelsStockImage(
-  photoId: string,
-  fileName: string,
+/**
+ * Registers one of the project's own generated SVG artworks as approved media.
+ * These are first-party files under public/media/original/ with no third-party
+ * rights holder.
+ */
+function originalArtwork(
+  artwork: string,
   width: number,
   height: number,
   alt: string,
-  creator: string,
-  sourceUrl: string,
   intendedPlacement: string[],
 ): MediaImage {
   return {
-    id: `pexels-${photoId}-${intendedPlacement[0].toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
-    src: `/media/${fileName}`,
+    id: `original-${artwork}-${slugify(intendedPlacement[0])}`,
+    src: `/media/original/${artwork}.svg`,
     alt,
     width,
     height,
-    creator,
-    sourceUrl,
-    licenseUrl: PEXELS_LICENSE_URL,
-    thirdPartyRightsEvidence: [],
-    acquisitionDate: MEDIA_ACQUISITION_DATE,
+    creator: OWNER,
+    sourceUrl: `${REPOSITORY}/blob/main/public/media/original/${artwork}.svg`,
+    licenseUrl: OWNERSHIP_RECORD_URL,
+    thirdPartyRightsEvidence: [...OWNERSHIP_EVIDENCE],
+    acquisitionDate: ACQUISITION_DATE,
     intendedPlacement,
-    status: "licensed-review-pending",
+    status: "approved-owned",
   };
 }
 
 export const media = {
   hero: {
-    poster: pexelsStockImage(
-      "6487888",
-      "hero/hero-stylist-detail.webp",
+    poster: originalArtwork(
+      "hero-poster",
       2400,
       1600,
-      "A stylist's hands combing dark hair during a close-up salon service; illustrative stock image.",
-      "Matheus Wladeka",
-      "https://www.pexels.com/photo/close-up-of-the-hands-of-a-hairdresser-at-work-6487888/",
-      ["Homepage hero poster", "Contact page hero"],
+      "Abstract editorial artwork of flowing antique gold and bronze linework across a deep obsidian colour field.",
+      ["Homepage hero poster"],
     ),
-    inset: pexelsStockImage(
-      "4066506",
-      "hero/hero-inset-hair-texture.webp",
+    inset: originalArtwork(
+      "hero-inset",
       1100,
       1400,
-      "Close-up of dark hair strands with a soft warm highlight; the crop excludes the model's face. Illustrative Pexels stock image, not Velvet Salon and Spa work.",
-      "Alexander Krivitskiy",
-      "https://www.pexels.com/photo/shallow-focus-photo-of-hair-4066506/",
+      "Abstract portrait artwork of dense flowing bronze strands descending across an obsidian colour field.",
       ["Homepage secondary editorial image"],
     ),
   },
-  story: pexelsStockImage(
-    "3356170",
-    "services/precision-cut-detail.webp",
+  story: originalArtwork(
+    "service-detail",
     1400,
     1100,
-    "A stylist's hands sectioning dark hair with scissors and a comb; illustrative Pexels stock image, not Velvet Salon and Spa work.",
-    "Engin Akyurt",
-    "https://www.pexels.com/photo/person-cutting-hair-3356170/",
+    "Abstract graphic study of a comb and scissors silhouette over faint drafting lines on a porcelain ground.",
     ["Homepage philosophy section"],
   ),
   services: {
-    signatureCut: pexelsStockImage(
-      "6503332",
-      "services/signature-cut-process.webp",
-      1200,
-      900,
-      "A stylist combing a section of long light hair; illustrative stock image.",
-      "Nadezhda Moryak",
-      "https://www.pexels.com/photo/close-up-photo-of-person-combing-a-hair-6503332/",
-      ["Service menu: signature cut", "Services page hero"],
+    signatureCut: originalArtwork(
+      "gallery-editorial",
+      1000,
+      1250,
+      "Abstract editorial artwork of flowing antique gold linework on obsidian.",
+      ["Service menu: signature cut"],
     ),
-    dimensionalColour: pexelsStockImage(
-      "6391646",
-      "services/dimensional-colour-curls.webp",
-      1200,
-      900,
-      "Back view of long curls with warm ombre colour; illustrative stock image, not a Velvet Salon and Spa result.",
-      "Lyn [Lynbot] Michelle",
-      "https://www.pexels.com/photo/a-back-view-of-a-woman-in-denim-jacket-with-a-curly-hair-6391646/",
+    dimensionalColour: originalArtwork(
+      "gallery-colour",
+      1000,
+      1250,
+      "Abstract colour-field artwork of soft overlapping bronze, antique gold and warm muted forms with grain.",
       ["Service menu: dimensional colour"],
     ),
-    hairScalpRitual: pexelsStockImage(
-      "23349912",
-      "services/hair-scalp-care-detail.webp",
-      1200,
-      900,
-      "Close-up of a comb being drawn through damp hair by a stylist; illustrative stock image.",
-      "Oleskandra Biliak",
-      "https://www.pexels.com/photo/a-hairdresser-combing-clients-hair-23349912/",
+    hairScalpRitual: originalArtwork(
+      "gallery-texture",
+      1000,
+      1250,
+      "Abstract woven cross-hatch texture of intersecting bronze and obsidian lines on a warm muted ground.",
       ["Service menu: hair and scalp care"],
     ),
-    grooming: pexelsStockImage(
-      "12464843",
-      "services/grooming-detail.webp",
-      1200,
-      900,
-      "A close crop of short hair being shaped with a comb and scissors; illustrative Pexels stock image, not Velvet Salon and Spa work.",
-      "Izzet Çakallı",
-      "https://www.pexels.com/photo/shaving-and-equipment-at-the-barbershop-12464843/",
+    grooming: originalArtwork(
+      "gallery-grooming",
+      1000,
+      1250,
+      "Abstract architectural line study of vertical antique gold ranks on a bronze to obsidian field.",
       ["Service menu: grooming"],
     ),
-    bridal: pexelsStockImage(
-      "15507425",
-      "services/bridal-updo-detail.webp",
-      1200,
-      900,
-      "Close-up of a blonde bridal updo with decorative hairpins; illustrative stock image.",
-      "Alina Skazka",
-      "https://www.pexels.com/photo/close-up-shot-of-woman-s-hair-15507425/",
+    bridal: originalArtwork(
+      "gallery-bridal",
+      1000,
+      1250,
+      "Abstract botanical ornament artwork of delicate bronze and antique gold branches on porcelain.",
       ["Service menu: bridal and occasion"],
     ),
-    consultation: pexelsStockImage(
-      "28868043",
-      "services/consultation-colour-swatches.webp",
+    consultation: originalArtwork(
+      "gallery-styling",
       1200,
-      900,
-      "A hand compares hair-colour swatches on a chart; illustrative stock image.",
-      "Jonathan Borba",
-      "https://www.pexels.com/photo/person-choosing-hair-color-from-sample-palette-28868043/",
+      850,
+      "Abstract landscape artwork of sweeping antique gold linework across an obsidian to bronze field.",
       ["Service menu: consultation"],
     ),
   },
@@ -174,14 +138,11 @@ export const media = {
       label: "Haircuts",
       categories: ["Haircuts", "Styling", "Editorial"],
       orientation: "portrait",
-      image: pexelsStockImage(
-        "3993442",
-        "gallery/editorial-cut-process.webp",
+      image: originalArtwork(
+        "gallery-editorial",
         1000,
         1250,
-        "A stylist trims long dark hair from behind; illustrative Pexels stock image, not Velvet Salon and Spa work.",
-        "cottonbro studio",
-        "https://www.pexels.com/photo/woman-getting-a-haircut-3993442/",
+        "Abstract editorial artwork of flowing antique gold linework on obsidian.",
         ["Lookbook: haircuts and styling", "Journal: precision cut preview"],
       ),
     },
@@ -191,14 +152,11 @@ export const media = {
       label: "Colour",
       categories: ["Colour", "Editorial"],
       orientation: "portrait",
-      image: pexelsStockImage(
-        "29555682",
-        "gallery/colour-process-reference.webp",
+      image: originalArtwork(
+        "gallery-colour",
         1000,
         1250,
-        "A stylist separates dark hair with foils during a colour process; illustrative Pexels stock image, not a result or Velvet Salon and Spa work.",
-        "Doğan Alpaslan Demir",
-        "https://www.pexels.com/photo/professional-hair-coloring-session-in-salon-29555682/",
+        "Abstract colour-field artwork of soft overlapping bronze, antique gold and warm muted forms with grain.",
         ["Lookbook: colour", "Journal: dimensional colour preview"],
       ),
     },
@@ -208,14 +166,11 @@ export const media = {
       label: "Bridal",
       categories: ["Bridal", "Styling", "Editorial"],
       orientation: "portrait",
-      image: pexelsStockImage(
-        "38530649",
-        "gallery/bridal-updo-inspiration.webp",
+      image: originalArtwork(
+        "gallery-bridal",
         1000,
         1250,
-        "Rear view of an occasion updo being adjusted by a stylist; illustrative Pexels stock image, not Velvet Salon and Spa work.",
-        "Luis Morales Torres",
-        "https://www.pexels.com/photo/wedding-hairstyle-preparation-in-bright-room-38530649/",
+        "Abstract botanical ornament artwork of delicate bronze and antique gold branches on porcelain.",
         ["Lookbook: bridal and occasion styling"],
       ),
     },
@@ -225,14 +180,11 @@ export const media = {
       label: "Grooming",
       categories: ["Grooming", "Haircuts"],
       orientation: "portrait",
-      image: pexelsStockImage(
-        "32329615",
-        "gallery/grooming-cut-detail.webp",
+      image: originalArtwork(
+        "gallery-grooming",
         1000,
         1250,
-        "Close crop of a short haircut being shaped with scissors; the crop excludes faces. Illustrative Pexels stock image, not Velvet Salon and Spa work.",
-        "Bulat843 🌙",
-        "https://www.pexels.com/photo/professional-haircut-at-modern-barbershop-32329615/",
+        "Abstract architectural line study of vertical antique gold ranks on a bronze to obsidian field.",
         ["Lookbook: grooming"],
       ),
     },
@@ -242,14 +194,11 @@ export const media = {
       label: "Texture",
       categories: ["Texture", "Styling", "Editorial"],
       orientation: "portrait",
-      image: pexelsStockImage(
-        "23349887",
-        "gallery/wet-hair-texture-study.webp",
+      image: originalArtwork(
+        "gallery-texture",
         1000,
         1250,
-        "A hand holding damp hair above a wash basin; illustrative stock image.",
-        "Oleskandra Biliak",
-        "https://www.pexels.com/photo/a-hand-holding-wet-hair-23349887/",
+        "Abstract woven cross-hatch texture of intersecting bronze and obsidian lines on a warm muted ground.",
         ["Lookbook: texture"],
       ),
     },
@@ -259,11 +208,11 @@ export const media = {
       label: "Styling",
       categories: ["Styling", "Editorial"],
       orientation: "landscape",
-      image: placeholderImage(
-        "photo-1526047932273-341f2a7631f9",
+      image: originalArtwork(
+        "gallery-styling",
         1200,
         850,
-        "Styling editorial concept",
+        "Abstract landscape artwork of sweeping antique gold linework across an obsidian to bronze field.",
         ["Lookbook: editorial styling"],
       ),
     },
@@ -273,11 +222,11 @@ export const media = {
       label: "Editorial",
       categories: ["Editorial", "Bridal"],
       orientation: "portrait",
-      image: placeholderImage(
-        "photo-1487412947147-5cebf100ffc2",
+      image: originalArtwork(
+        "gallery-portrait",
         1000,
         1250,
-        "Beauty editorial concept",
+        "Abstract contour study of nested bronze and antique gold arches suggesting a form on a porcelain ground.",
         ["Lookbook: beauty editorial"],
       ),
     },
@@ -287,11 +236,11 @@ export const media = {
       label: "Colour",
       categories: ["Colour", "Styling"],
       orientation: "portrait",
-      image: placeholderImage(
-        "photo-1522337360788-8b13dee7a37e",
+      image: originalArtwork(
+        "gallery-colour-study",
         1000,
         1250,
-        "Hair colour concept",
+        "Abstract layered colour bands of bronze, antique gold and warm muted tones with grain on obsidian.",
         ["Lookbook: colour study"],
       ),
     },
@@ -299,48 +248,48 @@ export const media = {
   artists: [
     {
       id: "hair-artist",
-      image: placeholderImage(
-        "photo-1494790108377-be9c29b29330",
+      image: originalArtwork(
+        "artist-profile",
         900,
         1200,
-        "Illustrative portrait for a proposed hair artist profile",
+        "Abstract portrait artwork of nested antique gold contour arches over an obsidian to bronze field.",
         ["Artists: hair artist placeholder"],
       ),
     },
     {
       id: "colour-artist",
-      image: placeholderImage(
-        "photo-1500648767791-00dcc994a43e",
+      image: originalArtwork(
+        "artist-profile",
         900,
         1200,
-        "Illustrative portrait for a proposed colour artist profile",
+        "Abstract portrait artwork of nested antique gold contour arches over an obsidian to bronze field.",
         ["Artists: colour artist placeholder"],
       ),
     },
     {
       id: "beauty-artist",
-      image: placeholderImage(
-        "photo-1534528741775-53994a69daeb",
+      image: originalArtwork(
+        "artist-profile",
         900,
         1200,
-        "Illustrative portrait for a proposed beauty artist profile",
+        "Abstract portrait artwork of nested antique gold contour arches over an obsidian to bronze field.",
         ["Artists: beauty and grooming placeholder"],
       ),
     },
   ],
   studio: {
-    interior: placeholderImage(
-      "photo-1521590832167-7bcbfaa6381f",
+    interior: originalArtwork(
+      "studio-interior",
       1600,
       1100,
-      "Studio interior concept",
+      "Abstract architectural line study of bronze perspective lines and quiet rectangular volumes on porcelain.",
       ["Studio: interior concept"],
     ),
-    detail: placeholderImage(
-      "photo-1560869713-7d0a29430803",
+    detail: originalArtwork(
+      "studio-detail",
       1200,
       1400,
-      "Salon detail concept",
+      "Abstract material-study artwork of soft bronze, antique gold and warm muted bands with fine diagonal hatching.",
       ["Studio: detail concept"],
     ),
   },
@@ -356,6 +305,3 @@ export const galleryFilters = [
   "Bridal",
   "Editorial",
 ] as const;
-
-export type GalleryFilter = (typeof galleryFilters)[number];
-export type GalleryItem = (typeof media.gallery)[number];

@@ -42,7 +42,7 @@ The infographic supplied by the owner is the organizing reference. This framewor
 | 24 | AIO | AI search analytics | Authorized AI referral/search data |
 | 25 | SXO | Intent match | Search intent maps to the useful landing route |
 | 26 | SXO | Fast mobile pages | Responsive checks plus lab/field performance evidence |
-| 27 | SXO | Conversion | Booking/contact journey, validation and truthful states |
+| 27 | SXO | Conversion | WhatsApp enquiry journey and truthful states |
 | 28 | SXO | Scannable content | Clear hierarchy, short sections, lists and semantic structure |
 | 29 | SXO | Proof near the button | Genuine reviews, credentials, owned media or verified facts |
 | 30 | SXO | Return visits | Useful published aftercare/editorial and approved repeat journeys |
@@ -85,7 +85,7 @@ Do not count PARTIAL, OWNER ACTION or NOT MEASURED as a PASS. Any optional inter
 - Journal pieces are draft previews and stay noindex/out of the sitemap until owner approval and actual publication.
 - No Google Business Profile, Search Console, Bing Webmaster Tools or analytics account has been connected.
 - No verified third-party reviews, AI citations, external mentions, backlink dataset or AI recommendation baseline is in the repository.
-- The 3D salon model is a stylized concept. Stock image rights and actual-studio/staff-photo requirements remain subject to the existing media audit and owner review.
+- The 3D salon scene is a stylized, code-generated concept (not photography). All public placements are original, project-owned artwork; client-supplied photography, staff portraits and hero video remain pending owner supply and rights review.
 - Do not invent phone/email/hours/prices/staff/reviews/awards/coordinates/social accounts or claims about search visibility.
 
 ## Official guidance

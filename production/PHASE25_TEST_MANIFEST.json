@@ -1,0 +1,83 @@
+{
+  "phase": "25",
+  "title": "Velvet Salon and Spa — Phase 25 automated quality manifest",
+  "generatedAt": "2026-12-13T03:07:39.404Z",
+  "mirrors": "production/MASTER_TEST_MANIFEST.json",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "win32",
+    "baseUrl": "http://127.0.0.1:3210"
+  },
+  "statusVocabulary": {
+    "PASS": "the check ran and passed",
+    "FAIL": "the check ran and the application failed it",
+    "BLOCKED": "the check needs an external service that is absent",
+    "NOT_RUN": "the check could not start because an upstream step failed",
+    "INFRASTRUCTURE_FAILURE": "the tooling/browser failed to execute the check"
+  },
+  "exitCode": 0,
+  "exitCodeLegend": {
+    "0": "no FAIL and no INFRASTRUCTURE_FAILURE",
+    "1": "at least one FAIL",
+    "2": "no FAIL, but at least one INFRASTRUCTURE_FAILURE"
+  },
+  "checks": [
+    { "category": 1, "id": "lint", "label": "ESLint", "status": "PASS", "exitCode": 0 },
+    { "category": 2, "id": "typescript", "label": "TypeScript (tsc --noEmit)", "status": "PASS", "exitCode": 0 },
+    { "category": 3, "id": "vitest", "label": "Vitest — unit tests", "status": "PASS", "exitCode": 0 },
+    { "category": 4, "id": "integration-tests", "label": "Vitest — integration tests (route handlers, mocked)", "status": "PASS", "exitCode": 0 },
+    {
+      "category": 5,
+      "id": "api-tests",
+      "label": "API contract tests (live HTTP)",
+      "status": "PASS",
+      "exitCode": 0,
+      "note": "GET /api/health -> 200 (status=ok, content=local, whatsapp=unconfigured, no config leakage); GET /api/appointments -> 404 (retired); GET /api/admin/appointments -> 404 (retired); unknown API route -> 404"
+    },
+    { "category": 6, "id": "accessibility-automation", "label": "Accessibility automation (axe WCAG 2.2 AA)", "status": "PASS", "exitCode": 0 },
+    { "category": 7, "id": "security-audit", "label": "npm audit (dependency vulnerabilities)", "status": "PASS", "exitCode": 0, "note": "total=0 high=0 critical=0" },
+    { "category": 8, "id": "header-checks", "label": "Security headers", "status": "PASS", "exitCode": 0 },
+    { "category": 9, "id": "csp-checks", "label": "Content-Security-Policy analysis", "status": "PASS", "exitCode": 0, "note": "mode=report-only" },
+    { "category": 10, "id": "seo-strict", "label": "SEO audit (strict)", "status": "PASS", "exitCode": 0, "note": "12 page records (9 configured public routes + 3 linked journal articles)" },
+    { "category": 11, "id": "responsive-playwright", "label": "Responsive Playwright tests (9 widths)", "status": "PASS", "exitCode": 0 },
+    { "category": 12, "id": "webgl-verification", "label": "WebGL scene verification", "status": "PASS", "exitCode": 0 },
+    { "category": 13, "id": "production-build", "label": "Production build (next build)", "status": "PASS", "exitCode": 0, "note": "no /admin, no /api/appointments, no /api/admin/appointments route" },
+    { "category": 14, "id": "production-smoke", "label": "Production server smoke test", "status": "PASS", "exitCode": 0 }
+  ],
+  "summary": {
+    "total": 14,
+    "pass": 14,
+    "fail": 0,
+    "blocked": 0,
+    "notRun": 0,
+    "infrastructureFailure": 0,
+    "overall": "PASS"
+  },
+  "ownerBlocked": [
+    {
+      "id": "whatsapp-number",
+      "status": "OWNER REQUIRED",
+      "reason": "The inquiry CTAs need the salon's verified international WhatsApp number (publishable Supabase site_settings.whatsapp_number, or the server-only WHATSAPP_NUMBER). Until then the UI shows an honest unconfigured state."
+    },
+    {
+      "id": "supabase-project",
+      "status": "OWNER REQUIRED",
+      "reason": "The client-owned Supabase project URL and publishable key are not configured in this repository; content currently resolves from the verified local fallback."
+    },
+    {
+      "id": "real-user-core-web-vitals",
+      "status": "NOT MEASURED",
+      "reason": "The Phase 25 website ships no field-metrics (RUM) endpoint. Lab/structural checks only; real-user CWV remain unmeasured."
+    },
+    {
+      "id": "csp-enforcement",
+      "status": "OWNER REQUIRED",
+      "reason": "Content-Security-Policy remains Report-Only pending a nonce/dynamic-rendering decision that changes caching behaviour."
+    },
+    {
+      "id": "manual-screen-reader-acceptance",
+      "status": "OWNER REQUIRED",
+      "reason": "Automated axe scans cannot replace manual screen-reader review; see production/MASTER_SCREEN_READER_CHECKLIST.md."
+    }
+  ]
+}

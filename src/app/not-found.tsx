@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="inner-page">
+    <main id="main" tabIndex={-1} className="inner-page">
       <section className="inner-hero">
         <p className="eyebrow">404 / Page unavailable</p>
         <h1>Nothing here,<br /><em>yet.</em></h1>

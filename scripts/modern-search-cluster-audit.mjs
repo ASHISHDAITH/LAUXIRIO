@@ -24,8 +24,8 @@ if (!Array.isArray(registry.components) || registry.components.length !== 31) {
 }
 
 const [
-  business, seoConfig, seoLib, seoAudit, home, content, booking, siteChrome,
-  answerEngineering, aeoFoundation, topicMap, promptsCsv, lighthouseConfig, seoWorkflow
+  business, seoConfig, seoLib, seoAudit, home, content, inquiry, siteChrome,
+  answerEngineering, aeoFoundation, topicMap, promptsCsv
 ] = await Promise.all([
   read("src/config/business.ts"),
   read("src/config/seo.ts"),
@@ -33,21 +33,19 @@ const [
   read("scripts/seo-audit.mjs"),
   read("src/app/page.tsx"),
   read("src/config/content.ts"),
-  read("src/components/BookingForm.tsx"),
+  read("src/components/WhatsAppInquiry.tsx"),
   read("src/components/SiteChrome.tsx"),
   read(".github/skills/answer-engineering/SKILL.md"),
   read("aeo-foundation.md"),
   read("docs/SEARCH_TOPIC_MAP.md"),
-  read("docs/AI_VISIBILITY_PROMPTS.csv"),
-  read("lighthouserc.json"),
-  read(".github/workflows/seo-check.yml")
+  read("docs/AI_VISIBILITY_PROMPTS.csv")
 ]);
 
 const requiredFiles = [
   "scripts/seo-audit.mjs", ".github/workflows/seo-check.yml",
   "src/config/seo.ts", "src/lib/seo.ts", "src/config/business.ts",
   "src/config/seo-routes.json", "src/app/robots.ts", "src/app/sitemap.ts",
-  "src/app/page.tsx", "src/components/BookingForm.tsx", "src/components/SiteChrome.tsx",
+  "src/app/page.tsx", "src/components/WhatsAppInquiry.tsx", "src/components/SiteChrome.tsx",
   ".github/skills/discoverability/SKILL.md",
   ".github/skills/modern-search-cluster/SKILL.md",
   "aeo-foundation.md",
@@ -70,8 +68,7 @@ const requiredFiles = [
   "docs/AI_VISIBILITY_TRACKING.md",
   "docs/AI_VISIBILITY_PROMPTS.csv",
   "docs/AI_VISIBILITY_TRACKER.csv",
-  "docs/SEARCH_PERFORMANCE_SETUP.md",
-  "lighthouserc.json"
+  "docs/SEARCH_PERFORMANCE_SETUP.md"
 ];
 const missingRequired = [];
 for (const file of requiredFiles) if (!(await exists(file))) missingRequired.push(file);
@@ -88,16 +85,10 @@ const hasSchema = seoLib.includes("BeautySalon") && seoLib.includes("createBusin
 const hasMetadata = seoConfig.includes("getPageMetadata") && seoLib.includes("buildPageMetadata") &&
   seoAudit.includes("canonical") && seoAudit.includes("Open Graph");
 const hasSSR = home.length > 0 && content.length > 0 && !/use client/.test(home.slice(0, 40));
-const hasBookingPath = home.includes('id="booking"') && home.includes('href="#services"') &&
-  booking.length > 0;
+const hasInquiryPath = home.includes('id="enquire"') && home.includes("WhatsAppInquiry") &&
+  inquiry.length > 0;
 const hasMapLink = siteChrome.includes("Get Directions") && siteChrome.includes("googleMapsUrl");
 const promptRows = countCsvRows(promptsCsv);
-const hasLighthouseLab = lighthouseConfig.includes('"formFactor": "mobile"') &&
-  lighthouseConfig.includes('"numberOfRuns": 2') &&
-  lighthouseConfig.includes('127.0.0.1:3101/services') &&
-  lighthouseConfig.includes('127.0.0.1:3101/booking') &&
-  seoWorkflow.includes('@lhci/cli@0.16.1 autorun') &&
-  seoWorkflow.includes('artifacts/lighthouse/');
 
 set(1, missingRequired.length ? "FAIL" : "PARTIAL",
   missingRequired.length ? `Missing required files: ${missingRequired.join(", ")}` : "SEO route audit, SEO workflow, robots, sitemap and route manifest are present.",
@@ -157,28 +148,25 @@ set(23, "PARTIAL", "Crawlable content and schema foundations exist; AI Mode incl
   "Maintain useful indexable content and measure actual appearances only with evidence.");
 set(24, "NOT MEASURED", "Search Console, Bing Webmaster Tools and AI referral analytics are not connected.",
   "Owner: verify domain ownership and choose privacy-compliant analytics access.");
-set(25, hasBookingPath ? "PARTIAL" : "FAIL",
-  hasBookingPath ? "Service/booking anchors and an existing booking form are present; actual customer journey testing remains needed." : "Booking/service action path is incomplete.",
-  "Test query-to-page mapping, form validation, and truthful pending/confirmed states.");
-set(26, hasLighthouseLab ? "PARTIAL" : "NOT MEASURED",
-  hasLighthouseLab
-    ? "A mobile Lighthouse CI lab run is configured for the homepage, services, contact and booking routes with two runs per route; field CrUX/real-user Core Web Vitals remain unavailable."
-    : "No repeatable mobile Lighthouse lab workflow is configured; field CrUX/real-user Core Web Vitals are unavailable.",
-  "Review the uploaded mobile Lighthouse reports, fix reproducible bottlenecks, then connect verified Search Console/CrUX data for field LCP, INP and CLS.");
-set(27, hasBookingPath ? "PARTIAL" : "FAIL",
-  "Booking CTA and form exist; database-backed appointment writes are not verified in this audit.",
-  "Verify runtime database configuration and appointment confirmation path before claiming end-to-end booking.");
+set(25, hasInquiryPath ? "PARTIAL" : "FAIL",
+  hasInquiryPath ? "Service anchors and the WhatsApp enquiry path are present; actual customer journey testing remains needed." : "Service/enquiry action path is incomplete.",
+  "Test query-to-page mapping and truthful enquiry states.");
+set(26, "NOT MEASURED", "No CrUX/field Core Web Vitals dataset is available in this repository audit.",
+  "Measure lab performance and, after domain verification, field LCP/INP/CLS separately.");
+set(27, hasInquiryPath ? "PARTIAL" : "FAIL",
+  "The WhatsApp enquiry CTA and the client-side enquiry composer exist; nothing is stored server-side and delivery is not claimed before the customer sends the message.",
+  "Verify the enquiry link opens WhatsApp with the intended pre-filled message on real devices.");
 set(28, "PARTIAL", "Editorial/service content and semantic route structure exist; a full human readability review is not automated.",
   "Review heading hierarchy, scannability, contrast and content usefulness on changed routes.");
 set(29, "OWNER ACTION", "Real reviews, verified artist credentials and owned client-work evidence are not currently documented.",
   "Owner: supply verified proof assets; never use stock imagery as proof of salon work.");
-set(30, "PARTIAL", "Journal and booking paths exist; article entries remain drafts pending owner approval.",
+set(30, "PARTIAL", "Journal and enquiry paths exist; article entries remain drafts pending owner approval.",
   "Publish genuinely useful aftercare content only after factual review and approval.");
 set(31, "PARTIAL", "Semantic Next.js pages, navigation and form structure exist; no separate public agent API is exposed or required.",
   "Maintain accessible labels, links, keyboard operation and safe, public-only information.");
 
 for (const file of missingRequired) {
-  const id = file.includes("business") ? 4 : file.includes("discoverability") ? 1 : file.includes("answer-engineering") || file.includes("aeo-foundation") ? 8 : file.includes("ai-crawler") ? 19 : file.includes("structured-data") ? 21 : file.includes("Booking") ? 27 : 20;
+  const id = file.includes("business") ? 4 : file.includes("discoverability") ? 1 : file.includes("answer-engineering") || file.includes("aeo-foundation") ? 8 : file.includes("ai-crawler") ? 19 : file.includes("structured-data") ? 21 : file.includes("WhatsAppInquiry") ? 27 : 20;
   set(id, "FAIL", `Required file missing: ${file}`, "Restore the required project foundation before release.");
 }
 

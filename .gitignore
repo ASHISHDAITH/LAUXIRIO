@@ -43,3 +43,8 @@ next-env.d.ts
 
 # local appointment request storage
 .data/
+
+# Generated Playwright artifacts
+/test-results/
+/playwright-report/
+/blob-report/

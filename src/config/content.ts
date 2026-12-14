@@ -1,4 +1,39 @@
-import { media } from "@/config/media";
+import { media, type MediaImage } from "@/config/media";
+
+/**
+ * Client-safe content shapes (Phase 25).
+ *
+ * These describe the *shape* of publishable website content. The values that
+ * reach a page come from `getSiteContent()` (Supabase, with these local
+ * definitions as the fallback), but the shapes themselves live here so client
+ * components can be typed without importing any server-only Supabase module.
+ */
+export type SiteService = {
+  id: string;
+  number: string;
+  title: string;
+  category: string;
+  filters: readonly string[];
+  description: string;
+  image: MediaImage;
+};
+
+export type SiteGalleryItem = {
+  id: string;
+  title: string;
+  label: string;
+  categories: readonly string[];
+  orientation: "portrait" | "landscape";
+  image: MediaImage;
+};
+
+export type SiteArtist = {
+  id: string;
+  role: string;
+  specialties: string;
+  image: MediaImage;
+};
+
 
 export const serviceFilters = [
   "All",
@@ -72,7 +107,7 @@ export const services = [
     category: "Styling",
     filters: ["Styling", "Colour", "Texture"],
     description:
-      "A conversation to clarify your goals and identify a suitable service before booking.",
+      "A conversation to clarify your goals and identify a suitable service before you enquire.",
     image: media.services.consultation,
   },
 ] satisfies Array<{
@@ -194,3 +229,13 @@ export function getJournalReadingTime(article: JournalArticle): number {
   const wordCount = text.trim().split(/\s+/).length;
   return Math.max(1, Math.ceil(wordCount / 200));
 }
+
+/**
+ * Locally verified fallbacks, shaped as `SiteService` / `SiteGalleryItem` /
+ * `SiteArtist`. `getSiteContent()` returns these whenever the client-owned
+ * Supabase project has no published rows (or is not configured/reachable), so
+ * the site always renders owned, approved content rather than an empty page.
+ */
+export const siteServicesFallback: readonly SiteService[] = services;
+export const siteGalleryFallback: readonly SiteGalleryItem[] = media.gallery;
+export const siteArtistsFallback: readonly SiteArtist[] = artistProfiles;

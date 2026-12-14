@@ -1,5 +1,16 @@
 # Implementation status
 
+> **Superseded (Phase 25).** This log records the booking-era implementation
+> (Phases 2–24). The appointment platform — the public booking form,
+> `/api/appointments`, the admin appointment API, the `/admin` console, the
+> PostgreSQL schema, Redis rate limiting and email/SMS notifications — was
+> retired in Phase 25. The site is now a premium marketing site whose only
+> conversion path is a WhatsApp click-to-chat enquiry, with approved content read
+> from a client-owned, public-read-only Supabase project. The booking references
+> below are retained as history, not as the current state. See
+> `production/PHASE25_BOOKING_COMPLEXITY_RETIREMENT.md` and
+> `production/PHASE25_FINAL_REPORT.md`.
+
 ## Completed in this enhancement branch
 
 - Created `enhance/lauxirio-production-readiness` from the clean pushed `main` baseline.
@@ -65,10 +76,12 @@
 
 ## 3D editorial hero
 
-- Integrated the supplied local `salon-colour-session.glb` into the existing Next.js homepage hero in place of its secondary static image. The Pexels hero poster remains behind the transparent canvas as its loading and failure fallback; the optional campaign video behavior is unchanged.
+> Superseded 2026-12-11 by the procedural sculpture — see "Premium art direction + 3D rebuild" below. The GLB is no longer loaded at runtime.
+
+- Integrated the supplied local `salon-colour-session.glb` into the existing Next.js homepage hero in place of its secondary static image. The transparent canvas is layered over the full-bleed poster without a bordered demo card; the poster remains its loading and failure fallback, and optional campaign video behavior is unchanged.
 - Added client-only loading/error states, model bounds centering, restrained warm lighting, subtle camera drift/parallax, minimal ambient particles, offscreen render suspension, reduced-motion handling and lower mobile DPR/antialiasing.
 - The supplied 304,384-byte GLB is a stylized concept with no image textures, skeletal rig or embedded animation clips. Its forearm/brush geometry lacks animation-safe pivots, so those parts are not animated. The visual is disclosed as a concept, not actual LAUXIRIO staff, clients, premises or photography.
-- Mobile layout stacks the eyebrow, headline, existing copy and both hero actions before a separately framed scene. Hero anchors and the booking workflow remain unchanged.
+- Mobile layout stacks the eyebrow, headline, existing copy and both hero actions before a separately sized scene. Hero anchors and the booking workflow remain unchanged.
 - Browser verification and build/lint outcomes for this integration are recorded in `docs/QUALITY_REPORT.md` after running the checks.
 
 ## Velvet Salon and Spa identity
@@ -94,3 +107,13 @@
 - Specialist skills: selected upstream AEO Toolkit skills under MIT, pinned to commit `d76492eb9eb8dee414f41bfdb2a8ac7e23d80437`.
 - Automation: master Copilot skill, source-of-truth registry, generated audit commands and scheduled GitHub Actions artifact.
 - External reputation and AI visibility are not measured from local source code.
+
+## Premium art direction + 3D rebuild (2026-12-11)
+
+- Replaced the GLB-based hero scene with a **code-generated sculptural installation** in `src/components/SalonHeroScene.tsx` — 76 `TubeGeometry` satin hair strands over a `LatheGeometry` basin, warm studio lighting and a self-contained `<Environment>` light rig. No third-party asset, licence or release obligation. Details in `production/THREE_D_IMPLEMENTATION_REPORT.md`.
+- Diagnostic finding recorded in `production/THREE_D_MODEL_DIAGNOSTIC.md`: `salon-colour-session.glb` is a `trimesh` low-poly export with 141 meshes, 15 unnamed materials, **0 textures, 0 animations, 0 skins**. No `AnimationMixer` is created anywhere and no character animation is implied; only scene movement (turntable, float, camera parallax) is used.
+- Hero reassessed: editorial left column with a capped measure, primary booking action and secondary menu action, and the sculpture composed into the right of the frame behind nested `mask-image` gradients — not a floating panel.
+- Unified mixed stock/placeholder photography under one editorial grade (`--campaign-grade`) across services, lookbook and artists in `src/app/globals.css`.
+- Refined the craft/philosophy transition and made booking availability feedback neutral (grey guidance vs red error) in `BookingForm.tsx`.
+- Rebuild report: `production/PREMIUM_DESIGN_REBUILD.md`. Browser evidence: `production/VISUAL_REGRESSION_REPORT.md`. Final status/acceptance table: `production/FINAL_IMPLEMENTATION_STATUS.md`.
+- Booking backend remains unconfigured (`/api/appointments` → 503); no booking API, schema or service ID was changed. No rights were marked approved; nothing was staged, committed, pushed or deployed.

@@ -11,7 +11,6 @@ const publicPages = new Set([
   "/contact",
   "/journal",
   "/privacy",
-  "/admin",
   "/robots.txt",
   "/sitemap.xml",
   "/_not-found",

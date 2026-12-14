@@ -58,3 +58,24 @@ CREATE UNIQUE INDEX IF NOT EXISTS appointments_active_customer_slot_unique
 
 CREATE INDEX IF NOT EXISTS appointments_date_status_idx
   ON appointments (appointment_date, status);
+
+-- Field Core Web Vitals (first-party, opt-in). Records are anonymous: no
+-- cookies, identifiers, IPs or personal/booking data are stored. Collection
+-- stays disabled unless the application sets WEB_VITALS_COLLECTION_ENABLED=1 on
+-- /api/vitals; when disabled the endpoint accepts and discards reports.
+CREATE TABLE IF NOT EXISTS web_vitals (
+  id bigserial PRIMARY KEY,
+  metric text NOT NULL,
+  value double precision NOT NULL,
+  unit text NOT NULL,
+  rating text NOT NULL DEFAULT '',
+  navigation_type text NOT NULL DEFAULT '',
+  page_category text NOT NULL,
+  device_category text NOT NULL,
+  browser_category text NOT NULL,
+  metric_id text,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS web_vitals_metric_created_at_idx
+  ON web_vitals (metric, created_at);

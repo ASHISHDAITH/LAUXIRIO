@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-/* eslint-disable @next/next/no-img-element -- getImageProps preserves Next.js optimizer output without the Image client runtime. */
-import { getImageProps } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
@@ -37,7 +36,7 @@ export default async function JournalArticlePage({
   const relatedArticles = journalArticles.filter((item) => item.slug !== article.slug);
 
   return (
-    <main className="inner-page journal-article-page">
+    <main id="main" tabIndex={-1} className="inner-page journal-article-page">
       <InnerHero eyebrow={`${article.category} · Editorial preview`} image={article.image}>
         {article.title}
       </InnerHero>
@@ -50,19 +49,8 @@ export default async function JournalArticlePage({
           This original editorial draft is awaiting review. It is general salon content, not expert or medical advice.
         </p>
         <figure className="article-image">
-          <img
-            {...getImageProps({
-              src: article.image.src,
-              alt: article.image.alt,
-              width: article.image.width ?? 1000,
-              height: article.image.height ?? 1250,
-              sizes: "(max-width: 700px) 90vw, 72vw",
-              quality: 75,
-            }).props}
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Illustrative stock image · Not verified Velvet Salon and Spa work</figcaption>
+          <Image src={article.image.src} alt={article.image.alt} fill sizes="(max-width: 700px) 90vw, 72vw" />
+          <figcaption>Original studio artwork · not photography</figcaption>
         </figure>
         <p className="article-lead">{article.excerpt}</p>
         <div className="article-body">
@@ -84,20 +72,9 @@ export default async function JournalArticlePage({
         <div className="journal-grid">
           {relatedArticles.map((related) => (
             <article key={related.slug}>
-              <Link className="journal-card-image" href={`/journal/${related.slug}`} aria-label={`Read preview: ${related.title}`}>
-                <img
-                  {...getImageProps({
-                    src: related.image.src,
-                    alt: related.image.alt,
-                    width: related.image.width ?? 1000,
-                    height: related.image.height ?? 1250,
-                    sizes: "(max-width: 700px) 90vw, 33vw",
-                    quality: 75,
-                  }).props}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="image-disclosure">Illustrative stock · not Velvet Salon and Spa work</span>
+              <Link className="journal-card-image" href={`/journal/${related.slug}`} aria-label={`Read preview: ${related.title} — Original studio artwork`}>
+                <Image src={related.image.src} alt={related.image.alt} fill sizes="(max-width: 700px) 90vw, 33vw" />
+                <span className="image-disclosure">Original studio artwork</span>
               </Link>
               <p>{related.category} · Preview</p>
               <h2>{related.title}</h2>

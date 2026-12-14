@@ -4,9 +4,12 @@ import type { ImgHTMLAttributes } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
-import type { GalleryFilter, GalleryItem } from "@/config/media";
+import { galleryFilters } from "@/config/media";
+import type { SiteGalleryItem } from "@/config/content";
 
-export type GalleryCard = Pick<GalleryItem, "id" | "title" | "label" | "categories" | "orientation"> & {
+type GalleryFilter = (typeof galleryFilters)[number];
+
+export type GalleryCard = Pick<SiteGalleryItem, "id" | "title" | "label" | "categories" | "orientation"> & {
   gridImageProps: ImgHTMLAttributes<HTMLImageElement>;
   lightboxImageProps: ImgHTMLAttributes<HTMLImageElement>;
 };

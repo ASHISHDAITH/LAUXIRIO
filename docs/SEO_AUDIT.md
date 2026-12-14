@@ -1,9 +1,9 @@
 # SEO audit report
 
-Generated: 2026-11-28T23:41:27.169Z
-Routes checked: 14 (10 configured public routes, 3 linked journal articles, and the private admin route)
-Production origin: Not supplied; local test origin used: http://127.0.0.1:3100
-Audit server: http://127.0.0.1:3100
+Generated: 2026-12-14T00:43:06.008Z
+Routes checked: 12 (9 configured public routes and 3 linked journal articles)
+Production origin: Not configured
+Audit server: http://127.0.0.1:3210
 
 ## Errors
 
@@ -19,7 +19,7 @@ Audit server: http://127.0.0.1:3100
 
 ## Configuration notices
 
-- The configured origin is a loopback test origin; absolute URLs and sitemap output do not establish the production domain.
+- NEXT_PUBLIC_SITE_URL is not configured; absolute canonicals, social URLs, business URLs and sitemap entries are omitted.
 
 ## Coverage and limits
 
