@@ -24,6 +24,8 @@ Curated, attribution-preserving agent guidance for the Velvet Salon & Spa fronte
 
 - `../agents/seo-geo-reviewer.md`
 - `../agents/visual-qa-reviewer.md`
+- `../agents/homepage-creative-director.md`
+- `../agents/visual-asset-steward.md`
 
 ## Scope restriction
 
