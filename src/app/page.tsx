@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowDownRight,
-  ArrowRight,
   ArrowUpRight,
   Droplets,
   Flower2,
@@ -14,8 +13,6 @@ import WhatsAppInquiry from "@/components/WhatsAppInquiry";
 import { getSiteContent } from "@/lib/site-content";
 import { whatsappMessages } from "@/lib/whatsapp";
 import { business } from "@/config/business";
-
-export const dynamic = "force-dynamic";
 
 const services = [
   { title: "Cut & styling", descriptor: "CUT · FINISH", copy: "A shape and finish that feels natural to you.", icon: Scissors },
@@ -93,7 +90,7 @@ export default async function Home() {
         </div>
         <div className="hv3-consult-copy">
           <p className="hv3-label">02 / BEFORE THE VISIT</p>
-          <h2>First, let's<br /><em>talk it through.</em></h2>
+          <h2>First, let&apos;s<br /><em>talk it through.</em></h2>
           <p>Bring a reference, tell us what you love about your current look, or describe what you would like to change. A good conversation helps make the next step clear.</p>
           <ul>
             <li><span>01</span> Share the look you have in mind</li>
