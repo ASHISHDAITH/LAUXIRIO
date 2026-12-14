@@ -1,5 +1,8 @@
 # Media audit report
 
+> **Historical report notice (Phase 30, 2026-12-14):** this generated report predates the two homepage campaign concepts added under `public/media/campaign/`. They are recorded as `unverified-placeholder` in `src/config/media.ts`. The previous `Production media status: READY` result is no longer current for this branch. Re-run `npm run audit:media` to produce the current count; the two concept assets intentionally keep production media status NOT READY pending owner-approved photography or owner approval.
+
+
 Generated: 2026-12-14T00:11:16.360Z
 
 **Production media status: READY**
