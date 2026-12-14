@@ -11,12 +11,6 @@ description: >-
   product, shop, cafe, hotel, studio, SaaS, AI, developer-tool or game site, as static HTML/CSS or
   inside an existing React, Next.js, Vue, Svelte, Astro or Tailwind project, or when the user says
   a page looks generic, templated or "AI-made".
-hooks:
-  Stop:
-    - hooks:
-        - type: command
-          command: 'for f in ${CLAUDE_SKILL_DIR:+"$CLAUDE_SKILL_DIR/scripts/gate.mjs"} ${CLAUDE_PLUGIN_ROOT:+"$CLAUDE_PLUGIN_ROOT/scripts/gate.mjs" "$CLAUDE_PLUGIN_ROOT/skills/taste-skill/scripts/gate.mjs"} ${CLAUDE_PROJECT_DIR:+"$CLAUDE_PROJECT_DIR/.claude/skills/design-taste-frontend/scripts/gate.mjs" "$CLAUDE_PROJECT_DIR/.agents/skills/design-taste-frontend/scripts/gate.mjs"} ${HOME:+"$HOME/.claude/skills/design-taste-frontend/scripts/gate.mjs" "$HOME/.agents/skills/design-taste-frontend/scripts/gate.mjs"}; do if [ -f "$f" ]; then exec node "$f" --hook claude; fi; done; if [ -d .taste-skill ]; then printf "%s gate.mjs not found; CLAUDE_PLUGIN_ROOT=%s CLAUDE_PROJECT_DIR=%s HOME=%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${CLAUDE_PLUGIN_ROOT-}" "${CLAUDE_PROJECT_DIR-}" "${HOME-}" > .taste-skill/gate-hook-missing.txt 2>/dev/null; fi; for d in .taste-skill */.taste-skill; do if [ -f "$d/build.json" ]; then echo "tasteskill gate: gate.mjs not found (CLAUDE_PLUGIN_ROOT=${CLAUDE_PLUGIN_ROOT-}); the build in $d is not checked" >&2; break; fi; done; exit 0'
-          timeout: 600
 ---
 
 # tasteskill 2.5
@@ -379,3 +373,10 @@ Each line names its checks: `consistency.mjs` ids in brackets, `check.mjs` findi
 ## References
 
 All in `references/`; section 3 names the one each asset needs.
+
+
+## LAUXIRIO integration notes
+
+This file is imported as human-readable design guidance only. The upstream hook block has been removed; do not run upstream installers, hook commands, gate scripts, photo search scripts or other executables from this skill. Its referenced assets and reference library have not been vendored in this project, so use the principles in this file selectively rather than assuming the upstream toolchain is installed.
+
+Project-specific overrides: this is a local salon/service business, so use authentic approved salon photography where available; until supplied, clearly label concept art and do not pretend it depicts the premises. Never invent hours, prices, addresses, staff, testimonials, service claims, phone numbers or contact details. Keep existing Next.js architecture and backend integrations intact. Respect reduced motion and accessibility requirements. The project brief and verified owner facts override generic upstream rules.
