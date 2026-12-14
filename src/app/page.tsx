@@ -52,7 +52,7 @@ export default async function Home() {
           {serviceGroups.map(({title,detail,icon:Icon,tag}, index) => (
             <article className="salon-service-card" key={title}>
               <div className="salon-service-card-top"><span>0{index+1}</span><Icon size={23} strokeWidth={1.35}/></div>
-              <p>{tag}</p><h3>{title}</h3><div className="salon-service-card-bottom"><span>{detail}</span><WhatsAppInquiry className="salon-arrow-link" variant="text" label="Ask about this service" context={title} message={whatsappMessages.service(title)} hideWhenUnconfigured><ArrowRight size={17}/></WhatsAppInquiry></div>
+              <p>{tag}</p><h3>{title}</h3><div className="salon-service-card-bottom"><span>{detail}</span><WhatsAppInquiry className="salon-arrow-link" variant="text" label="Ask about this service" context={title} message={whatsappMessages.service(title)} hideWhenUnconfigured/></div>
             </article>
           ))}
         </div>
