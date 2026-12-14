@@ -85,7 +85,8 @@ const hasSchema = seoLib.includes("BeautySalon") && seoLib.includes("createBusin
 const hasMetadata = seoConfig.includes("getPageMetadata") && seoLib.includes("buildPageMetadata") &&
   seoAudit.includes("canonical") && seoAudit.includes("Open Graph");
 const hasSSR = home.length > 0 && content.length > 0 && !/use client/.test(home.slice(0, 40));
-const hasInquiryPath = home.includes("WhatsAppInquiry") && home.includes("salon-hero-actions") &&
+const hasInquiryPath = home.includes("WhatsAppInquiry") &&
+  (home.includes("salon-hero-actions") || home.includes("hv3-actions")) &&
   inquiry.includes("WhatsApp") && inquiry.length > 0;
 const hasMapLink = siteChrome.includes("Get Directions") && siteChrome.includes("googleMapsUrl");
 const promptRows = countCsvRows(promptsCsv);
