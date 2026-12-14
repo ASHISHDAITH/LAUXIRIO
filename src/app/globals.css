@@ -1560,3 +1560,123 @@ footer { background: var(--obsidian); color: var(--porcelain); }
  .salon-button,.salon-look-card img { transition:none; }
  .salon-button:hover,.salon-look-card:hover img { transform:none; }
 }
+
+
+/* ── Velvet homepage / editorial salon direction ─────────────────────── */
+.home-v3 { --hv-ink:#25201b; --hv-paper:#eee8de; --hv-soft:#d9cdbd; --hv-bronze:#a18460; background:var(--hv-paper); color:var(--hv-ink); overflow:hidden; }
+.hv3-hero { position:relative; min-height:min(900px,100svh); display:grid; grid-template-columns:minmax(390px,.82fr) minmax(0,1.18fr); align-items:stretch; padding:104px clamp(24px,6vw,92px) 54px; background:#e8dfd2; }
+.hv3-hero-copy { position:relative; z-index:2; display:flex; flex-direction:column; justify-content:center; padding:clamp(24px,4vw,60px) 0 18px; }
+.hv3-eyebrow,.hv3-label { margin:0; color:#816b50; font-size:9px; font-weight:600; letter-spacing:.2em; line-height:1.7; text-transform:uppercase; }
+.hv3-eyebrow { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.hv3-eyebrow>span { width:24px; height:1px; background:var(--hv-bronze); }
+.hv3-eyebrow i { width:3px; height:3px; border-radius:50%; background:#a18460; }
+.hv3-hero h1 { max-width:650px; margin:38px 0 0; font-family:var(--font-cormorant),Georgia,serif; font-size:clamp(76px,9vw,138px); font-weight:400; line-height:.78; letter-spacing:-.065em; }
+.hv3-hero h1 em,.hv3-section-top h2 em,.hv3-consult h2 em,.hv3-visit h2 em { color:#947653; font-weight:400; }
+.hv3-intro { max-width:390px; margin:32px 0 0; color:#62584d; font-size:14px; line-height:1.9; }
+.hv3-actions { display:flex; flex-wrap:wrap; align-items:center; gap:25px; margin-top:34px; }
+.hv3-primary { min-height:54px; display:inline-flex; align-items:center; justify-content:center; gap:12px; padding:0 23px; background:#30271f; border:1px solid #30271f; color:#fbf7ef!important; font-size:10px; font-weight:600; letter-spacing:.13em; text-transform:uppercase; transition:background .25s ease,border-color .25s ease,transform .25s ease; }
+.hv3-primary:hover { background:#80684d; border-color:#80684d; transform:translateY(-2px); }
+.hv3-text-link,.hv3-section-aside>a,.hv3-visit-link { display:inline-flex; align-items:center; gap:10px; color:#4e4032; font-size:10px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; }
+.hv3-hero-index { display:flex; justify-content:space-between; gap:14px; margin-top:clamp(52px,7vw,96px); padding-top:15px; border-top:1px solid rgba(37,32,27,.2); color:#817465; font-size:8px; letter-spacing:.16em; }
+.hv3-hero-index span:first-child { color:#9b7d59; }
+.hv3-hero-art { position:relative; min-height:620px; overflow:hidden; background:#c8b8a4; }
+.hv3-hero-art>img { object-fit:cover; object-position:center; }
+.hv3-art-shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(30,24,18,.05),transparent 50%,rgba(30,24,18,.34)); pointer-events:none; }
+.hv3-art-caption { position:absolute; left:24px; right:24px; bottom:22px; display:flex; justify-content:space-between; gap:12px; color:#fffaf2; font-size:8px; letter-spacing:.16em; }
+.hv3-monogram { position:absolute; top:22px; right:25px; color:rgba(255,250,242,.86); font-family:var(--font-cormorant),serif; font-size:clamp(90px,13vw,190px); font-weight:300; line-height:.8; }
+.hv3-monogram span { color:#b99a72; }
+.hv3-scroll-cue { position:absolute; bottom:18px; left:clamp(24px,6vw,92px); display:flex; align-items:center; gap:10px; color:#847665; font-size:8px; letter-spacing:.17em; }
+.hv3-scroll-cue span { width:24px; height:1px; background:#a18460; }
+.hv3-manifesto { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:26px clamp(24px,6vw,92px); background:#30271f; color:#f4eee4; }
+.hv3-manifesto>p { margin:0; font-family:var(--font-cormorant),serif; font-size:clamp(20px,2.3vw,30px); letter-spacing:.06em; }
+.hv3-manifesto>p em { color:#c2a27a; font-style:normal; }
+.hv3-manifesto>span { display:flex; align-items:center; gap:14px; color:#d1c4b4; font-size:8px; letter-spacing:.15em; text-transform:uppercase; }
+.hv3-manifesto i { width:3px; height:3px; border-radius:50%; background:#a18460; }
+.hv3-services,.hv3-lookbook { padding:clamp(84px,10vw,145px) clamp(24px,8vw,124px); }
+.hv3-section-top { display:grid; grid-template-columns:1fr minmax(260px,380px); gap:50px; align-items:end; margin-bottom:62px; }
+.hv3-section-top h2,.hv3-consult h2,.hv3-visit h2 { margin:22px 0 0; font-family:var(--font-cormorant),Georgia,serif; font-size:clamp(58px,7vw,98px); font-weight:400; line-height:.84; letter-spacing:-.045em; }
+.hv3-section-aside { padding-bottom:5px; }
+.hv3-section-aside p,.hv3-consult-copy>p:not(.hv3-label),.hv3-visit-copy>p:not(.hv3-label) { margin:0 0 24px; color:#6b6055; font-size:13px; line-height:1.9; }
+.hv3-section-aside>a { border-bottom:1px solid #a18460; padding-bottom:8px; }
+.hv3-service-list { border-top:1px solid #c9bdaf; }
+.hv3-service { display:grid; grid-template-columns:54px 44px minmax(220px,1fr) minmax(180px,.75fr) 70px; align-items:center; gap:18px; min-height:132px; border-bottom:1px solid #c9bdaf; transition:padding .25s ease,background .25s ease; }
+.hv3-service:hover { padding-inline:14px; background:rgba(255,255,255,.32); }
+.hv3-service-no { color:#a18460; font-family:var(--font-cormorant),serif; font-size:25px; }
+.hv3-service-icon { color:#927654; }
+.hv3-service-name>p { margin:0 0 8px; color:#927654; font-size:8px; letter-spacing:.17em; }
+.hv3-service-name h3 { margin:0; font-family:var(--font-cormorant),serif; font-size:clamp(27px,3vw,39px); font-weight:400; }
+.hv3-service-copy { max-width:260px; margin:0; color:#74695f; font-size:11px; line-height:1.7; }
+.hv3-service-link { display:inline-flex; justify-content:flex-end; color:#6b5035; font-size:9px; letter-spacing:.12em; text-transform:uppercase; }
+.hv3-disclaimer { margin:20px 0 0; color:#85796d; font-size:10px; line-height:1.7; }
+.hv3-consult { display:grid; grid-template-columns:1.04fr .96fr; background:#d9cdbd; }
+.hv3-consult-art { position:relative; min-height:650px; overflow:hidden; background:#b8a58e; }
+.hv3-consult-art>img { object-fit:cover; }
+.hv3-consult-art>span { position:absolute; left:20px; bottom:20px; padding:9px 12px; background:rgba(244,238,228,.92); color:#5c4d3e; font-size:8px; letter-spacing:.14em; }
+.hv3-consult-copy { align-self:center; max-width:640px; padding:clamp(48px,7vw,100px); }
+.hv3-consult-copy h2 { margin-bottom:28px; }
+.hv3-consult-copy>p:not(.hv3-label) { max-width:420px; }
+.hv3-consult-copy ul { margin:30px 0 34px; padding:0; list-style:none; }
+.hv3-consult-copy li { display:flex; gap:18px; padding:13px 0; border-bottom:1px solid rgba(37,32,27,.17); color:#51473d; font-size:11px; }
+.hv3-consult-copy li span { color:#987b57; font-size:9px; letter-spacing:.12em; }
+.hv3-primary-dark { background:#30271f; }
+.hv3-lookbook { background:#f6f2eb; }
+.hv3-look-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.hv3-look { min-width:0; color:inherit; }
+.hv3-look-image { position:relative; aspect-ratio:4/5; overflow:hidden; background:#d8cbbb; }
+.hv3-look-image img { object-fit:cover; transition:transform .55s cubic-bezier(.2,.7,.2,1); }
+.hv3-look:hover .hv3-look-image img { transform:scale(1.045); }
+.hv3-look-meta { display:flex; justify-content:space-between; gap:10px; padding-top:13px; color:#8a7357; font-size:8px; letter-spacing:.12em; text-transform:uppercase; }
+.hv3-visit { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; padding:clamp(82px,10vw,140px) clamp(24px,8vw,124px); background:#cbbba7; }
+.hv3-visit-copy { max-width:530px; }
+.hv3-visit-copy>p:not(.hv3-label) { margin:30px 0 24px; }
+.hv3-visit-link { border-bottom:1px solid #8e7250; padding-bottom:8px; }
+.hv3-visit-card { min-height:340px; display:flex; flex-direction:column; justify-content:center; align-items:center; background:#30271f; color:#f4eee4; text-align:center; }
+.hv3-visit-card>span { font-size:9px; letter-spacing:.34em; }
+.hv3-visit-card strong { margin:24px 0 18px; font-family:var(--font-cormorant),serif; font-size:clamp(48px,6vw,76px); font-weight:400; }
+.hv3-visit-card strong i { color:#b99a72; font-weight:400; }
+.hv3-visit-card small { font-size:8px; letter-spacing:.2em; }
+.hv3-visit-card>div { width:64px; height:1px; margin-top:28px; background:#b99a72; }
+@media(max-width:950px) {
+ .hv3-hero { grid-template-columns:.9fr 1.1fr; padding-inline:28px; }
+ .hv3-hero h1 { font-size:clamp(68px,9vw,100px); }
+ .hv3-hero-art { min-height:560px; }
+ .hv3-section-top { gap:28px; }
+ .hv3-service { grid-template-columns:38px 34px minmax(180px,1fr) minmax(140px,.8fr) 50px; gap:12px; }
+ .hv3-consult-art { min-height:560px; }
+}
+@media(max-width:760px) {
+ .hv3-hero { grid-template-columns:1fr; min-height:auto; padding:116px 22px 48px; gap:30px; }
+ .hv3-hero-copy { padding:10px 0 0; }
+ .hv3-hero h1 { margin-top:28px; font-size:clamp(72px,15vw,112px); }
+ .hv3-intro { max-width:500px; margin-top:24px; }
+ .hv3-hero-index { margin-top:48px; }
+ .hv3-hero-art { min-height:0; height:clamp(360px,110vw,600px); }
+ .hv3-scroll-cue { display:none; }
+ .hv3-manifesto { align-items:flex-start; flex-direction:column; gap:10px; padding:22px; }
+ .hv3-manifesto>span { flex-wrap:wrap; }
+ .hv3-section-top { grid-template-columns:1fr; gap:22px; margin-bottom:40px; }
+ .hv3-services,.hv3-lookbook { padding:82px 22px; }
+ .hv3-service { grid-template-columns:34px 30px 1fr 44px; min-height:112px; gap:10px; }
+ .hv3-service-copy { grid-column:3 / 4; grid-row:2; margin-top:-20px; padding-bottom:14px; }
+ .hv3-service-link { grid-column:4; grid-row:1 / span 2; }
+ .hv3-consult { grid-template-columns:1fr; }
+ .hv3-consult-art { min-height:0; height:clamp(340px,90vw,520px); }
+ .hv3-consult-copy { max-width:none; padding:70px 24px; }
+ .hv3-look-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:25px 12px; }
+ .hv3-look-meta { flex-direction:column; gap:5px; }
+ .hv3-visit { grid-template-columns:1fr; gap:32px; padding:76px 22px; }
+ .hv3-visit-card { min-height:280px; }
+}
+@media(max-width:420px) {
+ .hv3-hero h1 { font-size:clamp(66px,16vw,84px); }
+ .hv3-eyebrow { font-size:8px; letter-spacing:.14em; }
+ .hv3-actions { align-items:flex-start; flex-direction:column; gap:18px; }
+ .hv3-hero-index { font-size:7px; }
+ .hv3-service { grid-template-columns:28px 26px minmax(0,1fr) 38px; gap:8px; }
+ .hv3-service-name h3 { font-size:27px; }
+ .hv3-service-copy { font-size:10px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .hv3-primary,.hv3-service,.hv3-look-image img { transition:none; }
+ .hv3-primary:hover,.hv3-look:hover .hv3-look-image img { transform:none; }
+}
