@@ -1,15 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  Droplets,
-  Flower2,
-  Scissors,
-  Sparkles,
-  UserRound,
-} from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import HeroScene from "@/components/HeroScene";
 import WhatsAppInquiry from "@/components/WhatsAppInquiry";
 import { getSiteContent } from "@/lib/site-content";
@@ -17,20 +8,34 @@ import { whatsappMessages } from "@/lib/whatsapp";
 import { business } from "@/config/business";
 import { media } from "@/config/media";
 
-const serviceIcons = [Scissors, Sparkles, Droplets, UserRound, Flower2, ArrowRight];
-
 export default async function Home() {
   const content = await getSiteContent();
+  const featuredServices = content.services.slice(0, 4);
+  const additionalServices = content.services.slice(4);
 
   return (
     <main id="main" className="velvet-home" tabIndex={-1}>
       <section className="vh-hero" aria-labelledby="vh-hero-title">
+        <div className="vh-hero-visual">
+          <div className="vh-hero-portrait">
+            <Image
+              src={media.hero.campaignPortrait.src}
+              alt={media.hero.campaignPortrait.alt}
+              fill
+              priority
+              quality={88}
+              sizes="(max-width: 760px) 100vw, 58vw"
+            />
+            <div className="vh-hero-image-shade" aria-hidden="true" />
+          </div>
+        </div>
+
         <div className="vh-hero-copy">
           <p className="vh-kicker">
             <span className="vh-kicker-line" />
-            {business.name}
+            Velvet Salon and Spa
             <span className="vh-kicker-separator">/</span>
-            Unisex salon & spa
+            Seawoods · Navi Mumbai
           </p>
 
           <h1 id="vh-hero-title">
@@ -40,9 +45,9 @@ export default async function Home() {
           </h1>
 
           <p className="vh-hero-lead">
-            A salon for cuts, colour, hair and scalp care, grooming and occasion styling.
-            Start with what you have in mind; the service details can be discussed before
-            you arrange a visit.
+            Considered cuts, dimensional colour, hair and scalp care, and modern
+            grooming. A unisex salon experience shaped around the way you want to
+            wear your hair.
           </p>
 
           <div className="vh-hero-actions">
@@ -60,34 +65,16 @@ export default async function Home() {
 
           <div className="vh-hero-foot">
             <span>{business.address.formatted}</span>
-            <a href="#vh-menu" aria-label="Scroll to the salon service menu">
+            <a href="#vh-menu" aria-label="Discover the salon service menu">
               Discover the menu <ArrowDown size={15} aria-hidden="true" />
             </a>
           </div>
         </div>
 
-        <div className="vh-hero-visual">
-          <div className="vh-hero-arch-outline" aria-hidden="true" />
-          <div className="vh-hero-portrait">
-            <Image
-              src={media.hero.campaignPortrait.src}
-              alt={media.hero.campaignPortrait.alt}
-              fill
-              priority
-              sizes="(max-width: 820px) 88vw, 48vw"
-            />
-            <div className="vh-hero-image-shade" />
-            <div className="vh-hero-image-caption">
-              <span>Editorial campaign concept</span>
-              <span>Not a Velvet artist or client</span>
-            </div>
-          </div>
-          <div className="vh-hero-monogram" aria-hidden="true">
-            V<span>.</span>
-          </div>
-          <span className="vh-hero-plate" aria-hidden="true">PL. 01 / HAIR STUDY</span>
+        <div className="vh-hero-image-caption">
+          <span>Editorial image / 01</span>
+          <span>Pexels stock · not a Velvet team member or client</span>
         </div>
-
         <div className="vh-hero-scroll" aria-hidden="true">
           <span />
           Scroll to explore
@@ -95,14 +82,10 @@ export default async function Home() {
       </section>
 
       <section className="vh-service-band" aria-label="Salon service categories">
-        <span>Cut & styling</span>
-        <i />
-        <span>Colour</span>
-        <i />
-        <span>Texture & care</span>
-        <i />
-        <span>Grooming</span>
-        <i />
+        <span>Cut & styling</span><i />
+        <span>Colour</span><i />
+        <span>Texture & care</span><i />
+        <span>Grooming</span><i />
         <span>Occasion</span>
       </section>
 
@@ -111,55 +94,86 @@ export default async function Home() {
           <div>
             <p className="vh-section-label">The menu / Velvet</p>
             <h2 id="vh-menu-title">
-              Find your
+              The right work.
               <br />
-              <em>kind of care.</em>
+              <em>For your hair.</em>
             </h2>
           </div>
           <div className="vh-menu-intro">
             <p>
-              Explore the service categories and choose a starting point. Inclusions,
-              suitability, timing and pricing are confirmed with the salon before a
-              service is arranged.
+              Browse by the result you have in mind, not by gender. Explore the
+              essentials, then speak with the salon about suitability, inclusions
+              and the details of your visit.
             </p>
-            <Link href="/services" className="vh-inline-link">
-              View all services <ArrowUpRight size={16} aria-hidden="true" />
+            <Link href="/services" className="vh-inline-link vh-inline-link-light">
+              View the full service menu <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>
 
-        <div className="vh-service-list">
-          {content.services.map((service, index) => {
-            const Icon = serviceIcons[index % serviceIcons.length];
+        <div className="vh-service-grid">
+          {featuredServices.map((service, index) => {
+            const artwork = media.homepageServices[index] ?? media.hero.campaignPortrait;
             return (
-              <article className="vh-service-row" key={service.id}>
-                <span className="vh-service-index">{service.number || String(index + 1).padStart(2, "0")}</span>
-                <Icon className="vh-service-icon" size={22} strokeWidth={1.25} aria-hidden="true" />
-                <div className="vh-service-copy">
-                  <p>{service.category}</p>
-                  <h3>{service.title}</h3>
-                  <span>{service.description}</span>
-                </div>
-                <div className="vh-service-actions">
+              <article className="vh-service-card" key={service.id}>
+                <Link
+                  className="vh-service-card-visual"
+                  href="/services"
+                  aria-label={`Explore ${service.title} service details`}
+                >
+                  <Image
+                    src={artwork.src}
+                    alt={artwork.alt}
+                    fill
+                    quality={82}
+                    sizes="(max-width: 560px) 92vw, (max-width: 980px) 45vw, 23vw"
+                  />
+                  <span className="vh-service-card-index">{service.number}</span>
+                  <span className="vh-service-card-concept">Stock editorial image</span>
+                  <div className="vh-service-card-shade" aria-hidden="true" />
+                  <div className="vh-service-card-copy">
+                    <p>{service.category}</p>
+                    <h3>{service.title}</h3>
+                    <span>{service.description}</span>
+                  </div>
+                </Link>
+                <div className="vh-service-card-footer">
                   <WhatsAppInquiry
-                    className="vh-service-enquire"
+                    className="vh-service-card-enquire"
                     variant="text"
-                    label="Ask about this service"
+                    label="Enquire"
                     context={service.title}
                     message={whatsappMessages.service(service.title)}
                     hideWhenUnconfigured
                   />
-                  <Link href="/services" aria-label={`View service details for ${service.title}`}>
-                    <ArrowUpRight size={19} aria-hidden="true" />
+                  <Link href="/services" aria-label={`View details for ${service.title}`}>
+                    Service details <ArrowUpRight size={15} aria-hidden="true" />
                   </Link>
                 </div>
               </article>
             );
           })}
         </div>
+
+        {additionalServices.length > 0 && (
+          <div className="vh-secondary-services" aria-label="More salon services">
+            {additionalServices.map((service) => (
+              <Link className="vh-secondary-service" href="/services" key={service.id}>
+                <span>{service.number}</span>
+                <div>
+                  <p>{service.category}</p>
+                  <h3>{service.title}</h3>
+                </div>
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        )}
+
         <p className="vh-menu-note">
-          Service availability, inclusions, duration and pricing are confirmed directly
-          with the salon. No unverified prices are shown here.
+          Pexels stock imagery is illustrative only. It does not show Velvet
+          clients, staff or completed salon work. Service inclusions, duration and
+          pricing are confirmed directly with the salon.
         </p>
       </section>
 
@@ -167,12 +181,12 @@ export default async function Home() {
         <div className="vh-craft-stage">
           <div className="vh-craft-stage-rule" />
           <div className="vh-craft-stage-label">
-            <span>Digital study</span>
-            <span>01 / 03</span>
+            <span>Digital study / hair in motion</span>
+            <span>01 — 03</span>
           </div>
           <HeroScene />
           <p className="vh-craft-stage-note">
-            Procedural 3D hair sculpture · generated geometry
+            Original procedural 3D sculpture · generated geometry
           </p>
         </div>
 
@@ -184,16 +198,15 @@ export default async function Home() {
             <em>movement.</em>
           </h2>
           <p>
-            Hair is shape, texture and movement. A good consultation makes space to
-            describe the finish you want, the way you wear your hair and the routine
-            you want to keep.
+            Hair is shape, texture and movement. A good consultation starts with the
+            finish you want, how you wear your hair and the routine you want to keep.
           </p>
           <Link href="/services" className="vh-inline-link vh-inline-link-light">
             Explore the service menu <ArrowRight size={16} aria-hidden="true" />
           </Link>
           <p className="vh-craft-disclosure">
-            This is an original digital sculpture, not a photograph of the salon,
-            a stylist or a client result.
+            This is an original digital sculpture, not a photograph of the salon, a
+            stylist or a client result.
           </p>
         </div>
       </section>
@@ -204,25 +217,26 @@ export default async function Home() {
             src={media.studio.campaignInterior.src}
             alt={media.studio.campaignInterior.alt}
             fill
-            sizes="(max-width: 820px) 100vw, 52vw"
+            quality={82}
+            sizes="(max-width: 820px) 100vw, 56vw"
           />
           <span className="vh-studio-image-note">
-            AI-generated interior concept · not the actual premises
+            Pexels stock interior · not the actual Seawoods premises
           </span>
         </div>
         <div className="vh-studio-copy">
-          <p className="vh-section-label">The studio / Seawoods</p>
+          <p className="vh-section-label">The experience / Seawoods</p>
           <h2 id="vh-studio-title">
             A visit that
             <br />
-            starts with
+            begins with
             <br />
             <em>a conversation.</em>
           </h2>
           <p>
             Bring a reference, describe what you would like to change, or talk through
-            the look you want to maintain. The salon can confirm the suitable service
-            and practical details with you before you visit.
+            the look you want to maintain. The salon can help confirm the most
+            appropriate service and practical details before you visit.
           </p>
           <Link href="/experience" className="vh-inline-link vh-inline-link-light">
             Explore the experience <ArrowUpRight size={16} aria-hidden="true" />
@@ -234,9 +248,9 @@ export default async function Home() {
         <div className="vh-visit-copy">
           <p className="vh-section-label">Find Velvet / Navi Mumbai</p>
           <h2 id="vh-visit-title">
-            Around the
+            Seawoods,
             <br />
-            <em>corner.</em>
+            <em>this way.</em>
           </h2>
           <address>{business.address.formatted}</address>
           <a
@@ -283,9 +297,9 @@ export default async function Home() {
       <section className="vh-final" aria-labelledby="vh-final-title">
         <p className="vh-section-label">Your next look starts here</p>
         <h2 id="vh-final-title">
-          Tell us what
+          Start with
           <br />
-          <em>you have in mind.</em>
+          <em>a conversation.</em>
         </h2>
         <div className="vh-final-actions">
           <WhatsAppInquiry

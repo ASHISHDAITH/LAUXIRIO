@@ -9,10 +9,9 @@ import type { NextConfig } from "next";
  * Next.js App Router emits inline bootstrap/flight scripts and inline critical
  * styles without a per-request nonce; a nonce requires middleware wiring that
  * is out of scope for this phase. No other broad directive is used: images are
- * limited to same-origin (`data:`/`blob:` for the generated SVG and canvas
- * sources), connections are same-origin, and frames/objects are fully blocked.
- * The previous `https://images.unsplash.com` image allowance was removed once
- * every placement became a first-party asset under `public/media/original/`.
+ * rendered through Next Image from same-origin and the narrowly allowlisted
+ * Pexels CDN, connections remain same-origin, and frames/objects are blocked.
+ * Pexels is restricted to the homepage's review-pending editorial placeholders.
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -86,10 +85,12 @@ const nextConfig: NextConfig = {
     // first-party (public/media/original/) and rendered as downloadable assets.
     dangerouslyAllowSVG: true,
     contentDispositionType: "attachment",
-    // Approved website media may live in the client-owned Supabase Storage
-    // bucket. Allow only that project's public-object path (resolved from the
-    // public project URL at build time) — no other remote host is permitted.
-    remotePatterns: supabaseRemotePatterns(),
+    // Client-owned Supabase public media plus the Pexels CDN used only for the
+    // homepage's explicitly disclosed, review-pending stock placeholders.
+    remotePatterns: [
+      ...(supabaseRemotePatterns() ?? []),
+      { protocol: "https", hostname: "images.pexels.com", pathname: "/photos/**" },
+    ],
   },
   turbopack: {
     rules: {

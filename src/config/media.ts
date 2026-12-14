@@ -69,26 +69,36 @@ function originalArtwork(
  * verified salon photography. Keep them unverified until the owner approves
  * their role and real business assets replace any factual premises/work claims.
  */
-function generatedConceptArtwork(
+/**
+ * Pexels stock images are temporary editorial placeholders. The Pexels page
+ * labels them free to use, but separate model/property release evidence has not
+ * been independently verified. Never describe them as Velvet staff, clients,
+ * completed service results or the actual Seawoods premises.
+ */
+function pexelsArtwork(
   artwork: string,
-  width: number,
-  height: number,
+  src: string,
+  creator: string,
+  sourceUrl: string,
   alt: string,
   intendedPlacement: string[],
 ): MediaImage {
   return {
-    id: `generated-concept-${artwork}`,
-    src: `/media/campaign/${artwork}.webp`,
+    id: `pexels-${artwork}`,
+    src,
     alt,
-    width,
-    height,
-    creator: "OpenAI ImageGen",
-    sourceUrl: null,
-    licenseUrl: null,
-    thirdPartyRightsEvidence: null,
+    width: null,
+    height: null,
+    creator,
+    sourceUrl,
+    licenseUrl: "https://www.pexels.com/license/",
+    thirdPartyRightsEvidence: [
+      "Pexels source page identifies the image as Free to use.",
+      "Separate model/property release and endorsement review remain pending; use only as illustrative stock imagery.",
+    ],
     acquisitionDate: "2026-12-14",
     intendedPlacement,
-    status: "unverified-placeholder",
+    status: "licensed-review-pending",
   };
 }
 
@@ -108,12 +118,13 @@ export const media = {
       "Abstract portrait artwork of dense flowing bronze strands descending across an obsidian colour field.",
       ["Homepage secondary editorial image"],
     ),
-    campaignPortrait: generatedConceptArtwork(
-      "hero-model",
-      640,
-      800,
-      "AI-generated editorial beauty portrait concept with long dark hair. This is not a Velvet staff member or client.",
-      ["Homepage campaign portrait concept; not salon staff or client work"],
+    campaignPortrait: pexelsArtwork(
+      "hero-portrait-29991415",
+      "https://images.pexels.com/photos/29991415/pexels-photo-29991415.jpeg?cs=srgb&dl=pexels-toni-29991415.jpg&fm=jpg",
+      "Toni (Pexels contributor)",
+      "https://images.pexels.com/photos/29991415/pexels-photo-29991415.jpeg?cs=srgb&dl=pexels-toni-29991415.jpg&fm=jpg",
+      "Editorial portrait of a woman with long dark hair. Pexels stock photography; not a Velvet stylist, customer or client result.",
+      ["Homepage hero portrait; illustrative stock only"],
     ),
   },
   story: originalArtwork(
@@ -328,14 +339,49 @@ export const media = {
       "Abstract material-study artwork of soft bronze, antique gold and warm muted bands with fine diagonal hatching.",
       ["Studio: detail concept"],
     ),
-    campaignInterior: generatedConceptArtwork(
-      "interior-concept",
-      800,
-      500,
-      "AI-generated contemporary salon interior concept. It does not depict the actual Velvet Salon and Spa premises.",
-      ["Homepage studio concept; not actual premises"],
+    campaignInterior: pexelsArtwork(
+      "studio-interior-31323301",
+      "https://images.pexels.com/photos/31323301/pexels-photo-31323301.png?cs=srgb&dl=pexels-hvfilmz-31323301.jpg&fm=jpg",
+      "Harsh Vardhan (Pexels contributor)",
+      "https://www.pexels.com/photo/elegant-hair-salon-interior-31323301/",
+      "Green and gold salon interior with mirrors and styling chairs. Pexels stock image; not the actual Velvet Salon and Spa premises.",
+      ["Homepage studio atmosphere; illustrative stock only"],
     ),
   },
+  homepageServices: [
+    pexelsArtwork(
+      "signature-cut-9992816",
+      "https://images.pexels.com/photos/9992816/pexels-photo-9992816.jpeg?cs=srgb&dl=pexels-instasky-9992816.jpg&fm=jpg",
+      "Alex Urezkov (Pexels contributor)",
+      "https://www.pexels.com/photo/a-man-having-a-haircut-9992816/",
+      "Close-up of a barber cutting a man's hair with scissors and comb. Pexels stock image; not a Velvet client or completed service result.",
+      ["Homepage service card: signature cut; illustrative stock only"],
+    ),
+    pexelsArtwork(
+      "dimensional-colour-29189919",
+      "https://images.pexels.com/photos/29189919/pexels-photo-29189919.jpeg?cs=srgb&dl=pexels-sie7e-29189919.jpg&fm=jpg",
+      "SIE7E (Pexels contributor)",
+      "https://www.pexels.com/photo/professional-hair-styling-session-in-salon-29189919/",
+      "Professional applying hair colour during a salon styling session. Pexels stock image; not a Velvet client or completed service result.",
+      ["Homepage service card: dimensional colour; illustrative stock only"],
+    ),
+    pexelsArtwork(
+      "hair-care-2504952",
+      "https://images.pexels.com/photos/2504952/pexels-photo-2504952.jpeg?cs=srgb&dl=pexels-reneterp-2504952.jpg&fm=jpg",
+      "Rene Terp (Pexels contributor)",
+      "https://www.pexels.com/photo/woman-styling-hair-of-customer-2504952/",
+      "Stylist arranging a customer's hair during a finishing session. Pexels stock image; not a Velvet client or completed service result.",
+      ["Homepage service card: hair and scalp care; illustrative stock only"],
+    ),
+    pexelsArtwork(
+      "grooming-10024237",
+      "https://images.pexels.com/photos/10024237/pexels-photo-10024237.jpeg?cs=srgb&dl=pexels-instasky-10024237.jpg&fm=jpg",
+      "Alex Urezkov (Pexels contributor)",
+      "https://www.pexels.com/photo/a-barber-drying-the-hair-of-a-customer-using-blow-dryer-10024237/",
+      "Barber finishing a customer's hair in a barbershop. Pexels stock image; not a Velvet client or completed service result.",
+      ["Homepage service card: grooming; illustrative stock only"],
+    ),
+  ],
 } as const;
 
 export const galleryFilters = [

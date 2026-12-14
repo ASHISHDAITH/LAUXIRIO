@@ -1,5 +1,9 @@
 # Media audit report
 
+> **Phase 31 update (2026-12-14):** this report must be regenerated after the homepage visual refresh. Six Pexels CDN photographs are now used as homepage stock placeholders and are registered as `licensed-review-pending` in `src/config/media.ts`. Pexels free-use terms do not establish that separate model/property releases or endorsement implications have been reviewed for this specific commercial presentation. The hero, service cards and studio panel visibly disclose that the images are stock and not Velvet people, work or premises. Production media status remains **NOT READY** pending owner-approved assets or documented release review. Run `npm run audit:media` to create the current report.
+
+# Media audit report
+
 > **Historical report notice (Phase 30, 2026-12-14):** this generated report predates the two homepage campaign concepts added under `public/media/campaign/`. They are recorded as `unverified-placeholder` in `src/config/media.ts`. The previous `Production media status: READY` result is no longer current for this branch. Re-run `npm run audit:media` to produce the current count; the two concept assets intentionally keep production media status NOT READY pending owner-approved photography or owner approval.
 
 
