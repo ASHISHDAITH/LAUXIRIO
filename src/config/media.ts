@@ -63,6 +63,35 @@ function originalArtwork(
   };
 }
 
+
+/**
+ * AI-generated editorial concepts are usable for design review, but are not
+ * verified salon photography. Keep them unverified until the owner approves
+ * their role and real business assets replace any factual premises/work claims.
+ */
+function generatedConceptArtwork(
+  artwork: string,
+  width: number,
+  height: number,
+  alt: string,
+  intendedPlacement: string[],
+): MediaImage {
+  return {
+    id: `generated-concept-${artwork}`,
+    src: `/media/campaign/${artwork}.webp`,
+    alt,
+    width,
+    height,
+    creator: "OpenAI ImageGen",
+    sourceUrl: null,
+    licenseUrl: null,
+    thirdPartyRightsEvidence: null,
+    acquisitionDate: "2026-12-14",
+    intendedPlacement,
+    status: "unverified-placeholder",
+  };
+}
+
 export const media = {
   hero: {
     poster: originalArtwork(
@@ -78,6 +107,13 @@ export const media = {
       1400,
       "Abstract portrait artwork of dense flowing bronze strands descending across an obsidian colour field.",
       ["Homepage secondary editorial image"],
+    ),
+    campaignPortrait: generatedConceptArtwork(
+      "hero-model",
+      640,
+      800,
+      "AI-generated editorial beauty portrait concept with long dark hair. This is not a Velvet staff member or client.",
+      ["Homepage campaign portrait concept; not salon staff or client work"],
     ),
   },
   story: originalArtwork(
@@ -291,6 +327,13 @@ export const media = {
       1400,
       "Abstract material-study artwork of soft bronze, antique gold and warm muted bands with fine diagonal hatching.",
       ["Studio: detail concept"],
+    ),
+    campaignInterior: generatedConceptArtwork(
+      "interior-concept",
+      800,
+      500,
+      "AI-generated contemporary salon interior concept. It does not depict the actual Velvet Salon and Spa premises.",
+      ["Homepage studio concept; not actual premises"],
     ),
   },
 } as const;

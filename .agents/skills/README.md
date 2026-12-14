@@ -24,6 +24,8 @@ Curated, attribution-preserving agent guidance for the Velvet Salon & Spa fronte
 
 - `../agents/seo-geo-reviewer.md`
 - `../agents/visual-qa-reviewer.md`
+- `../agents/homepage-creative-director.md`
+- `../agents/visual-asset-steward.md`
 
 ## Scope restriction
 
@@ -44,3 +46,12 @@ Not allowed:
 - Invented business details, prices, reviews, opening hours, staff credentials or service claims.
 
 Use each `SKILL.md` as task-specific guidance. Consult reference files when needed. Some upstream skills refer to external scripts/assets not vendored here; treat those as guidance only unless separately reviewed and installed. Upstream installers, executable scripts, hooks and extensions are deliberately excluded.
+
+
+## UI reference repository
+
+- `vendor/haar-ui-reference/DESIGN.md` — selected MIT design contract from `letsopencals/template-haar`.
+- `vendor/haar-ui-reference/LICENSE` — original MIT license.
+- `vendor/haar-ui-reference/ADAPTATION.md` — project-specific notes for using HAAR's arch and editorial UI ideas without importing its backend or booking dependencies.
+
+This is a UI-only reference import, not a full HAAR template clone.

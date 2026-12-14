@@ -613,9 +613,9 @@ export default function SalonHeroScene() {
           : "booting";
 
   const status = !canRenderWebGL
-    ? "WebGL is unavailable; the campaign photograph remains visible."
+    ? "WebGL is unavailable; the static artwork remains visible."
     : contextLost
-      ? "The 3D scene stopped; the campaign photograph remains visible."
+      ? "The 3D scene stopped; the static artwork remains visible."
       : painted
         ? null
         : "Composing the sculptural scene";
@@ -668,7 +668,7 @@ export default function SalonHeroScene() {
           }}
           fallback={
             <div className="salon-scene-unavailable" role="status">
-              WebGL is unavailable. The campaign photograph remains visible.
+              WebGL is unavailable. The static artwork remains visible.
             </div>
           }
         >

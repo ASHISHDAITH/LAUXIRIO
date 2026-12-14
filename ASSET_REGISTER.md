@@ -1,5 +1,17 @@
 # Media asset register
 
+## Phase 30 homepage concept assets — 2026-12-14
+
+The dark-luxury homepage branch adds two locally stored AI-generated concept assets under `public/media/campaign/`:
+
+| File | Use | Provenance | Status |
+|---|---|---|---|
+| `hero-model.webp` | Homepage portrait arch | Generated with OpenAI ImageGen and cropped for the page mockup | `unverified-placeholder` |
+| `interior-concept.webp` | Homepage studio concept panel | Generated with OpenAI ImageGen for visual direction | `unverified-placeholder` |
+
+These are temporary editorial concepts only. They do not depict a verified Velvet Salon and Spa employee, client, completed service result or actual premises. Visible captions remain in the homepage. Both records are intentionally marked `unverified-placeholder` in `src/config/media.ts`; do not change them to an approved status without owner review and the applicable evidence. The next `npm run audit:media` run will report two unverified placeholders and the media release will remain NOT READY until the owner supplies or approves replacement assets.
+
+
 ## Current status (2026-12-13)
 
 All 22 public media placements are served from original, project-owned SVG artwork created inside this repository. The catalog uses **14 unique SVG files** under `public/media/original/` across those 22 placements. No third-party images remain in public usage. The 14 Pexels stock references and eight Unsplash placeholder references that previously populated the catalog have been removed from public placements and are retained below for audit history only.

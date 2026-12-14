@@ -82,7 +82,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
         <div className="footer-main">
           <div>
             <Link className="brand footer-brand" href="/">{business.name}</Link>
-            <p>Beauty, considered.</p>
+            <p>Unisex hair, beauty and grooming in Seawoods.</p>
           </div>
           <div className="footer-column">
             <p>Studio</p>
