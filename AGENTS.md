@@ -27,3 +27,16 @@ For screenshots, mobile checks and visual regression, use `.agents/agents/visual
 
 ### Strict scope boundary
 Frontend only. Do not change backend, APIs, Supabase, databases, migrations, authentication, payments, CRM, infrastructure, environment variables or deployment configuration. Preserve existing integration contracts. Do not run upstream installers, scripts, hooks or paid integrations. Never invent salon facts, prices, opening hours, staff credentials, testimonials or facilities.
+
+
+## Phase 30 homepage design references
+
+Before changing the homepage or its visual assets, read:
+- `docs/PHASE30_HOMEPAGE_REFERENCE_DECISIONS.md`
+- `production/PHASE29_VISUAL_ASSET_DIRECTION.md`
+- `vendor/haar-ui-reference/DESIGN.md`
+- `vendor/haar-ui-reference/ADAPTATION.md`
+- `.agents/agents/homepage-creative-director.md`
+- `.agents/agents/visual-asset-steward.md`
+
+The homepage uses a dark-luxury palette, an arch-framed editorial concept portrait, an original procedural 3D hair study, a useful service menu, the confirmed Seawoods address and the existing WhatsApp click-to-chat integration. Preserve visible disclosure for the two unverified AI concept assets. Never present them as real employees, clients, service results or premises.
