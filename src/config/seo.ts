@@ -13,7 +13,7 @@ const pageCopy: Record<string, Pick<PageMetadataInput, "title" | "description" |
   "/": {
     title: "Hair, Beauty & Grooming in Seawoods | Velvet Salon and Spa",
     description:
-      "Consultation-led cuts, colour, grooming and hair care at Velvet Salon and Spa in Seawoods, Navi Mumbai.",
+      "Unisex haircuts, colour, hair and scalp care, grooming and occasion styling at Velvet Salon and Spa in Seawoods, Navi Mumbai. Enquire to confirm service details.",
     type: "website",
   },
   "/about": {
