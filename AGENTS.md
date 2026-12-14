@@ -40,3 +40,10 @@ Before changing the homepage or its visual assets, read:
 - `.agents/agents/visual-asset-steward.md`
 
 The homepage uses a dark-luxury palette, an arch-framed editorial concept portrait, an original procedural 3D hair study, a useful service menu, the confirmed Seawoods address and the existing WhatsApp click-to-chat integration. Preserve visible disclosure for the two unverified AI concept assets. Never present them as real employees, clients, service results or premises.
+
+For homepage art direction and provenance checks, also use:
+- `.agents/agents/homepage-creative-director.md`
+- `.agents/agents/visual-asset-steward.md`
+- `.agents/agents/visual-qa-reviewer.md`
+
+Do not describe the Phase 30 AI concept imagery as the salon's actual interior, staff, client work or results. Keep its `unverified-placeholder` status until owner approval and replacement/rights evidence are documented.
