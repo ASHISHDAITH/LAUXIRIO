@@ -1457,5 +1457,6 @@ footer { background: var(--obsidian); color: var(--porcelain); }
     --hover-scale: 1;
   }
   html { scroll-behavior: auto; }
+  .preloader { display: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
