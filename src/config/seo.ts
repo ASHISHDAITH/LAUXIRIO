@@ -11,39 +11,39 @@ export const publicSeoRoutes = routeManifest.routes as readonly RouteDefinition[
 
 const pageCopy: Record<string, Pick<PageMetadataInput, "title" | "description" | "type">> = {
   "/": {
-    title: "Hair, Beauty & Grooming in Seawoods | Velvet Salon and Spa",
+    title: "Unisex Hair Salon in Seawoods West, Navi Mumbai | Velvet Salon and Spa",
     description:
-      "Consultation-led cuts, colour, grooming and hair care at Velvet Salon and Spa in Seawoods, Navi Mumbai.",
+      "Haircuts, colour and highlights, curls and texture, hair treatments, grooming and bridal hair at Velvet Salon and Spa, Sector 44A, Seawoods West. Plan your visit on WhatsApp.",
     type: "website",
   },
   "/about": {
-    title: "About Velvet Salon and Spa | Seawoods",
+    title: "About Velvet Salon and Spa | Unisex Salon in Seawoods",
     description:
-      "Learn about Velvet Salon and Spa's consultation-led approach to hair and personal style in Seawoods, Navi Mumbai.",
+      "Velvet Salon and Spa is a consultation-led unisex hair salon in Seawoods West, Navi Mumbai, for cuts, colour, texture, grooming and bridal hair.",
     type: "website",
   },
   "/services": {
-    title: "Hair & Beauty Services | Velvet Salon and Spa",
+    title: "Salon Services Menu: Haircuts, Colour, Grooming & Bridal | Velvet Salon and Spa",
     description:
-      "Explore cuts, dimensional colour, scalp care, grooming and bridal services at Velvet Salon and Spa. Confirm scope and applicable prices before you enquire.",
+      "Haircuts and styling, colour and highlights, texture and curls, treatments and scalp care, grooming and barbering, and bridal hair in Seawoods West, Navi Mumbai. Prices confirmed on enquiry.",
     type: "website",
   },
   "/gallery": {
-    title: "Salon Lookbook | Velvet Salon and Spa",
+    title: "Hair Lookbook: Cuts, Colour, Curls & Bridal | Velvet Salon and Spa",
     description:
-      "Browse illustrative hair, colour and styling references. Images are original studio artwork, not photographs or verified client results.",
+      "Browse illustrated style references for haircuts, colour, highlights, curls, styling, bridal and grooming to bring to your consultation in Seawoods. Not photographs of client work.",
     type: "website",
   },
   "/artists": {
-    title: "Salon Artists | Velvet Salon and Spa",
+    title: "Hair, Colour & Grooming Artists | Velvet Salon and Spa",
     description:
-      "Artist artwork and role labels are illustrative; confirmed names, biographies and availability will be added after approval.",
+      "Meet the hair, colour, grooming and bridal specialists at Velvet Salon and Spa in Seawoods West. Names and portfolios are published once each artist approves them.",
     type: "website",
   },
   "/experience": {
-    title: "Salon Experience | Velvet Salon and Spa",
+    title: "Your Visit to the Studio | Velvet Salon and Spa, Seawoods",
     description:
-      "Explore the developing Velvet Salon and Spa experience in Seawoods. Facilities and accessibility details await confirmation.",
+      "What to expect at Velvet Salon and Spa in Seawoods West: arrival, consultation, wash and care, and the finish. Directions to Shop No. 4, Sector 44A.",
     type: "website",
   },
   "/journal": {
@@ -53,9 +53,9 @@ const pageCopy: Record<string, Pick<PageMetadataInput, "title" | "description" |
     type: "website",
   },
   "/contact": {
-    title: "Contact & Location | Velvet Salon and Spa",
+    title: "Plan Your Visit & Directions | Velvet Salon and Spa, Seawoods West",
     description:
-      "Find the confirmed Seawoods West address for Velvet Salon and Spa and enquire directly on WhatsApp. Telephone, email and opening hours are not available.",
+      "Request an appointment at Velvet Salon and Spa, Shop No. 4, Sector 44A, Seawoods West, Navi Mumbai: choose a service, artist and time, then send it on WhatsApp.",
     type: "website",
   },
   "/privacy": {

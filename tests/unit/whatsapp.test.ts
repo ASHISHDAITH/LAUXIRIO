@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildAppointmentEnquiry,
   buildInquiryMessage,
+  formatPreferredDate,
   buildWhatsAppLink,
   normalizeWhatsAppNumber,
   whatsappMessages,
@@ -58,5 +60,42 @@ describe("buildInquiryMessage", () => {
 
   it("falls back to the generic greeting when nothing is supplied", () => {
     expect(buildInquiryMessage(null, null)).toBe(whatsappMessages.home);
+  });
+});
+
+describe("buildAppointmentEnquiry", () => {
+  it("lists the chosen details and asks for availability rather than confirming a booking", () => {
+    const message = buildAppointmentEnquiry({
+      location: "Seawoods West, Navi Mumbai",
+      service: "Colour & highlights",
+      artist: "Colour artist",
+      date: "2027-01-09",
+      time: "Afternoon",
+      note: "First visit",
+    });
+    expect(message).toContain("Velvet Salon and Spa");
+    expect(message).toContain("Service: Colour & highlights");
+    expect(message).toContain("Artist: Colour artist");
+    expect(message).toContain("Afternoon");
+    expect(message).toContain("First visit");
+    expect(message).toMatch(/available/i);
+    expect(message).not.toMatch(/confirmed|booked/i);
+  });
+
+  it("omits empty optional fields", () => {
+    const message = buildAppointmentEnquiry({ service: "Haircuts & styling" });
+    expect(message).toContain("Service: Haircuts & styling");
+    expect(message).toContain("Preferred date: Flexible");
+    expect(message).toContain("Artist: No preference");
+    expect(message).not.toMatch(/Note:|Location:/);
+  });
+});
+
+describe("formatPreferredDate", () => {
+  it("formats ISO dates and rejects anything else", () => {
+    expect(formatPreferredDate("2027-01-09")).toMatch(/2027/);
+    expect(formatPreferredDate("09/01/2027")).toBeNull();
+    expect(formatPreferredDate("")).toBeNull();
+    expect(formatPreferredDate(null)).toBeNull();
   });
 });

@@ -11,11 +11,19 @@ import { whatsappMessages } from "@/lib/whatsapp";
 
 type ExplorerVariant = "home" | "page";
 
+function MenuFact({ label, value }: { label: string; value?: string | null }) {
+  if (!value) return null;
+  return (
+    <div>
+      <dt>{label}</dt>
+      <dd>{value}</dd>
+    </div>
+  );
+}
+
 export function ServiceExplorer({
-  variant = "home",
   services,
 }: {
-  variant?: ExplorerVariant;
   services: readonly SiteService[];
 }) {
   const [filter, setFilter] = useState<ServiceFilter>("All");
@@ -25,32 +33,16 @@ export function ServiceExplorer({
       : services.filter((service) => service.filters.some((category) => category === filter));
 
   return (
-    <section
-      className={`services section is-dark ${variant === "page" ? "service-explorer-page" : ""}`}
-      id={variant === "home" ? "services" : "service-menu"}
-      aria-labelledby="service-heading"
-    >
+    <section className="services section service-explorer-page" id="service-menu" aria-labelledby="service-heading">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">{variant === "home" ? "The menu" : "Service menu"}</p>
-          <h2 id="service-heading">
-            {variant === "home" ? (
-              <>Signature <em>services</em></>
-            ) : (
-              <>Precision, <em>made personal.</em></>
-            )}
-          </h2>
+          <p className="eyebrow">Service menu</p>
+          <h2 id="service-heading">Find the right <em>service.</em></h2>
         </div>
-        {variant === "home" ? (
-          <div className="service-heading-aside">
-            <p>Created for individuality, delivered with care.</p>
-            <Link href="/services" className="text-link dark-link">
-              Explore the menu <ArrowRight size={14} />
-            </Link>
-          </div>
-        ) : (
-          <p>Service scope, timing and pricing are confirmed directly with the salon.</p>
-        )}
+        <p>
+          Starting prices and durations appear here once the salon confirms them. Until then, they are
+          confirmed when you enquire.
+        </p>
       </div>
       <div className="service-tabs" role="group" aria-label="Filter services">
         {serviceFilters.map((category) => {
@@ -58,6 +50,7 @@ export function ServiceExplorer({
             category === "All"
               ? services.length
               : services.filter((service) => service.filters.some((item) => item === category)).length;
+          if (count === 0) return null;
           return (
             <button
               key={category}
@@ -67,45 +60,66 @@ export function ServiceExplorer({
               onClick={() => setFilter(category)}
             >
               {category}
-              <span>{String(count).padStart(2, "0")}</span>
+              <span>{count}</span>
             </button>
           );
         })}
       </div>
-      <div className="service-list" aria-live="polite">
+      <div className="menu-list" aria-live="polite">
         {visibleServices.map((service) => (
-          <article className="service-row" key={service.id}>
-            <span className="service-number">{service.number}</span>
-            <div className="service-image">
-              <Image
-                src={service.image.src}
-                alt={service.image.alt}
-                fill
-                sizes="(max-width: 700px) 85vw, (max-width: 1100px) 28vw, 210px"
-              />
+          <article className="menu-item" id={service.id} key={service.id} aria-labelledby={`${service.id}-title`}>
+            <div className="menu-item-image">
+              <Image src={service.image.src} alt={service.image.alt} fill sizes="(max-width: 700px) 92vw, (max-width: 1100px) 40vw, 320px" />
+              <span className="image-disclosure">Illustration</span>
             </div>
-            <div className="service-detail">
-              <p className="service-category">{service.category}</p>
-              <h3>{service.title}</h3>
-              <p>{service.description}</p>
+            <div className="menu-item-body">
+              <p className="service-category">{service.number} · {service.category}</p>
+              <h3 id={`${service.id}-title`}>{service.title}</h3>
+              <p className="menu-item-description">{service.description}</p>
+              {service.askAbout && service.askAbout.length > 0 && (
+                <ul className="menu-ask-about" aria-label={`Ask about, for ${service.title}`}>
+                  {service.askAbout.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              )}
+              <dl className="menu-facts">
+                <MenuFact label="Suited to" value={service.suitedFor} />
+                <MenuFact label="Before you start" value={service.consultation} />
+                <MenuFact label="Starting price" value={service.price ?? "Confirmed on enquiry"} />
+                <MenuFact label="Duration" value={service.duration ?? "Confirmed on enquiry"} />
+              </dl>
+              <div className="menu-actions">
+                <Link
+                  className="primary-button"
+                  href={`/contact?service=${encodeURIComponent(service.title)}#plan`}
+                  aria-label={`Plan this service: ${service.title}`}
+                >
+                  Plan this service <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+                <WhatsAppInquiry
+                  className="text-link dark-link"
+                  variant="text"
+                  label="Ask on WhatsApp"
+                  context={service.title}
+                  message={whatsappMessages.service(service.title)}
+                  hideWhenUnconfigured
+                />
+                {service.lookbookFilter && (
+                  <Link
+                    className="text-link dark-link"
+                    href={`/gallery?filter=${encodeURIComponent(service.lookbookFilter)}#lookbook`}
+                  >
+                    Related looks <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
             </div>
-            <div className="service-meta">
-              <span>By consultation</span>
-              <small>Timing and price confirmed with the salon</small>
-            </div>
-            <WhatsAppInquiry
-              className="service-inquiry"
-              variant="text"
-              label="Ask about this service"
-              context={service.title}
-              message={whatsappMessages.service(service.title)}
-              hideWhenUnconfigured
-            />
           </article>
         ))}
       </div>
       <p className="media-disclosure">
-        Service imagery is original studio artwork created for Velvet Salon and Spa. It is not photography; no staff, clients or premises are depicted.
+        Service images are illustrations created for Velvet Salon and Spa. They are not photographs of the salon, its team or its clients.
       </p>
     </section>
   );
@@ -119,6 +133,17 @@ export function GalleryExplorer({
   items: readonly SiteGalleryItem[];
 }) {
   const [filter, setFilter] = useState<(typeof galleryFilters)[number]>("All");
+  const availableFilters = galleryFilters.filter(
+    (category) => category === "All" || galleryItems.some((item) => item.categories.includes(category)),
+  );
+
+  useEffect(() => {
+    if (variant !== "page") return;
+    const requested = new URLSearchParams(window.location.search).get("filter");
+    const match = galleryFilters.find((category) => category === requested);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL after hydration
+    if (match) setFilter(match);
+  }, [variant]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const triggerButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -129,7 +154,7 @@ export function GalleryExplorer({
       ? allItems
       : allItems.filter((item) => item.categories.some((category) => category === filter));
   const visibleItems =
-    variant === "home" ? filteredItems.slice(0, 6) : filteredItems;
+    variant === "home" ? filteredItems.slice(0, 8) : filteredItems;
   const selectedIndex = visibleItems.findIndex((item) => item.id === selectedId);
   const selectedItem = selectedIndex >= 0 ? visibleItems[selectedIndex] : null;
 
@@ -193,19 +218,19 @@ export function GalleryExplorer({
   return (
     <>
       <section
-        className={`gallery section is-dark ${variant === "page" ? "gallery-explorer-page" : ""}`}
+        className={`gallery section ${variant === "page" ? "gallery-explorer-page" : "is-dark"}`}
         id={variant === "home" ? "gallery" : "lookbook"}
         aria-labelledby="gallery-heading"
       >
         <div className="section-heading gallery-heading">
           <div>
-            <p className="eyebrow">{variant === "home" ? "Editorial inspiration" : "Explore by category"}</p>
+            <p className="eyebrow">{variant === "home" ? "Lookbook" : "Browse by service"}</p>
             <h2 id="gallery-heading">
-              {variant === "home" ? <>The <em>lookbook</em></> : <>Shape. Colour. <em>Character.</em></>}
+              {variant === "home" ? <>Looks to <em>bring along.</em></> : <>Find a look, <em>then ask.</em></>}
             </h2>
           </div>
           <div className="filters" role="group" aria-label="Filter lookbook by category">
-            {galleryFilters.map((category) => (
+            {availableFilters.map((category) => (
               <button
                 key={category}
                 type="button"
@@ -219,7 +244,7 @@ export function GalleryExplorer({
           </div>
         </div>
         <p className="media-disclosure">
-          Gallery imagery is original studio artwork created for Velvet Salon and Spa — not verified client results. No people, staff or clients are depicted.
+          These are illustrated style references, not photographs of client work. Real Velvet results will be added with client consent.
         </p>
         <WhatsAppInquiry
           className="gallery-inquiry"
@@ -228,6 +253,9 @@ export function GalleryExplorer({
           message={whatsappMessages.lookbook}
           hideWhenUnconfigured
         />
+        <Link className="gallery-plan text-link dark-link" href="/contact#plan">
+          Bring a look to your consultation <ArrowRight size={14} aria-hidden="true" />
+        </Link>
         <div className="gallery-grid" aria-live="polite">
           {visibleItems.map((item) => (
             <button
@@ -238,11 +266,10 @@ export function GalleryExplorer({
                 triggerButtonRef.current = event.currentTarget;
                 setSelectedId(item.id);
               }}
-              aria-label={`Open ${item.label} · Concept — ${item.title}, illustrative image`}
             >
               <Image
                 src={item.image.src}
-                alt={item.image.alt}
+                alt=""
                 fill
                 sizes={
                   variant === "page"
@@ -250,13 +277,17 @@ export function GalleryExplorer({
                     : "(max-width: 700px) 50vw, 33vw"
                 }
               />
-              <span>{item.label} · Concept</span>
+              <span className="gallery-item-caption">
+                <strong>{item.title}</strong>
+                <small>{item.label} · Illustration</small>
+                <span className="sr-only">, open larger view</span>
+              </span>
             </button>
           ))}
         </div>
         {variant === "home" && (
           <Link className="gallery-see-all text-link dark-link" href="/gallery">
-            Explore the full lookbook <ArrowRight size={14} />
+            Explore the full lookbook <ArrowRight size={14} aria-hidden="true" />
           </Link>
         )}
       </section>
@@ -303,7 +334,7 @@ export function GalleryExplorer({
               sizes="90vw"
             />
             <p className="lightbox-caption">
-              {selectedItem.title} · {selectedIndex + 1} / {visibleItems.length} · Original artwork
+              {selectedItem.title} · {selectedIndex + 1} / {visibleItems.length} · Illustration
             </p>
           </div>
           <button

@@ -2,6 +2,7 @@
 
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { business } from "@/config/business";
 import WhatsAppInquiry from "@/components/WhatsAppInquiry";
@@ -9,19 +10,20 @@ import { useInquiry } from "@/components/InquiryProvider";
 import { whatsappMessages } from "@/lib/whatsapp";
 
 const links = [
-  ["About", "/about"],
   ["Services", "/services"],
   ["Lookbook", "/gallery"],
   ["Artists", "/artists"],
   ["Studio", "/experience"],
   ["Journal", "/journal"],
+  ["Contact", "/contact"],
 ];
 
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const { openingHours } = useInquiry();
+  const { openingHours, whatsappNumber } = useInquiry();
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -47,24 +49,31 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
         <Link className="brand" href="/" aria-label={`${business.name} home`}>{business.name}</Link>
         <nav id="primary-navigation" className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Main navigation">
           {links.map(([label, href]) => (
-            <Link key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</Link>
+            <Link
+              key={href}
+              href={href}
+              aria-current={pathname === href ? "page" : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {label}
+            </Link>
           ))}
-          <WhatsAppInquiry
-            className="mobile-nav-inquiry"
-            variant="nav"
-            label="Enquire on WhatsApp"
-            message={whatsappMessages.home}
-            hideWhenUnconfigured
-            onClick={() => setMenuOpen(false)}
-          />
+          <Link className="mobile-nav-inquiry" href="/contact#plan" onClick={() => setMenuOpen(false)}>
+            Plan your visit
+          </Link>
         </nav>
-        <WhatsAppInquiry
-          className="nav-inquiry"
-          variant="nav"
-          label="Enquire on WhatsApp"
-          message={whatsappMessages.home}
-          hideWhenUnconfigured
-        />
+        <div className="nav-actions">
+          {whatsappNumber ? (
+            <WhatsAppInquiry
+              className="nav-inquiry"
+              variant="nav"
+              label="Enquire"
+              message={whatsappMessages.home}
+              hideWhenUnconfigured
+            />
+          ) : (
+            <Link className="nav-inquiry" href="/contact#plan">Plan your visit</Link>
+          )}
         <button
           ref={menuButtonRef}
           className="menu-button"
@@ -76,13 +85,14 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
         >
           {menuOpen ? <X /> : <Menu />}
         </button>
+        </div>
       </header>
       {children}
       <footer id="contact">
         <div className="footer-main">
           <div>
             <Link className="brand footer-brand" href="/">{business.name}</Link>
-            <p>Beauty, considered.</p>
+            <p>Unisex hair salon in Seawoods West, Navi Mumbai. Haircuts, colour, texture, treatments, grooming and bridal hair.</p>
           </div>
           <div className="footer-column">
             <p>Studio</p>
@@ -105,7 +115,8 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
               message={whatsappMessages.home}
               hideWhenUnconfigured
             />
-            <Link href="/contact">Contact information</Link>
+            <Link href="/contact#plan">Plan your visit</Link>
+            <Link href="/services">Service menu</Link>
           </div>
           <div className="footer-column">
             <p>Hours</p>
@@ -119,9 +130,9 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
         <div className="footer-bottom">
           <span>© 2026 {business.name}</span>
           <div>
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/contact">Contact</Link>
+            <Link href="/about">About</Link>
             <Link href="/journal">Journal</Link>
+            <Link href="/privacy">Privacy</Link>
           </div>
           <a
             className="developer-credit"

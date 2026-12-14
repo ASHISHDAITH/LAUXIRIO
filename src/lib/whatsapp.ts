@@ -77,5 +77,52 @@ export function buildInquiryMessage(serviceName?: string | null, note?: string |
 }
 
 /** Customer-facing note shown next to every inquiry action. */
+export type AppointmentEnquiry = {
+  location?: string | null;
+  service?: string | null;
+  artist?: string | null;
+  /** ISO calendar date (YYYY-MM-DD) from a date input. */
+  date?: string | null;
+  time?: string | null;
+  note?: string | null;
+};
+
+export function formatPreferredDate(isoDate: string | null | undefined): string | null {
+  const value = isoDate?.trim();
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const parsed = new Date(`${value}T00:00:00`);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return parsed.toLocaleDateString("en-IN", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+/**
+ * Builds the WhatsApp text for the Location → Service → Artist → Date/time
+ * journey. It is phrased as a request: the salon confirms availability in its
+ * own reply, so nothing here implies an appointment is booked.
+ */
+export function buildAppointmentEnquiry(
+  enquiry: AppointmentEnquiry,
+  businessName = "Velvet Salon and Spa",
+): string {
+  const lines = [`Hello ${businessName}, I would like to request an appointment.`];
+  const add = (label: string, value: string | null | undefined) => {
+    const text = value?.trim();
+    if (text) lines.push(`${label}: ${text}`);
+  };
+  add("Location", enquiry.location);
+  add("Service", enquiry.service || "Not sure yet, I would like advice");
+  add("Artist", enquiry.artist || "No preference");
+  add("Preferred date", formatPreferredDate(enquiry.date) ?? "Flexible");
+  add("Preferred time", enquiry.time || "Flexible");
+  add("Note", enquiry.note);
+  lines.push("Please let me know what is available.");
+  return lines.join("\n");
+}
+
 export const WHATSAPP_READY_NOTE =
   "WhatsApp will open with your enquiry ready to send. Review the message, then send it from your own WhatsApp.";

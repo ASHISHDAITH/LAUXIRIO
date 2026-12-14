@@ -8,6 +8,9 @@ type InnerHeroProps = {
   image: MediaImage;
   children: ReactNode;
   className?: string;
+  /** Short supporting line under the heading. */
+  lede?: string;
+  disclosure?: string;
 };
 
 export default function InnerHero({
@@ -15,6 +18,8 @@ export default function InnerHero({
   image,
   children,
   className = "",
+  lede,
+  disclosure = "Illustration · Not a photograph of the Velvet premises",
 }: InnerHeroProps) {
   const { props: imageProps } = getImageProps({
     src: image.src,
@@ -37,6 +42,7 @@ export default function InnerHero({
       />
       <img
         {...imageProps}
+        alt=""
         className="inner-hero-image"
         loading="eager"
         decoding="async"
@@ -45,8 +51,9 @@ export default function InnerHero({
       <div className="inner-hero-copy">
         <p className="eyebrow">{eyebrow}</p>
         <h1>{children}</h1>
+        {lede && <p className="inner-hero-lede">{lede}</p>}
       </div>
-      <p className="inner-hero-disclosure">Original studio artwork · Created for Velvet Salon and Spa</p>
+      <p className="inner-hero-disclosure">{disclosure}</p>
     </section>
   );
 }

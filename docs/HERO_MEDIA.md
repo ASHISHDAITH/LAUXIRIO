@@ -2,17 +2,11 @@
 
 ## Current behavior
 
-The homepage hero always renders its still-image poster. A video is optional and is enabled only when `NEXT_PUBLIC_LAUXIRIO_HERO_VIDEO_SRC` is configured. The video is muted, loops inline and fades in only after playback starts. If playback fails, the still image remains. It does not attempt autoplay when the visitor requests reduced motion or the browser reports data saver / 2G.
+The homepage hero is a server-rendered split layout: on the left the salon name, unisex positioning, Seawoods West location, a "Plan your visit" CTA and the address with directions; on the right `public/media/illustrations/salon-interior.svg`, served through `next/image` with `preload`. A visible caption reads "Illustration · Salon photography coming soon". On phones the copy and CTA come first and the illustration follows, so the media never hides the conversion action.
 
-The prioritized poster is `/media/hero/hero-stylist-detail.webp`, a locally optimized Pexels craft-detail image with a recorded platform-license URL. Separate model/property and third-party rights review is pending, so a visible notice identifies it as illustrative stock, not Velvet Salon and Spa campaign work. The image is not an actual salon or client result.
+The previous WebGL sculpture (`SalonHeroScene.tsx`), the campaign-media/video layer (`HeroCampaignMedia.tsx`) and the preloader were removed in the salon-first redesign along with their dependencies. `NEXT_PUBLIC_LAUXIRIO_HERO_VIDEO_SRC` is therefore not read by the current hero; the steps below describe how to prepare a film so it can be wired back in when the owner supplies one.
 
-The secondary hero visual is a procedurally generated WebGL sculpture — a falling mass of satin hair strands settling into a polished basin, framed by soft studio light. It is built entirely in code in `src/components/SalonHeroScene.tsx` from owned geometry (`CatmullRomCurve3` + `TubeGeometry` strands, a `LatheGeometry` basin, a torus rim and a small ambient dust field). It carries no third-party asset, licence or release obligation, and it is layered without a framed card over the full-bleed poster. Keep the poster beneath the transparent scene as the loading and WebGL-error fallback.
-
-This sculpture replaces the earlier `public/models/salon-colour-session.glb` usage. That GLB is a `trimesh`-generated low-poly concept with 141 flat-colour meshes, 15 unnamed materials, no image textures, **no skeletal rig and no animation clips** (see `production/THREE_D_MODEL_DIAGNOSTIC.md`). Because the asset had no rig and no clips, no `AnimationMixer` is created and no bone is animated; the only motion is continuous scene movement — a slow turntable rotation of the whole sculpture group, a gentle vertical float and pointer-based camera parallax. Do not describe the scene as an actual Velvet Salon and Spa employee, customer, studio or photograph, and do not describe the scene movement as character animation or a realistic haircut.
-
-The WebGL client island uses viewport suspension (`frameloop="never"` when off-screen), reduced-motion handling (`frameloop="demand"`) and a lower DPR/antialias setting on small screens. On mobile, keep both hero links before the scene and use a separately sized scene rather than compressing the desktop layout. An accessible description remains in the document outside the canvas. The GLB is no longer requested at runtime; the `.glb` proxy allowance is retained only for historical assets.
-
-The hero inset image record in `src/config/media.ts` now supplies the `.craft` editorial section image ("Every detail, in balance."), with its Pexels stock disclosure. There is currently no Velvet Salon and Spa-owned mobile image or fully cleared campaign video.
+To replace the illustration with real photography, add the file under `public/media/`, record its rights in `ASSET_REGISTER.md`, and change `media.hero` in `src/config/media.ts` (also update the caption in `src/app/page.tsx`).
 
 ## Enable a licensed campaign video
 

@@ -1,194 +1,240 @@
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight } from "lucide-react";
-import { GalleryExplorer, ServiceExplorer } from "@/components/InteractiveSections";
+import { ArrowRight, MapPin } from "lucide-react";
 import InquiryComposer from "@/components/InquiryComposer";
 import WhatsAppInquiry from "@/components/WhatsAppInquiry";
-import Preloader from "@/components/Preloader";
-import HeroCampaignMedia from "@/components/HeroCampaignMedia";
-import HeroScene from "@/components/HeroScene";
+import { GalleryExplorer } from "@/components/InteractiveSections";
+import { journalArticles } from "@/config/content";
+import { business } from "@/config/business";
+import { media } from "@/config/media";
 import { getSiteContent } from "@/lib/site-content";
 import { whatsappMessages } from "@/lib/whatsapp";
-import { media } from "@/config/media";
-import { business } from "@/config/business";
+
+const journey = [
+  ["Choose a service", "Pick from the menu, or ask for advice if you are not sure yet."],
+  ["Pick an artist", "Optional. Tell us if you have a preference."],
+  ["Suggest a date and time", "Share when suits you; nothing is booked yet."],
+  ["Send it on WhatsApp", "The salon replies to confirm availability and details."],
+] as const;
+
+const studioMoments = [
+  { image: media.studio.reception, title: "Arrival", text: "A calm welcome at reception before your appointment begins." },
+  { image: media.studio.station, title: "Consultation at the chair", text: "Your stylist listens first and agrees the plan with you." },
+  { image: media.studio.wash, title: "Wash and care", text: "A reclining basin for cleansing, treatments and a moment to unwind." },
+] as const;
 
 export default async function Home() {
-  const content = await getSiteContent();
-  const heroPosterImageProps = getImageProps({
-    src: media.hero.poster.src,
-    alt: media.hero.poster.alt,
-    fill: true,
-    sizes: "100vw",
-    priority: true,
-  }).props;
-  const serviceNames = content.services.map((service) => service.title);
+  const site = await getSiteContent();
+  const homeServices = site.services.filter((service) => service.id !== "consultation").slice(0, 6);
 
   return (
-    <>
-      <Preloader />
-      <main id="main" tabIndex={-1}>
-        <section className="hero hero-editorial" aria-labelledby="hero-title">
-          <HeroCampaignMedia
-            posterSrc={media.hero.poster.src}
-            posterImageProps={heroPosterImageProps}
-            videoSrc={process.env.NEXT_PUBLIC_LAUXIRIO_HERO_VIDEO_SRC}
-          />
-          <div className="hero-grain" aria-hidden="true" />
-          <div className="hero-vignette" aria-hidden="true" />
-          <div className="hero-scene-layer">
-            <HeroScene />
-          </div>
-          <div className="hero-editorial-index" aria-hidden="true">
-            <span>THE ART OF PERSONAL STYLE</span>
-            <span>CRAFT, CONSIDERED · MADE FOR YOU</span>
-          </div>
-          <div className="hero-content">
-            <p className="eyebrow"><span className="hero-eyebrow-mark" /> Luxury hair, beauty & grooming <span className="hero-eyebrow-divider">/</span> Unisex</p>
-            <h1 id="hero-title">Beauty,<br /><em>considered.</em></h1>
-            <p className="hero-copy">A considered approach to hair, beauty and self-expression. Crafted around you, finished with intention.</p>
-            <div className="hero-actions">
-              <WhatsAppInquiry
-                className="primary-button"
-                variant="button"
-                label="Enquire on WhatsApp"
-                message={whatsappMessages.home}
-              />
-              <a className="text-link" href="#services">Discover the menu <ArrowDown size={14} /></a>
-            </div>
-            <p className="hero-stock-disclosure">Original studio artwork · created for {business.name}</p>
-          </div>
-          <div className="hero-scene-note">
-            <span className="hero-scene-note-mark" aria-hidden="true" />
-            <span>Foreground: a sculptural scene generated in code — not actual staff, clients or premises</span>
-          </div>
-          <p className="sr-only">
-            A sculptural three-dimensional scene of flowing hair strands settling
-            into a polished basin. It is generated geometry, not a photograph, and
-            does not depict an actual {business.name} employee, customer or studio.
+    <main id="main" tabIndex={-1} className="home">
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-content">
+          <p className="eyebrow">Unisex hair salon · Seawoods West, Navi Mumbai</p>
+          <h1 id="hero-title">
+            Hair, cut and coloured <em>around you.</em>
+          </h1>
+          <p className="hero-lede">
+            {business.name} is a salon for women and men: haircuts, colour, curls and texture,
+            treatments, grooming and bridal hair. Every visit starts with a proper consultation.
           </p>
-          <div className="hero-bottomline">
-            <div className="hero-bottom-note"><span>01</span><span>Considered craft</span></div>
-            <div className="hero-bottom-center">CUT · COLOUR · FORM · FINISH</div>
-            <a className="scroll-cue" href="#story" aria-label={`Scroll to explore: discover the ${business.name} philosophy`}><span>Scroll to explore</span><ArrowDown size={15} /></a>
+          <div className="hero-actions">
+            <Link className="primary-button" href="/contact#plan">
+              Plan your visit <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <Link className="text-link" href="/services">
+              See the service menu
+            </Link>
           </div>
-        </section>
+          <WhatsAppInquiry
+            className="hero-whatsapp"
+            variant="text"
+            label="Or message the salon on WhatsApp"
+            message={whatsappMessages.home}
+            hideWhenUnconfigured
+          />
+          <p className="hero-address">
+            <MapPin size={15} aria-hidden="true" />
+            <span>Shop No. 4, Sector 44A, Seawoods West</span>
+            <a href={business.googleMapsUrl} target="_blank" rel="noreferrer" aria-label={`Get directions to ${business.name}; opens a Google Maps address search`}>
+              Directions
+            </a>
+          </p>
+        </div>
+        <figure className="hero-media">
+          <Image
+            src={media.hero.src}
+            alt={media.hero.alt}
+            fill
+            loading="eager"
+            fetchPriority="high"
+            sizes="(max-width: 820px) 100vw, 56vw"
+          />
+          <figcaption>Illustration · Salon photography coming soon</figcaption>
+        </figure>
+      </section>
 
-        <section className="story section" id="story">
-          <div className="story-index">01 / Philosophy</div>
-          <div className="story-heading">
-            <p className="eyebrow">The {business.name} philosophy</p>
-            <h2>Not a trend.<br /><em>A point of view.</em></h2>
+      <section className="home-services section" aria-labelledby="home-services-title">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Services</p>
+            <h2 id="home-services-title">What we <em>do.</em></h2>
           </div>
-          <div className="story-image">
-            <Image
-              src={media.story.src}
-              alt={media.story.alt}
-              fill
-              sizes="(max-width: 700px) 82vw, 45vw"
-            />
-            <span className="image-disclosure">Original studio artwork · not photography</span>
-          </div>
-          <div className="story-copy">
-            <p className="lead">We believe beauty is most powerful when it feels unmistakably yours.</p>
-            <p>{business.name} brings together exacting technique, intuitive artistry and genuine care. Every cut, color and ritual begins with listening.</p>
-            <a className="text-link dark-link" href="#experts">Meet our artists <ArrowRight size={15} /></a>
-          </div>
-        </section>
+          <p>Prices and timings are confirmed by the salon when you enquire.</p>
+        </div>
+        <ul className="service-card-grid">
+          {homeServices.map((service) => (
+            <li key={service.id} className="service-card">
+              <Link href={`/services#${service.id}`} className="service-card-link">
+                <span className="service-card-image">
+                  <Image src={service.image.src} alt="" fill sizes="(max-width: 700px) 45vw, (max-width: 1100px) 30vw, 22vw" />
+                </span>
+                <span className="service-card-copy">
+                  <strong>{service.title}</strong>
+                  <span>{service.description}</span>
+                  <span className="service-card-more">
+                    Details <ArrowRight size={14} aria-hidden="true" />
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="section-actions">
+          <Link className="text-link dark-link" href="/services">
+            Full service menu <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+          <Link className="text-link dark-link" href="/services#consultation">
+            Not sure? Book a consultation <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
 
-        <ServiceExplorer services={content.services} />
+      <GalleryExplorer variant="home" items={site.gallery} />
 
-        <section className="craft" aria-labelledby="craft-title">
-          <div className="craft-media">
-            <Image
-              src={media.hero.inset.src}
-              alt={media.hero.inset.alt}
-              fill
-              sizes="(max-width: 820px) 100vw, 52vw"
-            />
-            <span className="image-disclosure">Original studio artwork · not photography</span>
+      <section className="home-journey section" aria-labelledby="home-journey-title">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Booking</p>
+            <h2 id="home-journey-title">Four steps to <em>your chair.</em></h2>
           </div>
-          <div className="craft-copy">
-            <p className="eyebrow">Sculpted for you</p>
-            <h2 id="craft-title">Every detail,<br /><em>in balance.</em></h2>
-            <p>A cut is a shape. Colour is a light. A finish is the way both move. We consider them together, around proportion, texture and the person in the chair.</p>
-            <p className="craft-focus" aria-label="What we consider">
-              <span>Proportion</span><span>Texture</span><span>Movement</span>
-            </p>
-            <WhatsAppInquiry
-              className="text-link dark-link"
-              variant="text"
-              label="Begin your ritual"
-              message={whatsappMessages.service("a signature cut and finish")}
-              hideWhenUnconfigured
-            />
-          </div>
-        </section>
+          <p>No accounts and no forms stored on this site. Your request goes straight to the salon on WhatsApp.</p>
+        </div>
+        <ol className="journey-steps">
+          {journey.map(([title, text], index) => (
+            <li key={title}>
+              <span className="journey-number">{String(index + 1).padStart(2, "0")}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+        <Link className="primary-button" href="/contact#plan">
+          Start planning <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </section>
 
-        <GalleryExplorer items={content.gallery} />
-
-        <section className="experts section" id="experts">
-          <div className="section-heading"><div><p className="eyebrow">At your chair</p><h2>Meet the <em>artists</em></h2></div></div>
-          <p className="media-disclosure">Profile labels and artwork are illustrative. Artist identities, biographies and availability await confirmation.</p>
-          <div className="expert-grid">
-            {content.artists.map((artist) => (
-              <article className="expert-card" key={artist.id}>
-                <div className="expert-image">
-                  <Image src={artist.image.src} alt={artist.image.alt} fill sizes="(max-width: 700px) 90vw, 33vw" />
-                  <span className="image-disclosure">Illustrative artwork</span>
-                </div>
-                <p>{artist.specialties}</p><h3>{artist.role}</h3>
-                <span>Profile to be updated after artist details are confirmed.</span>
-                <WhatsAppInquiry
-                  className="text-link"
-                  variant="text"
-                  label="Discuss your look"
-                  context={artist.role}
-                  message={whatsappMessages.lookbook}
-                  hideWhenUnconfigured
-                />
-              </article>
-            ))}
+      <section className="home-studio section" aria-labelledby="home-studio-title">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">The studio</p>
+            <h2 id="home-studio-title">Inside <em>Velvet.</em></h2>
           </div>
-        </section>
+          <p>
+            A neighbourhood salon in Seawoods West. These are illustrations of the visit; photographs
+            of the studio will replace them.
+          </p>
+        </div>
+        <ul className="studio-moments">
+          {studioMoments.map((moment) => (
+            <li key={moment.title}>
+              <div className="studio-moment-image">
+                <Image src={moment.image.src} alt={moment.image.alt} fill sizes="(max-width: 700px) 90vw, 30vw" />
+                <span className="image-disclosure">Illustration</span>
+              </div>
+              <h3>{moment.title}</h3>
+              <p>{moment.text}</p>
+            </li>
+          ))}
+        </ul>
+        <Link className="text-link dark-link" href="/experience">
+          Your visit, step by step <ArrowRight size={14} aria-hidden="true" />
+        </Link>
+      </section>
 
-        <section className="standard is-dark" aria-label={`The ${business.name} standard`}>
-          <div className="standard-heading"><p className="eyebrow">The {business.name} standard</p><h2>Care, in<br /><em>every detail.</em></h2></div>
-          <div className="standard-grid">
-            <article><span>01</span><h3>Listen first</h3><p>Each appointment begins with your hair, routine and the way you want to feel.</p></article>
-            <article><span>02</span><h3>Design precisely</h3><p>Cut, colour and finishing are considered as one coherent, wearable result.</p></article>
-            <article><span>03</span><h3>Support the result</h3><p>Clear maintenance guidance helps you preserve the work beyond the chair.</p></article>
+      <section className="home-artists section" aria-labelledby="home-artists-title">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Artists</p>
+            <h2 id="home-artists-title">The team <em>behind the chair.</em></h2>
           </div>
-        </section>
+          <p>Names, portraits and portfolios will be published once the team approves them.</p>
+        </div>
+        <ul className="artist-cards">
+          {site.artists.map((artist) => (
+            <li key={artist.id}>
+              <div className="artist-card-image">
+                <Image src={artist.image.src} alt={artist.image.alt} fill sizes="(max-width: 700px) 90vw, 30vw" />
+                <span className="image-disclosure">Illustration</span>
+              </div>
+              <h3>{artist.name ?? artist.role}</h3>
+              {artist.name && <p className="artist-role">{artist.role}</p>}
+              <p>{artist.specialties}</p>
+            </li>
+          ))}
+        </ul>
+        <Link className="text-link dark-link" href="/artists">
+          Meet the artists <ArrowRight size={14} aria-hidden="true" />
+        </Link>
+      </section>
 
-        <section className="pricing section" id="visit">
-          <div className="pricing-heading"><p className="eyebrow">Enquire</p><h2>A clear path to <em>your visit.</em></h2></div>
-          <div className="package-grid">
-            <article><p>01 / Discover</p><h3>Explore the salon</h3><span>Start with the services and lookbook</span><ul><li>Signature services</li><li>Recent work and references</li><li>The studio experience</li></ul><Link href="/services">Review the service menu <ArrowRight size={14} /></Link></article>
-            <article className="featured-package"><p>02 / Ask</p><h3>Share what you have in mind</h3><span>Start the conversation on WhatsApp</span><ul><li>Your preferred look</li><li>Your everyday routine</li><li>What you want to explore</li></ul><WhatsAppInquiry className="text-link" variant="text" label="Start an enquiry" message={whatsappMessages.home} hideWhenUnconfigured /></article>
-            <article><p>03 / Continue</p><h3>Agree the details</h3><span>Directly with the studio</span><ul><li>Service scope</li><li>Timing and availability</li><li>Any applicable price</li></ul><Link href="/contact">Contact the studio <ArrowRight size={14} /></Link></article>
+      <section className="home-journal section" aria-labelledby="home-journal-title">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Journal</p>
+            <h2 id="home-journal-title">Before your <em>appointment.</em></h2>
           </div>
-        </section>
+          <p>Short guides to help you plan a cut, colour or texture service.</p>
+        </div>
+        <ul className="journal-cards">
+          {journalArticles.map((article) => (
+            <li key={article.slug}>
+              <Link href={`/journal/${article.slug}`}>
+                <span className="journal-card-thumb">
+                  <Image src={article.image.src} alt="" fill sizes="(max-width: 700px) 30vw, 12vw" />
+                </span>
+                <span>
+                  <small>{article.category}</small>
+                  <strong>{article.title}</strong>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-        <section className="inquiry section is-dark" id="enquire">
-          <div className="inquiry-intro">
-            <p className="eyebrow">Enquire</p>
-            <h2>Let&rsquo;s talk about<br /><em>your look.</em></h2>
-            <p>Compose a short enquiry and continue the conversation directly on WhatsApp. The studio replies from its own WhatsApp; nothing is stored on this website.</p>
-            <div className="inquiry-details">
-              <span>Your message opens in WhatsApp, ready to review and send.</span>
-              <span>No account, calendar or payment is required.</span>
-            </div>
-            <WhatsAppInquiry
-              className="text-link"
-              variant="text"
-              label="Message the studio directly"
-              message={whatsappMessages.home}
-              hideWhenUnconfigured
-            />
-          </div>
-          <InquiryComposer serviceNames={serviceNames} idPrefix="home-inquiry" />
-        </section>
-      </main>
-    </>
+      <section id="enquire" className="home-enquire section is-dark" aria-labelledby="enquire-title">
+        <div className="enquire-intro">
+          <p className="eyebrow">Plan your visit</p>
+          <h2 id="enquire-title">Ready when <em>you are.</em></h2>
+          <p>
+            Tell us what you would like and when. The salon replies on WhatsApp to confirm a time;
+            nothing is booked until they do.
+          </p>
+          <address>{business.address.formatted}</address>
+          <a className="text-link" href={business.googleMapsUrl} target="_blank" rel="noreferrer" aria-label={`Get directions to ${business.name}; opens a Google Maps address search`}>
+            Get directions <ArrowRight size={14} aria-hidden="true" />
+          </a>
+        </div>
+        <div id="plan">
+          <InquiryComposer
+            serviceNames={site.services.map((service) => service.title)}
+            artistNames={site.artists.map((artist) => artist.name ?? artist.role)}
+            idPrefix="home-plan"
+          />
+        </div>
+      </section>
+    </main>
   );
 }

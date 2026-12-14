@@ -70,6 +70,7 @@ function mapService(row: ServiceRow, index: number): SiteService | null {
     category: row.category ?? "Styling",
     filters: row.category ? [row.category] : [],
     description: row.description ?? "",
+    price: row.price_note ?? null,
     image: toMediaImage({
       id: `supabase-service-${row.slug}`,
       src: row.image_path,
@@ -102,7 +103,9 @@ function mapArtist(row: TeamMemberRow): SiteArtist | null {
   if (!row.name || !row.role || !row.image_path) return null;
   return {
     id: row.id,
+    name: row.name,
     role: row.role,
+    ...(row.profile ? { bio: row.profile } : {}),
     specialties: (row.specialties ?? []).join(" · "),
     image: toMediaImage({
       id: `supabase-artist-${row.id}`,

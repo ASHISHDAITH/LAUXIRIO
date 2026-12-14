@@ -50,7 +50,7 @@ export default async function JournalArticlePage({
         </p>
         <figure className="article-image">
           <Image src={article.image.src} alt={article.image.alt} fill sizes="(max-width: 700px) 90vw, 72vw" />
-          <figcaption>Original studio artwork · not photography</figcaption>
+          <figcaption>Illustration · not a photograph</figcaption>
         </figure>
         <p className="article-lead">{article.excerpt}</p>
         <div className="article-body">
@@ -72,9 +72,9 @@ export default async function JournalArticlePage({
         <div className="journal-grid">
           {relatedArticles.map((related) => (
             <article key={related.slug}>
-              <Link className="journal-card-image" href={`/journal/${related.slug}`} aria-label={`Read preview: ${related.title} — Original studio artwork`}>
+              <Link className="journal-card-image" href={`/journal/${related.slug}`} aria-label={`Read preview: ${related.title}. Illustration`}>
                 <Image src={related.image.src} alt={related.image.alt} fill sizes="(max-width: 700px) 90vw, 33vw" />
-                <span className="image-disclosure">Original studio artwork</span>
+                <span className="image-disclosure">Illustration</span>
               </Link>
               <p>{related.category} · Preview</p>
               <h2>{related.title}</h2>
