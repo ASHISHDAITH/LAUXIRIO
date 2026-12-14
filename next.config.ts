@@ -54,7 +54,7 @@ const securityHeaders = [
  * resolved from the public project URL, so no third-party host is permitted and
  * an unconfigured project simply yields no remote pattern.
  */
-function supabaseRemotePatterns(): NonNullable<NextConfig["images"]>["remotePatterns"] {
+function supabaseRemotePatterns(): { protocol: "https"; hostname: string; pathname: string }[] {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   if (!url) return [];
   try {
@@ -88,7 +88,7 @@ const nextConfig: NextConfig = {
     // Client-owned Supabase public media plus the Pexels CDN used only for the
     // homepage's explicitly disclosed, review-pending stock placeholders.
     remotePatterns: [
-      ...(supabaseRemotePatterns() ?? []),
+      ...supabaseRemotePatterns(),
       { protocol: "https", hostname: "images.pexels.com", pathname: "/photos/**" },
     ],
   },
