@@ -469,9 +469,7 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
   .hero-bottomline { width: calc(100% + 36px); margin-right: -18px; margin-left: -18px; padding-right: 18px; padding-left: 18px; }
   .hero-scene-layer { margin-right: -18px; margin-left: -18px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  /* Do not make reduced-motion visitors wait for the decorative intro overlay. */
-  .preloader { display: none; } .hero-content, .hero-scene-layer { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-content, .hero-scene-layer { animation: none; } }
 
 .section { padding: clamp(88px, 8.5vw, 118px) clamp(24px, 7vw, 110px); }
 .story {
@@ -1459,5 +1457,6 @@ footer { background: var(--obsidian); color: var(--porcelain); }
     --hover-scale: 1;
   }
   html { scroll-behavior: auto; }
+  .preloader { display: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
