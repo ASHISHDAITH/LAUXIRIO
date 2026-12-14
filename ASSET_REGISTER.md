@@ -161,3 +161,21 @@ Do not scrape competitor sites, reuse competitor campaigns, use watermarked prev
 ## Hero video slot
 
 No campaign video is present or configured. Keep `NEXT_PUBLIC_LAUXIRIO_HERO_VIDEO_SRC` unset until an actual owned or appropriately licensed file exists under `public/media/video/` and its provenance and permissions are registered. See [`docs/HERO_MEDIA.md`](./docs/HERO_MEDIA.md).
+
+
+## Phase 31 — Homepage Pexels editorial placeholders (2026-12-14)
+
+The homepage now uses six Pexels CDN photographs as **temporary editorial stock placeholders**. Pexels source pages mark the images free to use, but separate model/property releases and endorsement implications have not been independently verified. Each asset is therefore registered as `licensed-review-pending` in `src/config/media.ts`; none is approved as Velvet staff, customer work, a completed result or the actual premises.
+
+| Placement | Pexels photo ID | Creator shown by source | Source image |
+|---|---:|---|---|
+| Homepage hero portrait | 29991415 | Toni | [Pexels CDN image](https://images.pexels.com/photos/29991415/pexels-photo-29991415.jpeg?cs=srgb&dl=pexels-toni-29991415.jpg&fm=jpg) |
+| Studio atmosphere panel | 31323301 | Harsh Vardhan | [Pexels CDN image](https://images.pexels.com/photos/31323301/pexels-photo-31323301.png?cs=srgb&dl=pexels-hvfilmz-31323301.jpg&fm=jpg) |
+| Signature cut card | 9992816 | Alex Urezkov | [Pexels CDN image](https://images.pexels.com/photos/9992816/pexels-photo-9992816.jpeg?cs=srgb&dl=pexels-instasky-9992816.jpg&fm=jpg) |
+| Dimensional colour card | 29189919 | SIE7E | [Pexels CDN image](https://images.pexels.com/photos/29189919/pexels-photo-29189919.jpeg?cs=srgb&dl=pexels-sie7e-29189919.jpg&fm=jpg) |
+| Hair and scalp care card | 2504952 | Rene Terp | [Pexels CDN image](https://images.pexels.com/photos/2504952/pexels-photo-2504952.jpeg?cs=srgb&dl=pexels-reneterp-2504952.jpg&fm=jpg) |
+| Grooming card | 10024237 | Alex Urezkov | [Pexels CDN image](https://images.pexels.com/photos/10024237/pexels-photo-10024237.jpeg?cs=srgb&dl=pexels-instasky-10024237.jpg&fm=jpg) |
+
+License reference: [Pexels License](https://www.pexels.com/license/). Pexels permits free use under its license, subject to restrictions including misleading endorsement. A free-use label is not proof that separate model/property releases have been reviewed for this specific commercial presentation.
+
+The page displays a visible stock-image disclosure in the hero, service cards and studio panel. Replace these with owner-approved campaign photography and actual premises images before representing the site as a photographic record of Velvet's people, services or space. No paid asset or subscription has been acquired.
