@@ -44,6 +44,13 @@ decisions. It references, and does not replace, `docs/DESIGN_SYSTEM.md`,
 - Avoid: generic luxury templates, gold gradients, glassmorphism, floating
   elements, dashboard cards, stock-looking 3D figures, unrelated abstract 3D.
 
+## Phase 34 — Artists and lookbook presentation (16 December 2026)
+
+- Artists is presented as a directory of service disciplines until real staff names, biographies, qualifications and portrait permissions are confirmed. The three generic roles use distinct existing first-party artwork, not portraits.
+- Published Supabase-managed artist images are used only when their media status is approved-owned or approved-licensed. Otherwise the directory falls back to first-party artwork.
+- The Lookbook introduces the existing gallery as original visual studies and makes clear these are not client photographs or completed Velvet service results. Existing filters, accessible lightbox, keyboard behavior and touch navigation remain unchanged.
+- No public media asset, rights status, business fact, dependency or backend integration was added or changed. See docs/PHASE34_ARTISTS_LOOKBOOK.md.
+
 ## 3D decision (the key one)
 
 - The hero's secondary visual is a **procedurally generated WebGL sculpture** in

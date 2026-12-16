@@ -6,6 +6,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import InquiryComposer from "@/components/InquiryComposer";
 import WhatsAppInquiry from "@/components/WhatsAppInquiry";
 import { GalleryExplorer as GallerySection, ServiceExplorer } from "@/components/InteractiveSections";
+import ArtistDirectory from "@/components/ArtistDirectory";
 import InnerHero from "@/components/InnerHero";
 import { getJournalReadingTime, journalArticles } from "@/config/content";
 import { getSiteContent } from "@/lib/site-content";
@@ -119,7 +120,22 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
   if (slug === "gallery") {
     return (
       <main id="main" tabIndex={-1} className="inner-page">
-        <InnerHero eyebrow="Lookbook · Original artwork" image={media.gallery[0].image}>
+        <InnerHero
+          eyebrow="Lookbook · Original studio artwork"
+          image={media.gallery[0].image}
+          description="Explore a visual language of shape, texture and colour. These studies are conversation starters, not records of work performed at Velvet."
+          disclosure="Original project artwork · Not client photographs or completed salon results"
+          actions={
+            <>
+              <Link className="inner-hero-action" href="#lookbook">
+                Explore the lookbook <ArrowDown size={15} aria-hidden="true" />
+              </Link>
+              <Link className="inner-hero-action" href="/services">
+                Explore services <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </>
+          }
+        >
           Shape. Colour.<br /><em>Character.</em>
         </InnerHero>
         <GallerySection variant="page" items={site.gallery} />
@@ -130,41 +146,25 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
   if (slug === "artists") {
     return (
       <main id="main" tabIndex={-1} className="inner-page">
-        <InnerHero eyebrow="Our collective · Profiles in progress" image={media.artists[0].image}>
-          Artists with<br /><em>a point of view.</em>
+        <InnerHero
+          eyebrow="Artist disciplines · Velvet Salon and Spa"
+          image={media.services.signatureCut}
+          description="Explore the areas of craft represented in the Velvet service menu. Published artist names, portraits and biographies will appear only after the salon confirms them."
+          disclosure="Original project artwork · Not a staff portrait or a client result"
+          actions={
+            <>
+              <Link className="inner-hero-action" href="#artist-directory">
+                Explore the disciplines <ArrowDown size={15} aria-hidden="true" />
+              </Link>
+              <Link className="inner-hero-action" href="/services">
+                View the service menu <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </>
+          }
+        >
+          The people<br /><em>behind the craft.</em>
         </InnerHero>
-        <section className="inner-content artist-page">
-          <p className="content-lead">
-            Artist identities, biographies, qualifications and availability will be published after they are confirmed.
-          </p>
-          <p className="media-disclosure">
-            Current role labels and artwork are illustrative, not representations of confirmed Velvet Salon and Spa staff.
-          </p>
-          <div className="artist-directory">
-            {site.artists.map((artist) => (
-              <article key={artist.id}>
-                <div className="artist-image">
-                  <Image src={artist.image.src} alt={artist.image.alt} fill sizes="(max-width: 700px) 90vw, 33vw" />
-                  <span className="image-disclosure">Illustrative artwork</span>
-                </div>
-                <p>Profile in progress</p>
-                <h2>{artist.role}</h2>
-                <span>{artist.specialties}</span>
-                <p>Profile details are pending confirmation.</p>
-                <WhatsAppInquiry
-                  className="text-link dark-link"
-                  variant="text"
-                  label="Discuss your look"
-                  context={artist.role}
-                  message={whatsappMessages.lookbook}
-                  hideWhenUnconfigured
-                  fallbackHref="/contact"
-                  fallbackLabel="Contact the salon"
-                />
-              </article>
-            ))}
-          </div>
-        </section>
+        <ArtistDirectory artists={site.artists} />
       </main>
     );
   }
