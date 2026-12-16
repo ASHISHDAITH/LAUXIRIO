@@ -1715,6 +1715,21 @@ footer { background: var(--obsidian); color: var(--porcelain); }
    HAAR's MIT-licensed arch/editorial UI contract. Shared pages keep their
    existing design system; all rules below are scoped to .velvet-home.
    ────────────────────────────────────────────────────────────────────────── */
+.vh-line-mask {
+  display: block;
+  overflow: hidden;
+}
+.vh-line-inner {
+  display: block;
+  will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vh-line-inner {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
 .velvet-home {
   --vh-bg: #0a0a09;
   --vh-panel: #161513;
@@ -2474,6 +2489,21 @@ body:has(.velvet-home) footer .developer-credit { color: #d7c4a4; }
 /* --------------------------------------------------------------------------
    PHASE 31 — Editorial salon homepage. Inner routes keep their existing system.
    -------------------------------------------------------------------------- */
+.vh-line-mask {
+  display: block;
+  overflow: hidden;
+}
+.vh-line-inner {
+  display: block;
+  will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vh-line-inner {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
 .velvet-home {
   --vh-ink: #0a0908;
   --vh-panel: #14120f;
@@ -3459,4 +3489,166 @@ footer .footer-brand { color: var(--porcelain); }
   .service-explorer-page .service-row.service-menu-card,
   .service-explorer-page .service-image img { transition: none; }
   .service-explorer-page .service-row.service-menu-card:hover { transform: none; }
+}
+
+.vh-hero-strands {
+  position: absolute;
+  inset: 0 0 0 38%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.78;
+}
+.vh-hero-strands canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 760px) {
+  .vh-hero-strands {
+    inset: 0 0 32% 28%;
+    opacity: 0.48;
+  }
+}
+
+.vh-service-band {
+  display: block;
+  overflow: hidden;
+  padding: 20px 0;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+.vh-service-band-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: vhMarquee 36s linear infinite;
+  will-change: transform;
+}
+.vh-service-band:hover .vh-service-band-track {
+  animation-play-state: paused;
+}
+.vh-service-band-group {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3vw, 44px);
+  padding-right: clamp(22px, 3vw, 44px);
+  white-space: nowrap;
+}
+@keyframes vhMarquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vh-service-band {
+    mask-image: none;
+    -webkit-mask-image: none;
+    padding-inline: 20px;
+  }
+  .vh-service-band-track {
+    width: 100%;
+    justify-content: center;
+    animation: none;
+  }
+  .vh-service-band-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+  .vh-service-band-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+.vh-service-grid-wrap {
+  perspective: 1100px;
+}
+.vh-service-card {
+  transform: rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vh-service-card.is-tilting {
+  transition: transform 0.18s ease-out;
+}
+.vh-service-card-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  background: radial-gradient(
+    circle 260px at var(--sheen-x, 50%) var(--sheen-y, 50%),
+    rgba(244, 239, 231, 0.16),
+    transparent 70%
+  );
+}
+.vh-service-card.is-tilting .vh-service-card-sheen {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vh-service-card {
+    transform: none !important;
+    transition: none;
+  }
+  .vh-service-card-sheen {
+    display: none;
+  }
+}
+
+.vh-final {
+  position: relative;
+  overflow: hidden;
+}
+.vh-final > *:not(.vh-final-particles) {
+  position: relative;
+  z-index: 1;
+}
+.vh-final-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.vh-final-particles canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Inner pages editorial & image polish ────────────────────────────────── */
+.inner-hero .vh-final-particles {
+  z-index: 0;
+  opacity: 0.72;
+}
+.inner-hero-copy {
+  position: relative;
+  z-index: 2;
+}
+.artist-image img,
+.journal-featured-image img,
+.journal-card-image img,
+.studio-editorial-image img {
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+}
+.artist-card:hover .artist-image img,
+.journal-featured:hover .journal-featured-image img,
+.journal-card:hover .journal-card-image img,
+.studio-editorial:hover .studio-editorial-image img {
+  transform: scale(1.03);
+}
+@media (prefers-reduced-motion: reduce) {
+  .artist-image img,
+  .journal-featured-image img,
+  .journal-card-image img,
+  .studio-editorial-image img {
+    transition: none;
+  }
+  .artist-card:hover .artist-image img,
+  .journal-featured:hover .journal-featured-image img,
+  .journal-card:hover .journal-card-image img,
+  .studio-editorial:hover .studio-editorial-image img {
+    transform: none;
+  }
 }

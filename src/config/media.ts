@@ -115,7 +115,7 @@ function generatedConceptArtwork(
 ): MediaImage {
   return {
     id: `ai-concept-${slugify(artwork)}`,
-    src: `/media/campaign/${artwork}.webp`,
+    src: `/media/campaign/${artwork}.jpg`,
     alt,
     width,
     height,

@@ -52,3 +52,10 @@ Do not describe the Phase 30 AI concept imagery as the salon's actual interior, 
 ## Phase 31 homepage visual standard
 
 Read `docs/PHASE31_HOMEPAGE_REDESIGN.md` before homepage changes. Maintain the new full-height editorial hero, image-led service menu, secondary 3D craft section, real Seawoods address and WhatsApp-only enquiry path. Keep all Pexels images `licensed-review-pending` and visibly disclosed as stock imagery. Do not imply stock subjects are Velvet staff/clients, stock salon interiors are the actual premises, or photos document services performed by Velvet. Do not invent artist bios, reviews, prices, durations or booking confirmations.
+
+
+## UI & 3D Upgrade Rules
+
+- Keep routes, content, disclosures, colour tokens and fonts (`Cormorant Garamond` and `DM Sans`).
+- Never invent prices, hours, phone, email, staff or reviews.
+- Host on Cloudflare Workers (`wrangler.jsonc`); no Vercel.

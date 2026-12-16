@@ -2,6 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import HeroScene from "@/components/HeroScene";
+import HeroStrands from "@/components/HeroStrands";
+import ServiceGridMotion from "@/components/ServiceGridMotion";
+import CraftSectionMotion from "@/components/CraftSectionMotion";
+import StudioImageReveal from "@/components/StudioImageReveal";
+import VisitFaqPanel from "@/components/VisitFaqPanel";
+import FinalParticles from "@/components/FinalParticles";
 import WhatsAppInquiry from "@/components/WhatsAppInquiry";
 import { getSiteContent } from "@/lib/site-content";
 import { whatsappMessages } from "@/lib/whatsapp";
@@ -29,6 +35,8 @@ export default async function Home() {
             <div className="vh-hero-image-shade" aria-hidden="true" />
           </div>
         </div>
+
+        <HeroStrands />
 
         <div className="vh-hero-copy">
           <p className="vh-kicker">
@@ -84,11 +92,22 @@ export default async function Home() {
       </section>
 
       <section className="vh-service-band" aria-label="Salon service categories">
-        <span>Cut & styling</span><i />
-        <span>Colour</span><i />
-        <span>Texture & care</span><i />
-        <span>Grooming</span><i />
-        <span>Occasion</span>
+        <div className="vh-service-band-track">
+          <div className="vh-service-band-group">
+            <span>Cut & styling</span><i aria-hidden="true" />
+            <span>Colour</span><i aria-hidden="true" />
+            <span>Texture & care</span><i aria-hidden="true" />
+            <span>Grooming</span><i aria-hidden="true" />
+            <span>Occasion</span><i aria-hidden="true" />
+          </div>
+          <div className="vh-service-band-group" aria-hidden="true">
+            <span>Cut & styling</span><i />
+            <span>Colour</span><i />
+            <span>Texture & care</span><i />
+            <span>Grooming</span><i />
+            <span>Occasion</span><i />
+          </div>
+        </div>
       </section>
 
       <section className="vh-menu" id="vh-menu" aria-labelledby="vh-menu-title">
@@ -113,7 +132,8 @@ export default async function Home() {
           </div>
         </div>
 
-        <div className="vh-service-grid">
+        <ServiceGridMotion>
+          <div className="vh-service-grid">
           {featuredServices.map((service, index) => {
             const artwork = media.homepageServices[index] ?? media.hero.campaignPortrait;
             return (
@@ -128,6 +148,7 @@ export default async function Home() {
                   />
                   <span className="vh-service-card-index">{service.number}</span>
                   <span className="vh-service-card-concept">Stock editorial image</span>
+                  <span className="vh-service-card-sheen" aria-hidden="true" />
                   <div className="vh-service-card-shade" aria-hidden="true" />
                   <div className="vh-service-card-copy">
                     <p>{service.category}</p>
@@ -153,7 +174,8 @@ export default async function Home() {
               </article>
             );
           })}
-        </div>
+          </div>
+        </ServiceGridMotion>
 
         {additionalServices.length > 0 && (
           <div className="vh-secondary-services" aria-label="More salon services">
@@ -177,13 +199,14 @@ export default async function Home() {
         </p>
       </section>
 
-      <section className="vh-craft" aria-labelledby="vh-craft-title">
-        <div className="vh-craft-stage">
-          <div className="vh-craft-stage-rule" />
-          <div className="vh-craft-stage-label">
-            <span>Digital study / hair in motion</span>
-            <span>01 — 03</span>
-          </div>
+      <CraftSectionMotion>
+        <section className="vh-craft" aria-labelledby="vh-craft-title">
+          <div className="vh-craft-stage">
+            <div className="vh-craft-stage-rule" />
+            <div className="vh-craft-stage-label">
+              <span>Digital study / hair in motion</span>
+              <span data-craft-stage-index>01 — 03 · Straight</span>
+            </div>
           <HeroScene />
           <p className="vh-craft-stage-note">
             Original procedural 3D sculpture · generated geometry
@@ -209,10 +232,11 @@ export default async function Home() {
             stylist or a client result.
           </p>
         </div>
-      </section>
+        </section>
+      </CraftSectionMotion>
 
       <section className="vh-studio" aria-labelledby="vh-studio-title">
-        <div className="vh-studio-image">
+        <StudioImageReveal>
           <Image
             src={media.studio.campaignInterior.src}
             alt={media.studio.campaignInterior.alt}
@@ -223,7 +247,7 @@ export default async function Home() {
           <span className="vh-studio-image-note">
             AI-generated interior concept · not the actual Seawoods premises
           </span>
-        </div>
+        </StudioImageReveal>
         <div className="vh-studio-copy">
           <p className="vh-section-label">The experience / Seawoods</p>
           <h2 id="vh-studio-title">
@@ -267,7 +291,7 @@ export default async function Home() {
           </p>
         </div>
 
-        <div className="vh-visit-panel">
+        <VisitFaqPanel>
           <p className="vh-section-label">Before you visit</p>
           <details>
             <summary>Where is Velvet Salon and Spa?</summary>
@@ -291,10 +315,11 @@ export default async function Home() {
           <Link href="/contact" className="vh-inline-link vh-inline-link-light">
             Contact the studio <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
-        </div>
+        </VisitFaqPanel>
       </section>
 
       <section className="vh-final" id="enquire" aria-labelledby="vh-final-title">
+        <FinalParticles />
         <p className="vh-section-label">Your next look starts here</p>
         <h2 id="vh-final-title">
           Start with
