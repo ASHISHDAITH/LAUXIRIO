@@ -30,9 +30,20 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env & sensitive files (never commit credentials or keys)
 .env*
 !.env.example
+*.pem
+*.key
+*.secret
+*.bak
+.dev.vars*
+!.dev.vars.example
+
+# SQL & Markdown files
+*.sql
+*.md
+!README.md
 
 # vercel
 .vercel

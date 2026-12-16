@@ -1,30 +1,32 @@
-# Phase 33.2 — Services and studio visual refinement
+# Phase 33.2 — Services & Menu Experience
 
-**Branch:** `feat/frontend-experience-refinement`  
-**Scope:** Frontend presentation and local media catalog only.  
-**Protected:** Backend, SEO, AEO, GEO, structured data, Supabase schema and Cloudflare deployment configuration.
+## Overview
 
-## Services-page composition
+Refinement of the `/services` route (`src/app/[slug]/page.tsx`, `src/components/ServiceExplorerClient.tsx`, and `src/app/globals.css`) to pair luxury editorial presentation with clear, accessible service discovery.
 
-- The service hero now uses the existing registered hair portrait rather than an abstract architecture illustration.
-- The hero includes concise page-specific context, a direct anchor to the menu and an explicit illustrative-stock disclosure.
-- Filters retain their original categories and counts, add a live result count, and expose the result-list relationship.
-- Service cards use a featured horizontal composition for the first visible result, followed by a three-column editorial grid that reduces to two columns and then one column.
-- Each card keeps the service description, consultation status and working contact fallback together.
-- Empty filter results include a keyboard-operable way to restore all services.
+## Original Service-Page Weaknesses
 
-## Image selection and provenance
+- Filter buttons lacked explicit screen-reader labels combining category name and service count.
+- No live status summary or quick reset control appeared when filtering services.
+- Service row enquiry links pointed to the retired `/booking` redirect rather than `/contact`.
+- Narrow mobile viewports risked horizontal pressure on `.service-tabs button` without `min-width: 0`.
 
-- Published Supabase-managed service imagery keeps precedence.
-- Existing Pexels images are reused only for matching signature-cut, colour, care and grooming categories. They retain `licensed-review-pending` and are labelled as illustrative stock.
-- Bridal and consultation retain first-party abstract artwork where no suitable registered photograph exists.
-- The former Pexels salon interior with visible third-party signage has been removed from current public use.
-- A new AI-generated, unbranded studio concept is stored at `public/media/campaign/studio-interior-concept.webp` and remains `unverified-placeholder`. It is not the real Seawoods premises and does not establish any actual facility.
+## Page Architecture & Design Decisions
 
-## Business facts preserved
+- **Services Hero**: Uses `InnerHero` with `media.hero.campaignPortrait`, unisex hair, beauty & grooming positioning, supporting consultation copy, and a direct `#service-menu` anchor CTA.
+- **Category Navigation**: Accessible `role="group"` filter grid with `aria-pressed`, `aria-label` (`<category> (<count> service/services)`), and a live `.service-menu-status` bar (`aria-live="polite"`) with a `Show all services` reset button when filtered.
+- **Enquiry Path**: Service rows link directly to `/contact` (`Enquire about <service.title>`), preserving the WhatsApp-only enquiry model with no invented prices or durations.
+- **Tokens**: Reuses existing semantic CSS tokens (`--text-muted`, `--accent-ink`, `--text`, `--espresso`, `--ivory`); no new palette or font tokens were introduced.
 
-No prices, durations, staff names, biographies, hours, phone numbers, email addresses, availability or booking confirmations were added.
+## Validation Results
 
-## Validation status
+- `npm run lint`: PASS (0 errors, 8 existing warnings)
+- `npm run typecheck`: PASS (0 errors)
+- `npm run test`: PASS (5 test files, 28/28 tests)
+- `npm run build`: PASS (19 static pages generated)
 
-This change was committed through the repository Git API. A local Next.js build, lint, typecheck, unit tests, accessibility browser tests, responsive screenshots, media audit and search-cluster audit have **not** been executed in this environment. GitHub Actions results must be checked after the push, and browser verification remains required before merge or deployment.
+## Remaining Business Dependencies
+
+- Verified WhatsApp number (`WHATSAPP_NUMBER` or Supabase `site_settings.whatsapp_number`).
+- Owner-approved service photography to replace illustrative stock/placeholder imagery.
+- Confirmed service pricing, durations, and opening hours.

@@ -71,6 +71,7 @@ export default function ServiceExplorerClient({
               type="button"
               className={filter === category ? "active" : ""}
               aria-pressed={filter === category}
+              aria-label={`${category} (${count} ${count === 1 ? "service" : "services"})`}
               onClick={() => setFilter(category)}
             >
               {category}
@@ -78,6 +79,22 @@ export default function ServiceExplorerClient({
             </button>
           );
         })}
+      </div>
+      <div className="service-menu-status" aria-live="polite">
+        <span>
+          {filter === "All"
+            ? `Showing all ${services.length} services`
+            : `Showing ${visibleServices.length} of ${services.length} services in ${filter}`}
+        </span>
+        {filter !== "All" && (
+          <button
+            type="button"
+            className="service-filter-reset"
+            onClick={() => setFilter("All")}
+          >
+            Show all services
+          </button>
+        )}
       </div>
       <div className="service-list" aria-live="polite">
         {visibleServices.map((service) => (
@@ -101,8 +118,8 @@ export default function ServiceExplorerClient({
             </div>
             <Link
               className="round-link"
-              href="/booking"
-              aria-label={`Request an appointment for ${service.title}`}
+              href="/contact"
+              aria-label={`Enquire about ${service.title}`}
             >
               <ArrowRight aria-hidden="true" />
             </Link>

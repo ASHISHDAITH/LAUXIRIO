@@ -1,38 +1,31 @@
 # Media audit report
 
-> **Phase 31 update (2026-12-14):** this report must be regenerated after the homepage visual refresh. Six Pexels CDN photographs are now used as homepage stock placeholders and are registered as `licensed-review-pending` in `src/config/media.ts`. Pexels free-use terms do not establish that separate model/property releases or endorsement implications have been reviewed for this specific commercial presentation. The hero, service cards and studio panel visibly disclose that the images are stock and not Velvet people, work or premises. Production media status remains **NOT READY** pending owner-approved assets or documented release review. Run `npm run audit:media` to create the current report.
+Generated: 2026-12-16T16:55:56.304Z
 
-# Media audit report
-
-> **Historical report notice (Phase 30, 2026-12-14):** this generated report predates the two homepage campaign concepts added under `public/media/campaign/`. They are recorded as `unverified-placeholder` in `src/config/media.ts`. The previous `Production media status: READY` result is no longer current for this branch. Re-run `npm run audit:media` to produce the current count; the two concept assets intentionally keep production media status NOT READY pending owner-approved photography or owner approval.
-
-
-Generated: 2026-12-14T00:11:16.360Z
-
-**Production media status: READY**
+**Production media status: NOT READY**
 
 This audit checks recorded source/license URLs and local files; it does not determine legal rights. Platform-license records and model/property rights review are reported separately.
 
 ## Summary
 
-- Media entries inspected: 22
+- Media entries inspected: 28
 - Approved assets: 22
-- Assets with source and platform-license URLs recorded: 22
-- Assets pending model/property or other third-party rights review: 0
+- Assets with source and platform-license URLs recorded: 27
+- Assets pending model/property or other third-party rights review: 5
 - Assets missing third-party rights evidence: 0
-- Unverified placeholders: 0
+- Unverified placeholders: 1
 - Missing creator: 0
 - Missing source page: 0
-- Missing license record: 0
+- Missing license record: 1
 - Missing acquisition date: 0
 - Missing alt descriptions: 0
-- Missing width values: 0
-- Missing height values: 0
+- Missing width values: 5
+- Missing height values: 5
 - Missing intended placements: 0
 - Broken or empty local image files: 0
 - Repeated image source files: 7
 - Hero video: Not configured; still-image poster only.
-- Structural audit errors: 0
+- Structural audit errors: 15
 
 ## Configured image entries
 
@@ -40,6 +33,7 @@ This audit checks recorded source/license URLs and local files; it does not dete
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | original-hero-poster-homepage-hero-poster | approved-owned | /media/original/hero-poster.svg | 2400 x 1600 | Present | Velvet Salon and Spa | https://github.com/ASHISHDAITH/LAUXIRIO/blob/main/public/media/original/hero-poster.svg | https://github.com/ASHISHDAITH/LAUXIRIO/blob/main/ASSET_REGISTER.md | Recorded | Approved in record | 2026-12-13 | Homepage hero poster |
 | original-hero-inset-homepage-secondary-editorial-image | approved-owned | /media/original/hero-inset.svg | 1100 x 1400 | Present | Velvet Salon and Spa | https://github.com/ASHISHDAITH/LAUXIRIO/blob/main/public/media/original/hero-inset.svg | https://github.com/ASHISHDAITH/LAUXIRIO/blob/main/ASSET_REGISTER.md | Recorded | Approved in record | 2026-12-13 | Homepage secondary editorial image |
+| pexels-hero-portrait-29991415 | licensed-review-pending | https://images.pexels.com/photos/29991415/pexels-photo-29991415.jpeg?cs=srgb&dl=pexels-toni-29991415.jpg&fm=jpg | Missing x Missing | Present | Toni (Pexels contributor) | https://images.pexels.com/photos/29991415/pexels-photo-29991415.jpeg?cs=srgb&dl=pexels-toni-29991415.jpg&fm=jpg | https://www.pexels.com/license/ | Recorded | Pending | 2026-12-14 | Homepage hero portrait; illustrative stock only |
 | original-service-detail-homepage-philosophy-section | approved-owned | /media/original/service-detail.svg | 1400 x 1100 | Present | Velvet Salon and Spa | https://github.com/ASHISHDAITH/LAUXIRIO/blob/main/public/media/original/service-detail.svg | https://github.com/ASHISHDAITH/LAUXIRIO/blob/main/ASSET_REGISTER.md | Recorded | Approved in record | 2026-12-13 | Homepage philosophy section |
 | original-gallery-editorial-service-menu-signature-cut | approved-owned | /media/original/gallery-editorial.svg | 1000 x 1250 | Present | Velvet Salon and Spa | https://github.com/ASHISHDAITH/LAUXIRIO/blob/main/public/media/original/gallery-editorial.svg | https://github.com/ASHISHDAITH/LAUXIRIO/blob/main/ASSET_REGISTER.md | Recorded | Approved in record | 2026-12-13 | Service menu: signature cut |
 | original-gallery-colour-service-menu-dimensional-colour | approved-owned | /media/original/gallery-colour.svg | 1000 x 1250 | Present | Velvet Salon and Spa | https://github.com/ASHISHDAITH/LAUXIRIO/blob/main/public/media/original/gallery-colour.svg | https://github.com/ASHISHDAITH/LAUXIRIO/blob/main/ASSET_REGISTER.md | Recorded | Approved in record | 2026-12-13 | Service menu: dimensional colour |
@@ -60,14 +54,29 @@ This audit checks recorded source/license URLs and local files; it does not dete
 | original-artist-profile-artists-beauty-and-grooming-placeholder | approved-owned | /media/original/artist-profile.svg | 900 x 1200 | Present | Velvet Salon and Spa | https://github.com/ASHISHDAITH/LAUXIRIO/blob/main/public/media/original/artist-profile.svg | https://github.com/ASHISHDAITH/LAUXIRIO/blob/main/ASSET_REGISTER.md | Recorded | Approved in record | 2026-12-13 | Artists: beauty and grooming placeholder |
 | original-studio-interior-studio-interior-concept | approved-owned | /media/original/studio-interior.svg | 1600 x 1100 | Present | Velvet Salon and Spa | https://github.com/ASHISHDAITH/LAUXIRIO/blob/main/public/media/original/studio-interior.svg | https://github.com/ASHISHDAITH/LAUXIRIO/blob/main/ASSET_REGISTER.md | Recorded | Approved in record | 2026-12-13 | Studio: interior concept |
 | original-studio-detail-studio-detail-concept | approved-owned | /media/original/studio-detail.svg | 1200 x 1400 | Present | Velvet Salon and Spa | https://github.com/ASHISHDAITH/LAUXIRIO/blob/main/public/media/original/studio-detail.svg | https://github.com/ASHISHDAITH/LAUXIRIO/blob/main/ASSET_REGISTER.md | Recorded | Approved in record | 2026-12-13 | Studio: detail concept |
+| ai-concept-studio-interior-concept | unverified-placeholder | /media/campaign/studio-interior-concept.webp | 768 x 512 | Present | OpenAI ImageGen | https://github.com/ASHISHDAITH/LAUXIRIO/blob/feat/frontend-experience-refinement/public/media/campaign/studio-interior-concept.webp | Missing | Recorded | Not reviewed | 2026-12-16 | Homepage studio atmosphere concept; replace with owner-approved premises photography |
+| pexels-signature-cut-9992816 | licensed-review-pending | https://images.pexels.com/photos/9992816/pexels-photo-9992816.jpeg?cs=srgb&dl=pexels-instasky-9992816.jpg&fm=jpg | Missing x Missing | Present | Alex Urezkov (Pexels contributor) | https://www.pexels.com/photo/a-man-having-a-haircut-9992816/ | https://www.pexels.com/license/ | Recorded | Pending | 2026-12-14 | Homepage service card: signature cut; illustrative stock only; Services menu: signature cut; illustrative stock only |
+| pexels-dimensional-colour-29189919 | licensed-review-pending | https://images.pexels.com/photos/29189919/pexels-photo-29189919.jpeg?cs=srgb&dl=pexels-sie7e-29189919.jpg&fm=jpg | Missing x Missing | Present | SIE7E (Pexels contributor) | https://www.pexels.com/photo/professional-hair-styling-session-in-salon-29189919/ | https://www.pexels.com/license/ | Recorded | Pending | 2026-12-14 | Homepage service card: dimensional colour; illustrative stock only; Services menu: dimensional colour; illustrative stock only |
+| pexels-hair-care-2504952 | licensed-review-pending | https://images.pexels.com/photos/2504952/pexels-photo-2504952.jpeg?cs=srgb&dl=pexels-reneterp-2504952.jpg&fm=jpg | Missing x Missing | Present | Rene Terp (Pexels contributor) | https://www.pexels.com/photo/woman-styling-hair-of-customer-2504952/ | https://www.pexels.com/license/ | Recorded | Pending | 2026-12-14 | Homepage service card: hair and scalp care; illustrative stock only; Services menu: hair and scalp care; illustrative stock only |
+| pexels-grooming-10024237 | licensed-review-pending | https://images.pexels.com/photos/10024237/pexels-photo-10024237.jpeg?cs=srgb&dl=pexels-instasky-10024237.jpg&fm=jpg | Missing x Missing | Present | Alex Urezkov (Pexels contributor) | https://www.pexels.com/photo/a-barber-drying-the-hair-of-a-customer-using-blow-dryer-10024237/ | https://www.pexels.com/license/ | Recorded | Pending | 2026-12-14 | Homepage service card: grooming; illustrative stock only; Services menu: grooming; illustrative stock only |
 
 ## Pending rights-review records
 
-None.
+The platform-license and source URLs are recorded; separate model/property releases and other third-party permissions have not been verified. These assets are not approved for final production use.
+
+| Asset ID | Platform license URL | Missing third-party evidence | Placement |
+|---|---|---|---|
+| pexels-hero-portrait-29991415 | https://www.pexels.com/license/ | No separate model/property release or third-party permission record is documented | Homepage hero portrait; illustrative stock only |
+| pexels-signature-cut-9992816 | https://www.pexels.com/license/ | No separate model/property release or third-party permission record is documented | Homepage service card: signature cut; illustrative stock only; Services menu: signature cut; illustrative stock only |
+| pexels-dimensional-colour-29189919 | https://www.pexels.com/license/ | No separate model/property release or third-party permission record is documented | Homepage service card: dimensional colour; illustrative stock only; Services menu: dimensional colour; illustrative stock only |
+| pexels-hair-care-2504952 | https://www.pexels.com/license/ | No separate model/property release or third-party permission record is documented | Homepage service card: hair and scalp care; illustrative stock only; Services menu: hair and scalp care; illustrative stock only |
+| pexels-grooming-10024237 | https://www.pexels.com/license/ | No separate model/property release or third-party permission record is documented | Homepage service card: grooming; illustrative stock only; Services menu: grooming; illustrative stock only |
 
 ## Unverified asset records
 
-None.
+| Asset ID | Current reference | Required metadata | Intended placement |
+|---|---|---|---|
+| ai-concept-studio-interior-concept | /media/campaign/studio-interior-concept.webp | license record | Homepage studio atmosphere concept; replace with owner-approved premises photography |
 
 ## Repeated image source files
 
@@ -85,6 +94,31 @@ None.
 - No video file is configured; the existing still-image fallback remains active.
 
 ## Findings
+
+### Errors
+
+- pexels-hero-portrait-29991415: valid image width is missing.
+- pexels-hero-portrait-29991415: valid image height is missing.
+- pexels-hero-portrait-29991415: licensed or approved media must use a local /media/ path.
+- pexels-signature-cut-9992816: valid image width is missing.
+- pexels-signature-cut-9992816: valid image height is missing.
+- pexels-signature-cut-9992816: licensed or approved media must use a local /media/ path.
+- pexels-dimensional-colour-29189919: valid image width is missing.
+- pexels-dimensional-colour-29189919: valid image height is missing.
+- pexels-dimensional-colour-29189919: licensed or approved media must use a local /media/ path.
+- pexels-hair-care-2504952: valid image width is missing.
+- pexels-hair-care-2504952: valid image height is missing.
+- pexels-hair-care-2504952: licensed or approved media must use a local /media/ path.
+- pexels-grooming-10024237: valid image width is missing.
+- pexels-grooming-10024237: valid image height is missing.
+- pexels-grooming-10024237: licensed or approved media must use a local /media/ path.
+
+### Production blockers
+
+- 5 licensed entries await separate model/property and third-party rights review.
+- 0 local licensed or approved entries have no documented third-party rights evidence.
+- 1 placeholder entries have not been approved.
+- 1 placeholder entries lack one or more creator, source-page, platform-license or acquisition-date fields.
 
 ### Warnings
 

@@ -540,6 +540,7 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
   border-left: 1px solid var(--line);
 }
 .service-tabs button {
+  min-width: 0;
   min-height: 66px;
   border: 0;
   border-right: 1px solid var(--line);
@@ -565,6 +566,31 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
   background: var(--espresso);
   color: var(--ivory);
   border-color: var(--espresso);
+}
+.service-menu-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding: 10px 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.service-filter-reset {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.service-filter-reset:hover {
+  color: var(--text);
 }
 .service-list { border-top: 1px solid var(--line); }
 .service-row {
