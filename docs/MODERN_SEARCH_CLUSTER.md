@@ -64,7 +64,9 @@ The master orchestrator is `.github/skills/modern-search-cluster/SKILL.md`. Copi
 - `npm run seo:audit` and `npm run seo:check` inspect the built, server-rendered website and existing SEO contract.
 - `npm run search:cluster` and `npm run search:cluster:strict` create an evidence-labelled 31-item repository assessment.
 - GitHub Actions also runs mobile Lighthouse CI on the homepage, services, contact and booking routes. Two lab runs per route are stored as workflow artifacts; warning-level assertions provide an initial baseline, not a production performance guarantee.
-- GitHub Actions runs lint, build, the rendered SEO audits and the cluster report on pull requests, pushes to `main`, weekly schedule and manual dispatch. The report is uploaded as a workflow artifact; CI does not commit generated output to `main`.
+- `.github/workflows/seo-check.yml` continues to run code/build/SEO checks on relevant pull requests, pushes to `main`, weekly schedule and manual dispatch.
+- `.github/workflows/search-visibility-daily.yml` runs a read-only public GEO/AEO/SEO crawl daily against the Cloudflare Worker, preserves audit history in Actions cache, and uploads evidence for 90 days. It uses no provider API keys and does not change production.
+- `public/llms.txt` is a curated context/navigation file based only on owner-confirmed business facts. It is optional and does not provide a Google ranking shortcut.
 
 ## Status meanings
 
@@ -80,7 +82,7 @@ Do not count PARTIAL, OWNER ACTION or NOT MEASURED as a PASS. Any optional inter
 ## Important facts and limits
 
 - Business identity/address are centralized in `src/config/business.ts`. The Maps link is an address-search URL, not a confirmed business-place pin.
-- Production origin is not configured. The loopback origin used in CI is only a test origin.
+- Current public Worker origin for live crawling: `https://velvet-salon-spa.noa660219.workers.dev`. Whether build-time `NEXT_PUBLIC_SITE_URL` has populated live canonical/social/sitemap URLs is checked from production output; do not infer that it is configured merely because the Worker responds.
 - Lighthouse CI uses a local production build and mobile simulation. Its lab reports do not replace field Core Web Vitals/CrUX, especially real-user INP.
 - Journal pieces are draft previews and stay noindex/out of the sitemap until owner approval and actual publication.
 - No Google Business Profile, Search Console, Bing Webmaster Tools or analytics account has been connected.

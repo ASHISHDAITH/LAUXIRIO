@@ -4,7 +4,7 @@
 
 - Production hosting is Cloudflare Workers via OpenNext. Use `wrangler.jsonc` and the `preview`, `deploy` and `upload` scripts in `package.json`; do not add Vercel build settings, Vercel deployment workflows or Vercel project files.
 - The owner has deleted the Vercel project. Keep Cloudflare as the deployment target. The GitHub Vercel App connection is managed in GitHub account/repository integrations, not by source-code changes; do not claim it is disconnected unless GitHub confirms it.
-- The production Worker hostname is not documented in this repository. Never guess a `workers.dev` URL or set `NEXT_PUBLIC_SITE_URL` until the owner-confirmed production URL is available.
+- The owner-confirmed public Worker URL for live monitoring is `https://velvet-salon-spa.noa660219.workers.dev`. Use it for read-only SEO/AEO/GEO crawls. This is the current `workers.dev` hostname, not a custom domain. Do not assume absolute canonicals, social URLs or sitemap entries are correct until they are observed in live HTML and sitemap output; those depend on the build-time `NEXT_PUBLIC_SITE_URL`.
 - References to Vercel in installed third-party skill metadata or historical reports are source attribution/history; do not remove or rewrite them as if they were active hosting configuration.
 
 - Keep the existing Next.js App Router, React, TypeScript, Tailwind CSS and server/client boundaries. Read the installed Next.js documentation in `node_modules/next/dist/docs/` before framework changes.
@@ -52,7 +52,7 @@
 - Run `npm run search:cluster` to generate the internal status report; `npm run search:cluster:strict` fails on concrete technical FAIL states.
 - Do not mark external citations, rankings, reviews, backlinks, Google Business Profile or Search Console results PASS without evidence.
 - Never automatically run `ai-visibility-tracking/scripts/test_prompts.py`; it can call paid provider APIs if keys are present. Keep it out of CI and obtain explicit cost approval before any use.
-- Do not run external crawler/URL-probing scripts automatically. Local source checks are the default.
+- Do not run ad hoc external crawler/URL-probing scripts automatically. The only scheduled public crawl is the documented, read-only `.github/workflows/search-visibility-daily.yml` using the pinned GEO CLI. On-demand crawls require an explicit user request.
 - Preserve the confirmed business facts, the WhatsApp inquiry channel, 3D concept disclosures, media rights states and “Made with care by AESTHENIXtech” footer.
 
 - Keep the root `aeo-foundation.md` current whenever verified business facts, offering, audience hypotheses, positioning, prompt evidence or technical context changes. Reference `docs/BRAND_ENTITY_FACTS.md` and `src/config/business.ts`; never invent missing brand details.
@@ -165,3 +165,13 @@
 - **Accessibility:** automated axe WCAG 2.2 AA PASS (17/17); manual screen-reader acceptance **NOT PERFORMED** — not claimed. **Field metrics** remain **NOT MEASURED** (retention OPEN). `production/PHASE24_SCREEN_READER_SIGNOFF.md`, `PHASE24_ACCESSIBILITY_RELEASE_STATUS.md`, `PHASE24_FIELD_METRICS_ACTIVATION.md`.
 - **Hosting:** recommendation only (self-managed small VPS running `docker-compose.staging.yml` is the low-cost fit); **no account, plan or domain was purchased or created**. Private staging is prepared and loopback-only, **not deployed**. A deployment requires a **separate explicit owner instruction containing `AUTHORIZE PRIVATE STAGING`** naming the target. Consolidated owner actions: `production/PHASE24_OWNER_ACTION_REGISTER.md`.
 - Constraint honoured: **no stage, commit, push, merge, rebase or deploy**; no secret printed, requested or uploaded.
+
+
+## Daily AEO/GEO/SEO monitoring
+
+- The daily live audit is `.github/workflows/search-visibility-daily.yml`. It installs the pinned MIT `seomator-geo-audit==1.2.1` CLI, crawls the owner-confirmed Cloudflare Worker URL at a maximum of one request per second, checks live `robots.txt`, page citability, structured data and `llms.txt`, and uploads JSON/Markdown evidence.
+- Use `.agents/skills/geo-search-audit/SKILL.md` and `.agents/agents/daily-search-visibility-auditor.md` to interpret the report. The upstream source/commit is documented in `.github/skills/geo-search-audit/UPSTREAM.md`.
+- Daily monitoring is read-only. It must not deploy, change robots.txt, rewrite pages, publish journal drafts, add external profiles, or trigger any paid AI/search API.
+- Never run the upstream `--assistants` feature or `ai-visibility-tracking/scripts/test_prompts.py` in scheduled CI. Actual AI answers/citations require separate dated observations and must not be inferred from crawler scores.
+- Keep training-crawler policy distinct from search-crawler access. Do not unblock training bots merely to increase an audit score.
+- `public/llms.txt` is a concise, curated context/navigation file. It is optional and is not a Google ranking requirement; keep it aligned with verified facts only.

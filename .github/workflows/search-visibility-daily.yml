@@ -1,0 +1,104 @@
+name: Daily AEO GEO SEO live audit
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/search-visibility-daily.yml"
+      - "scripts/summarize-geo-audit.mjs"
+      - "public/llms.txt"
+      - "src/app/robots.ts"
+      - "src/app/sitemap.ts"
+      - "src/config/business.ts"
+      - "src/config/content.ts"
+      - "src/config/seo.ts"
+      - "src/lib/seo.ts"
+  schedule:
+    # 07:47 India Standard Time (02:17 UTC).
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-search-visibility
+  cancel-in-progress: false
+
+env:
+  SITE_URL: https://velvet-salon-spa.noa660219.workers.dev
+  GEO_HOME: ${{ github.workspace }}/.geo-history
+
+jobs:
+  live-audit:
+    name: Crawl the public Cloudflare site
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js for report generation
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Restore GEO audit history
+        uses: actions/cache/restore@v4
+        with:
+          path: .geo-history
+          key: geo-history-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            geo-history-v1-${{ runner.os }}-
+
+      - name: Install pinned GEO audit CLI
+        run: |
+          uv tool install seomator-geo-audit==1.2.1
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.local/bin:$PATH"
+          geo --version
+          geo doctor
+
+      - name: Audit live SEO, AEO and GEO readiness
+        id: geo-audit
+        run: |
+          mkdir -p reports/search-visibility
+          geo audit "$SITE_URL" \
+            --max-pages 30 \
+            --rate 1 \
+            --concurrency 2 \
+            --json \
+            --out reports/search-visibility/geo-audit.json
+          geo llmstxt "$SITE_URL" \
+            --json \
+            --out reports/search-visibility/llms-txt.json
+          geo validate "$SITE_URL" \
+            --json \
+            --out reports/search-visibility/schema-validation.json
+
+      - name: Build readable daily report
+        if: always()
+        run: |
+          node scripts/summarize-geo-audit.mjs \
+            reports/search-visibility/geo-audit.json \
+            reports/search-visibility/DAILY-REPORT.md
+
+      - name: Upload daily evidence
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: daily-search-visibility-${{ github.run_number }}
+          path: reports/search-visibility/
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Save GEO audit history for the next daily run
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .geo-history
+          key: geo-history-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
