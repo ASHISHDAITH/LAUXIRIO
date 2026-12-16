@@ -102,6 +102,36 @@ function pexelsArtwork(
   };
 }
 
+/**
+ * Registers an AI-generated visual concept. It is a replaceable art-direction
+ * reference, not documentary photography of the salon or its premises.
+ */
+function generatedConceptArtwork(
+  artwork: string,
+  width: number,
+  height: number,
+  alt: string,
+  intendedPlacement: string[],
+): MediaImage {
+  return {
+    id: `ai-concept-${slugify(artwork)}`,
+    src: `/media/campaign/${artwork}.webp`,
+    alt,
+    width,
+    height,
+    creator: "OpenAI ImageGen",
+    sourceUrl: `${REPOSITORY}/blob/feat/frontend-experience-refinement/public/media/campaign/${artwork}.webp`,
+    licenseUrl: null,
+    thirdPartyRightsEvidence: [
+      "Generated specifically for this project; no competitor photograph or third-party image was used as a visual reference.",
+      "AI-generated concept only; it does not depict the actual Velvet Salon and Spa premises.",
+    ],
+    acquisitionDate: "2026-12-16",
+    intendedPlacement,
+    status: "unverified-placeholder",
+  };
+}
+
 export const media = {
   hero: {
     poster: originalArtwork(
@@ -339,13 +369,12 @@ export const media = {
       "Abstract material-study artwork of soft bronze, antique gold and warm muted bands with fine diagonal hatching.",
       ["Studio: detail concept"],
     ),
-    campaignInterior: pexelsArtwork(
-      "studio-interior-31323301",
-      "https://images.pexels.com/photos/31323301/pexels-photo-31323301.png?cs=srgb&dl=pexels-hvfilmz-31323301.jpg&fm=jpg",
-      "Harsh Vardhan (Pexels contributor)",
-      "https://www.pexels.com/photo/elegant-hair-salon-interior-31323301/",
-      "Green and gold salon interior with mirrors and styling chairs. Pexels stock image; not the actual Velvet Salon and Spa premises.",
-      ["Homepage studio atmosphere; illustrative stock only"],
+    campaignInterior: generatedConceptArtwork(
+      "studio-interior-concept",
+      768,
+      512,
+      "AI-generated concept of an unbranded contemporary luxury salon interior; not the actual Velvet Salon and Spa premises.",
+      ["Homepage studio atmosphere concept; replace with owner-approved premises photography"],
     ),
   },
   homepageServices: [
@@ -355,7 +384,7 @@ export const media = {
       "Alex Urezkov (Pexels contributor)",
       "https://www.pexels.com/photo/a-man-having-a-haircut-9992816/",
       "Close-up of a barber cutting a man's hair with scissors and comb. Pexels stock image; not a Velvet client or completed service result.",
-      ["Homepage service card: signature cut; illustrative stock only"],
+      ["Homepage service card: signature cut; illustrative stock only", "Services menu: signature cut; illustrative stock only"],
     ),
     pexelsArtwork(
       "dimensional-colour-29189919",
@@ -363,7 +392,7 @@ export const media = {
       "SIE7E (Pexels contributor)",
       "https://www.pexels.com/photo/professional-hair-styling-session-in-salon-29189919/",
       "Professional applying hair colour during a salon styling session. Pexels stock image; not a Velvet client or completed service result.",
-      ["Homepage service card: dimensional colour; illustrative stock only"],
+      ["Homepage service card: dimensional colour; illustrative stock only", "Services menu: dimensional colour; illustrative stock only"],
     ),
     pexelsArtwork(
       "hair-care-2504952",
@@ -371,7 +400,7 @@ export const media = {
       "Rene Terp (Pexels contributor)",
       "https://www.pexels.com/photo/woman-styling-hair-of-customer-2504952/",
       "Stylist arranging a customer's hair during a finishing session. Pexels stock image; not a Velvet client or completed service result.",
-      ["Homepage service card: hair and scalp care; illustrative stock only"],
+      ["Homepage service card: hair and scalp care; illustrative stock only", "Services menu: hair and scalp care; illustrative stock only"],
     ),
     pexelsArtwork(
       "grooming-10024237",
@@ -379,7 +408,7 @@ export const media = {
       "Alex Urezkov (Pexels contributor)",
       "https://www.pexels.com/photo/a-barber-drying-the-hair-of-a-customer-using-blow-dryer-10024237/",
       "Barber finishing a customer's hair in a barbershop. Pexels stock image; not a Velvet client or completed service result.",
-      ["Homepage service card: grooming; illustrative stock only"],
+      ["Homepage service card: grooming; illustrative stock only", "Services menu: grooming; illustrative stock only"],
     ),
   ],
 } as const;

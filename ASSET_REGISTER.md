@@ -12,7 +12,7 @@ The dark-luxury homepage branch adds two locally stored AI-generated concept ass
 These are temporary editorial concepts only. They do not depict a verified Velvet Salon and Spa employee, client, completed service result or actual premises. Visible captions remain in the homepage. Both records are intentionally marked `unverified-placeholder` in `src/config/media.ts`; do not change them to an approved status without owner review and the applicable evidence. The next `npm run audit:media` run will report two unverified placeholders and the media release will remain NOT READY until the owner supplies or approves replacement assets.
 
 
-## Current status (2026-12-13)
+## Historical baseline (2026-12-13; superseded by later phase records)
 
 All 22 public media placements are served from original, project-owned SVG artwork created inside this repository. The catalog uses **14 unique SVG files** under `public/media/original/` across those 22 placements. No third-party images remain in public usage. The 14 Pexels stock references and eight Unsplash placeholder references that previously populated the catalog have been removed from public placements and are retained below for audit history only.
 
@@ -179,3 +179,20 @@ The homepage now uses six Pexels CDN photographs as **temporary editorial stock 
 License reference: [Pexels License](https://www.pexels.com/license/). Pexels permits free use under its license, subject to restrictions including misleading endorsement. A free-use label is not proof that separate model/property releases have been reviewed for this specific commercial presentation.
 
 The page displays a visible stock-image disclosure in the hero, service cards and studio panel. Replace these with owner-approved campaign photography and actual premises images before representing the site as a photographic record of Velvet's people, services or space. No paid asset or subscription has been acquired.
+
+
+## Phase 33.2 — service-menu image reuse and studio concept (2026-12-16)
+
+The Services page now reuses four already-registered Pexels references for matching service categories: signature cutting, dimensional colour, hair/scalp care and grooming. Their existing `licensed-review-pending` status is unchanged. They remain illustrative stock photographs and must not be presented as Velvet staff, clients, completed work or endorsements. Their original creator, source page, platform license reference and release caveat remain recorded in `src/config/media.ts`.
+
+The former homepage studio atmosphere image (Pexels photo `31323301`) has been removed from current public usage because its visible third-party salon identity could create a misleading association. It is retained in the Phase 31 historical record above only.
+
+A new concept image is registered:
+
+| File | Use | Provenance | Status |
+|---|---|---|---|
+| `public/media/campaign/studio-interior-concept.webp` | Homepage studio atmosphere panel | AI-generated specifically for Velvet's visual direction on 2026-12-16; no competitor image was used as a reference | `unverified-placeholder` |
+
+This concept is an unbranded visual reference only. It does not depict the actual Seawoods premises, verified facilities, staff or clients. It must be replaced with owner-approved premises photography before the website presents an actual record of the salon interior.
+
+The service menu continues to prefer owner-managed published Supabase service images when present. Otherwise it uses the existing registered illustrative photographs for matching cut, colour, care and grooming services, and retains original project artwork for categories without a suitable photograph. The visible media disclosure explains those distinctions.
