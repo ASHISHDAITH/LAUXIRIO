@@ -45,6 +45,8 @@ jobs:
       - name: Install pinned GEO audit CLI
         run: |
           uv tool install seomator-geo-audit==1.2.1
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.local/bin:$PATH"
           geo --version
           geo doctor
 

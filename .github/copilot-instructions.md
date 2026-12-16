@@ -52,7 +52,7 @@
 - Run `npm run search:cluster` to generate the internal status report; `npm run search:cluster:strict` fails on concrete technical FAIL states.
 - Do not mark external citations, rankings, reviews, backlinks, Google Business Profile or Search Console results PASS without evidence.
 - Never automatically run `ai-visibility-tracking/scripts/test_prompts.py`; it can call paid provider APIs if keys are present. Keep it out of CI and obtain explicit cost approval before any use.
-- Do not run external crawler/URL-probing scripts automatically. Local source checks are the default.
+- Do not run ad hoc external crawler/URL-probing scripts automatically. The only scheduled public crawl is the documented, read-only `.github/workflows/search-visibility-daily.yml` using the pinned GEO CLI. On-demand crawls require an explicit user request.
 - Preserve the confirmed business facts, the WhatsApp inquiry channel, 3D concept disclosures, media rights states and “Made with care by AESTHENIXtech” footer.
 
 - Keep the root `aeo-foundation.md` current whenever verified business facts, offering, audience hypotheses, positioning, prompt evidence or technical context changes. Reference `docs/BRAND_ENTITY_FACTS.md` and `src/config/business.ts`; never invent missing brand details.

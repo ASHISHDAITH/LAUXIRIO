@@ -38,7 +38,6 @@ const categories = scores.categories ?? {};
 const crawl = audit.crawl ?? {};
 const evidence = audit.evidence ?? {};
 const robots = crawl.robots ?? {};
-const access = list(robots.access);
 const criticalBlocked = list(
   audit.signals?.find((signal) => signal.id === "technical.crawler_access")?.detail?.blocked_critical,
 );
