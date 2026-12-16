@@ -15,7 +15,7 @@ Velvet Salon and Spa is a unisex salon in Seawoods, Navi Mumbai, with a configur
 - **Address:** Shop No. 4, Krishna Changa Naik Marg, Seawoods West, Sector 44A, Seawoods, Navi Mumbai, Maharashtra 400706, India (owner confirmed).
 - **Maps:** The configured URL is an address-search URL. It is not a verified Maps place pin or Place ID.
 - **Founded / owner / key people:** Not supplied or verified.
-- **Current public website origin:** https://velvet-salon-spa.noa660219.workers.dev (owner-confirmed Cloudflare Worker URL). Verify that build-time `NEXT_PUBLIC_SITE_URL` matches by checking live canonical, social and sitemap output; the public URL does not itself prove that configuration is correct.
+- **Current public website origin:** https://velvet-salon-spa.noa660219.workers.dev (owner-confirmed Cloudflare Worker URL and default in `src/lib/seo.ts`). A verified custom domain can override it with build-time `NEXT_PUBLIC_SITE_URL`. Check live canonical, social and sitemap output after every Worker deployment.
 - **Canonical social/review profiles:** None supplied or verified.
 
 ## Offering
@@ -99,7 +99,7 @@ Examples include finding a unisex salon in Seawoods, checking the confirmed addr
 - (assumption) Local customers search using “salon in Seawoods” and service-specific phrasing. Validate with Search Console/customer questions.
 - (assumption) The salon serves customers across nearby Navi Mumbai localities. Do not name specific service areas until the owner confirms them.
 - (assumption) Consultation-led language reflects actual salon operations. Confirm the staff process before making stronger claims.
-- The exact Google Maps place pin, website production origin, official social accounts, phone/email, hours, prices, service durations, staff, reviews and competitor set remain unverified.
+- The exact Google Maps place pin, any custom domain, official social accounts, phone/email, hours, prices, service durations, staff, reviews and competitor set remain unverified.
 
 
 ## Final search-readiness policy (17 December 2026)
