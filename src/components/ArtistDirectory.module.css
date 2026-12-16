@@ -12,7 +12,7 @@
   margin-bottom: 52px;
 }
 
-.intro .eyebrow {
+.intro :global(.eyebrow) {
   margin: 0 0 16px;
   color: var(--accent-ink);
 }
