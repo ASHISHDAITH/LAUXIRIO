@@ -1,9 +1,9 @@
 {
   "phase": "master",
   "title": "Velvet Salon and Spa — master automated quality manifest",
-  "generatedAt": "2026-12-16T17:13:00.320Z",
+  "generatedAt": "2026-12-14T00:49:26.391Z",
   "environment": {
-    "node": "v24.21.0",
+    "node": "v26.13.1",
     "platform": "win32",
     "baseUrl": "http://127.0.0.1:3210"
   },
@@ -14,7 +14,7 @@
     "NOT_RUN": "the check could not start because an upstream step failed",
     "INFRASTRUCTURE_FAILURE": "the tooling/browser failed to execute the check"
   },
-  "exitCode": 1,
+  "exitCode": 0,
   "exitCodeLegend": {
     "0": "no FAIL and no INFRASTRUCTURE_FAILURE",
     "1": "at least one FAIL",
@@ -28,7 +28,7 @@
       "command": "npm run lint",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 8437,
+      "durationMs": 9920,
       "note": null
     },
     {
@@ -38,7 +38,7 @@
       "command": "npm run typecheck",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 4717,
+      "durationMs": 9563,
       "note": null
     },
     {
@@ -48,7 +48,7 @@
       "command": "npx vitest run tests/unit",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 4576,
+      "durationMs": 6245,
       "note": null
     },
     {
@@ -58,7 +58,7 @@
       "command": "npx vitest run tests/integration",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 2590,
+      "durationMs": 3665,
       "note": null
     },
     {
@@ -68,7 +68,7 @@
       "command": "inline fetch checks against the production server",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 59,
+      "durationMs": 73,
       "note": "GET /api/health -> 200: status=200; health body reports ok status: status=ok; health content field is coarse: content=local; health whatsapp field is coarse: whatsapp=unconfigured; health response never leaks configuration details: no url/host/credential tokens present; GET /api/appointments is retired -> 404: status=404; GET /api/admin/appointments is retired -> 404: status=404; GET unknown API route -> 404: status=404"
     },
     {
@@ -78,7 +78,7 @@
       "command": "npx playwright test tests/e2e/accessibility.spec.ts",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 63994,
+      "durationMs": 82439,
       "note": null
     },
     {
@@ -88,8 +88,8 @@
       "command": "npm audit --json",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 12475,
-      "note": "total=4 info=0 low=0 moderate=4 high=0 critical=0 — no high/critical vulnerabilities"
+      "durationMs": 2300,
+      "note": "total=0 info=0 low=0 moderate=0 high=0 critical=0 — no high/critical vulnerabilities"
     },
     {
       "category": 8,
@@ -98,7 +98,7 @@
       "command": "node scripts/verify-headers.mjs <url>",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 511,
+      "durationMs": 510,
       "note": null
     },
     {
@@ -108,7 +108,7 @@
       "command": "inline CSP directive analysis on / and /contact",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 19,
+      "durationMs": 31,
       "note": "mode=report-only"
     },
     {
@@ -118,7 +118,7 @@
       "command": "node scripts/seo-audit.mjs --strict --base-url <url>",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 6445,
+      "durationMs": 6665,
       "note": null
     },
     {
@@ -128,7 +128,7 @@
       "command": "npx playwright test tests/e2e/smoke.spec.ts -g Responsive layout integrity",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 7659,
+      "durationMs": 16936,
       "note": null
     },
     {
@@ -136,10 +136,10 @@
       "id": "webgl-verification",
       "label": "WebGL scene verification",
       "command": "npx playwright test tests/e2e/webgl.spec.ts",
-      "status": "FAIL",
-      "exitCode": 1,
-      "durationMs": 493619,
-      "note": "Playwright reports failing tests."
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 246997,
+      "note": null
     },
     {
       "category": 13,
@@ -148,7 +148,7 @@
       "command": "npm run build",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 9176,
+      "durationMs": 13806,
       "note": null
     },
     {
@@ -158,18 +158,18 @@
       "command": "npx playwright test tests/e2e/smoke.spec.ts -g \"<each of: Route availability / Application shell / Performance regression protection>\"",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 11577,
+      "durationMs": 27601,
       "note": null
     }
   ],
   "summary": {
     "total": 14,
-    "pass": 13,
-    "fail": 1,
+    "pass": 14,
+    "fail": 0,
     "blocked": 0,
     "notRun": 0,
     "infrastructureFailure": 0,
-    "overall": "FAIL"
+    "overall": "PASS"
   },
   "ownerBlocked": [
     {
