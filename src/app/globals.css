@@ -3493,10 +3493,13 @@ footer .footer-brand { color: var(--porcelain); }
 
 .vh-hero-strands {
   position: absolute;
-  inset: 0 0 0 38%;
+  top: 0;
+  bottom: 0;
+  left: 34%;
+  width: 20%;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.78;
+  opacity: 0.42;
 }
 .vh-hero-strands canvas {
   display: block;
