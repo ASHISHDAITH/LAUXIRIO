@@ -175,3 +175,10 @@
 - Never run the upstream `--assistants` feature or `ai-visibility-tracking/scripts/test_prompts.py` in scheduled CI. Actual AI answers/citations require separate dated observations and must not be inferred from crawler scores.
 - Keep training-crawler policy distinct from search-crawler access. Do not unblock training bots merely to increase an audit score.
 - `public/llms.txt` is a concise, curated context/navigation file. It is optional and is not a Google ranking requirement; keep it aligned with verified facts only.
+
+
+## Search visibility production-origin rule
+
+- The production origin fallback is defined in `src/lib/seo.ts` as the owner-confirmed Cloudflare Worker URL. `NEXT_PUBLIC_SITE_URL` is an optional build-time override for a verified custom domain or preview origin; do not leave the production build without an origin.
+- Every post-deploy AEO/GEO/SEO report must show the live `/llms.txt` status, `robots.txt` sitemap references, absolute canonicals and JSON-LD types. The GEO composite alone does not prove these individual outputs are correct.
+- The daily report consumes all three envelopes: `geo-audit.json`, `llms-txt.json` and `schema-validation.json`. Preserve all three in the workflow artifact.

@@ -19,8 +19,8 @@ afterEach(() => {
 });
 
 describe("getSiteOrigin", () => {
-  it("returns undefined when unset", () => {
-    expect(getSiteOrigin()).toBeUndefined();
+  it("uses the owner-confirmed Cloudflare production origin when unset", () => {
+    expect(getSiteOrigin()).toBe("https://velvet-salon-spa.noa660219.workers.dev");
   });
 
   it("normalises a valid origin", () => {
@@ -40,7 +40,7 @@ describe("getSiteOrigin", () => {
 });
 
 describe("buildPageMetadata", () => {
-  it("omits origin-dependent fields when no origin is configured", () => {
+  it("builds absolute canonical and social URLs from the production fallback", () => {
     const metadata = buildPageMetadata({
       path: "/services",
       title: "Services",
@@ -48,9 +48,15 @@ describe("buildPageMetadata", () => {
       type: "website",
       indexable: true,
     });
-    expect(metadata.metadataBase).toBeUndefined();
-    expect(metadata.alternates).toEqual({});
-    expect(metadata.robots).toEqual({ index: true, follow: true });
+    expect(metadata.metadataBase?.toString()).toBe(
+      "https://velvet-salon-spa.noa660219.workers.dev/",
+    );
+    expect(metadata.alternates).toEqual({
+      canonical: "https://velvet-salon-spa.noa660219.workers.dev/services",
+    });
+    expect(metadata.openGraph?.url).toBe(
+      "https://velvet-salon-spa.noa660219.workers.dev/services",
+    );
   });
 
   it("builds canonical and social URLs from a configured origin", () => {
@@ -84,11 +90,19 @@ describe("buildPageMetadata", () => {
 });
 
 describe("createBusinessStructuredData", () => {
-  it("returns a standalone BeautySalon without an origin", () => {
+  it("returns one linked Organization/BeautySalon identity and a WebSite node", () => {
     const data = createBusinessStructuredData();
     expect(data["@context"]).toBe("https://schema.org");
-    expect(data["@type"]).toBe("BeautySalon");
-    expect(data["@graph"]).toBeUndefined();
+    const graph = data["@graph"] as Array<Record<string, unknown>>;
+    expect(graph).toHaveLength(2);
+    expect(graph[0]["@type"]).toEqual(["Organization", "BeautySalon"]);
+    expect(graph[0]["@id"]).toBe(
+      "https://velvet-salon-spa.noa660219.workers.dev/#business",
+    );
+    expect(graph[1]["@type"]).toBe("WebSite");
+    expect(graph[1].publisher).toEqual({
+      "@id": "https://velvet-salon-spa.noa660219.workers.dev/#business",
+    });
   });
 
   it("returns a graph with WebSite and BeautySalon when an origin is set", () => {
@@ -96,7 +110,7 @@ describe("createBusinessStructuredData", () => {
     const data = createBusinessStructuredData();
     const graph = data["@graph"] as Array<Record<string, unknown>>;
     expect(Array.isArray(graph)).toBe(true);
-    expect(graph[0]["@type"]).toBe("BeautySalon");
+    expect(graph[0]["@type"]).toEqual(["Organization", "BeautySalon"]);
     expect(graph[1]["@type"]).toBe("WebSite");
   });
 });

@@ -20,7 +20,7 @@ The owner-confirmed public Cloudflare Worker URL is:
 
 `https://velvet-salon-spa.noa660219.workers.dev`
 
-This is the read-only live crawl target. It is the current Worker hostname, not a custom domain. The fact that the Worker responds does not prove that build-time `NEXT_PUBLIC_SITE_URL` has been set correctly. Verify the absolute canonical URLs, Open Graph URLs and sitemap URLs in the live output before claiming that configuration is complete. If a custom domain replaces the Worker URL, update the live workflow and `public/llms.txt` together.
+This is the read-only live crawl target and the default origin in `src/lib/seo.ts`. Canonical URLs, Open Graph URLs, the `robots.txt` sitemap reference, sitemap entries and JSON-LD therefore receive an absolute production origin even when `NEXT_PUBLIC_SITE_URL` is unset. A verified custom domain can override it at build time through `NEXT_PUBLIC_SITE_URL`. Verify the live outputs and `/llms.txt` after each production deployment.
 
 ## Pinned GEO audit tool
 

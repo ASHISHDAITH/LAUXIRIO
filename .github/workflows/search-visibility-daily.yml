@@ -85,7 +85,9 @@ jobs:
         run: |
           node scripts/summarize-geo-audit.mjs \
             reports/search-visibility/geo-audit.json \
-            reports/search-visibility/DAILY-REPORT.md
+            reports/search-visibility/DAILY-REPORT.md \
+            reports/search-visibility/llms-txt.json \
+            reports/search-visibility/schema-validation.json
 
       - name: Upload daily evidence
         if: always()
