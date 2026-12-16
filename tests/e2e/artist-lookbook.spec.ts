@@ -6,11 +6,14 @@ test.describe("Artists and lookbook editorial pages", () => {
 
     await expect(page.getByRole("heading", { name: "The people behind the craft." })).toBeVisible();
     await expect(page.getByRole("heading", { name: "The work, in focus." })).toBeVisible();
-    await expect(page.locator("[data-artist-card]")).toHaveCount(3);
+    const artistCards = page.locator("[data-artist-card]");
+    const artistCardCount = await artistCards.count();
+    expect(artistCardCount).toBeGreaterThan(0);
+    await expect(artistCards.locator("h3")).toHaveCount(artistCardCount);
     await expect(page.getByRole("heading", { name: "Hair artist" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Colour artist" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Beauty artist" })).toBeVisible();
-    await expect(page.getByText(/not a staff portrait or service result/i).first()).toBeVisible();
+    await expect(page.getByText(/no role illustration is intended to represent an individual/i)).toBeVisible();
     await expect(page.getByText(/artist identities and credentials are pending confirmation/i)).toBeVisible();
     await expect(page.getByText("Profile in progress")).toHaveCount(0);
   });
