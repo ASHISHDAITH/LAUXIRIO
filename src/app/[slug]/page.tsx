@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { notFound, permanentRedirect } from "next/navigation";
 import InquiryComposer from "@/components/InquiryComposer";
 import WhatsAppInquiry from "@/components/WhatsAppInquiry";
@@ -97,7 +97,18 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
   if (slug === "services") {
     return (
       <main id="main" tabIndex={-1} className="inner-page">
-        <InnerHero eyebrow="Service menu" image={media.studio.interior}>
+        <InnerHero
+          eyebrow="The menu · Unisex hair, beauty & grooming"
+          image={media.hero.campaignPortrait}
+          className="service-page-hero"
+          description="Explore cuts, colour, texture, care, grooming and occasion styling. We confirm the right service, scope, timing and pricing with you before your visit."
+          disclosure="Illustrative Pexels stock portrait · not a Velvet client or team member"
+          actions={
+            <Link className="inner-hero-action" href="#service-menu">
+              Browse the service menu <ArrowDown size={15} aria-hidden="true" />
+            </Link>
+          }
+        >
           Precision,<br /><em>made personal.</em>
         </InnerHero>
         <ServiceExplorer variant="page" services={site.services} />
