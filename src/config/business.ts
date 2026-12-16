@@ -1,5 +1,8 @@
 export const business = {
   name: "Velvet Salon and Spa",
+  // Keep aligned with GitHub Repository Settings → General → Website.
+  // NEXT_PUBLIC_SITE_URL overrides this default when a verified custom domain is configured.
+  websiteOrigin: "https://velvet-salon-spa.noa660219.workers.dev",
   address: {
     formatted:
       "Shop No. 4, Krishna Changa Naik Marg, Seawoods West, Sector 44A, Seawoods, Navi Mumbai, Maharashtra 400706, India",
