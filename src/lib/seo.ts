@@ -13,9 +13,8 @@ export type PageMetadataInput = {
   indexable: boolean;
 };
 
-export function getSiteOrigin(): string | undefined {
-  const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (!configuredOrigin) return undefined;
+export function getSiteOrigin(): string {
+  const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL?.trim() || business.websiteOrigin;
 
   let parsed: URL;
   try {
