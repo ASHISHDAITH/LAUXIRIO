@@ -172,13 +172,39 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
   if (slug === "journal") {
     const [featuredArticle, ...articles] = journalArticles;
     return (
-      <main id="main" tabIndex={-1} className="inner-page">
-        <InnerHero eyebrow="Editorial · Draft previews" image={media.studio.detail}>
+      <main id="main" tabIndex={-1} className="inner-page journal-index-page">
+        <InnerHero
+          eyebrow="The Journal · Editorial previews"
+          image={media.studio.detail}
+          description="Short notes on colour, cutting and texture. A starting point for clearer conversations about the look and care you have in mind."
+          disclosure="Original project artwork · Not client photography or verified salon results"
+          actions={
+            <>
+              <Link className="inner-hero-action" href="#journal-notes">
+                Browse the notes <ArrowDown size={15} aria-hidden="true" />
+              </Link>
+              <Link className="inner-hero-action" href="/services">
+                Explore services <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </>
+          }
+        >
           Notes on<br /><em>hair & beauty.</em>
         </InnerHero>
-        <section className="inner-content journal-index">
+        <section id="journal-notes" className="inner-content journal-index" aria-labelledby="journal-index-title">
+          <div className="journal-index-intro">
+            <div>
+              <p className="eyebrow">Read at your pace</p>
+              <h2 id="journal-index-title">A little more <em>to consider.</em></h2>
+            </div>
+            <p>
+              {journalArticles.length} short editorial previews, written to help you prepare for a service conversation.
+              Every note remains a draft until the salon approves it for publication.
+            </p>
+          </div>
           <p className="media-disclosure">
-            These original editorial previews are awaiting owner review. No publication dates or expert credentials have been supplied.
+            Publication dates and author credentials have not been supplied. These drafts offer general salon information,
+            not expert or medical advice.
           </p>
           <article className="journal-featured">
             <Link className="journal-featured-image" href={`/journal/${featuredArticle.slug}`} aria-label={`Read preview: ${featuredArticle.title} — Original studio artwork`}>
@@ -186,27 +212,31 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
               <span className="image-disclosure">Original studio artwork</span>
             </Link>
             <div className="journal-featured-copy">
-              <p>{featuredArticle.category} · Featured preview</p>
+              <p>{featuredArticle.category} · Editor’s preview</p>
               <h2>{featuredArticle.title}</h2>
               <span>{featuredArticle.excerpt}</span>
               <JournalPreviewMeta slug={featuredArticle.slug} />
-              <Link href={`/journal/${featuredArticle.slug}`}>Read preview <ArrowRight size={14} /></Link>
+              <Link href={`/journal/${featuredArticle.slug}`}>Read the preview <ArrowRight size={14} aria-hidden="true" /></Link>
             </div>
           </article>
-          <div className="journal-grid">
+          <div className="journal-grid" role="group" aria-label="More editorial previews">
             {articles.map((article) => (
               <article key={article.slug}>
                 <Link className="journal-card-image" href={`/journal/${article.slug}`} aria-label={`Read preview: ${article.title} — Original studio artwork`}>
                   <Image src={article.image.src} alt={article.image.alt} fill sizes="(max-width: 700px) 90vw, 33vw" />
                   <span className="image-disclosure">Original studio artwork</span>
                 </Link>
-                <p>{article.category} · Preview</p>
+                <p>{article.category} · Draft preview</p>
                 <h2>{article.title}</h2>
                 <span>{article.excerpt}</span>
                 <JournalPreviewMeta slug={article.slug} />
-                <Link href={`/journal/${article.slug}`}>Read preview <ArrowRight size={14} /></Link>
+                <Link href={`/journal/${article.slug}`}>Read the preview <ArrowRight size={14} aria-hidden="true" /></Link>
               </article>
             ))}
+          </div>
+          <div className="journal-index-footer">
+            <p>Have a look in mind already?</p>
+            <Link href="/contact">Discuss it with the salon <ArrowRight size={14} aria-hidden="true" /></Link>
           </div>
         </section>
       </main>

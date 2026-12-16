@@ -44,6 +44,13 @@ decisions. It references, and does not replace, `docs/DESIGN_SYSTEM.md`,
 - Avoid: generic luxury templates, gold gradients, glassmorphism, floating
   elements, dashboard cards, stock-looking 3D figures, unrelated abstract 3D.
 
+## Phase 35 — Journal reading experience (16 December 2026)
+
+- Journal index now explains the three editorial drafts as owner-review previews. It adds a useful entry into the notes and a single path to discuss a service with the salon.
+- Individual article pages provide section navigation from each draft's real headings, anchored sections, reading time, clear draft status and a more readable article column.
+- All notes remain unpublished drafts. No publication date, author, expert credential, medical claim or new salon fact has been created. Original artwork remains identified as artwork.
+- No content, SEO/AEO/GEO, backend, Supabase or deployment behavior changed. See docs/PHASE35_JOURNAL_READING_EXPERIENCE.md.
+
 ## 3D decision (the key one)
 
 - The hero's secondary visual is a **procedurally generated WebGL sculpture** in
