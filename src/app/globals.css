@@ -538,6 +538,7 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
   border-left: 1px solid var(--line);
 }
 .service-tabs button {
+  min-width: 0;
   min-height: 66px;
   border: 0;
   border-right: 1px solid var(--line);
