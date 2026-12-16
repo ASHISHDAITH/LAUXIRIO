@@ -906,3 +906,12 @@ decisions. It references, and does not replace, `docs/DESIGN_SYSTEM.md`,
 - Kept third-party skill attribution and historic phase reports intact; those references document upstream sources and prior decisions, not an active hosting integration.
 - GitHub's Vercel App installation and the repository Website/Homepage metadata are account/repository settings, not tracked source files. They must be checked separately. The production Cloudflare hostname is not present in the repository and must not be guessed for canonical metadata.
 - No app code, Cloudflare configuration, environment values, secrets, Supabase settings, routes, SEO configuration or production deployment settings were changed.
+
+
+## Phase 37 — editor-specific repository hygiene audit (16 December 2026)
+
+- Audited the complete recursive `main` tree for Kiro, Trae, Cursor, Windsurf, VS Code and JetBrains project configuration and file/folder names. No `.kiro/`, `.trae/`, `.cursor/`, Windsurf, `.vscode/` or `.idea/` files/folders were present.
+- No Kiro/Trae/Cursor files required deletion or path migration. The current reusable content is already in `AGENTS.md`, `.agents/agents/`, `.agents/skills/`, `.github/copilot-instructions.md`, `.github/agents/` and `.github/skills/`.
+- Documented these canonical paths in `.agents/skills/README.md` and `PROJECT_MEMORY.md`; removed editor-specific TRAE shell wording from current Copilot guidance while preserving the underlying quality-gate warning.
+- Updated the current release gate wording to refer to Cloudflare preview checks rather than a Vercel preview. Historic production reports retain tool names as audit context.
+- No application source, dependencies, build config, workflows, assets, Cloudflare config or production settings changed.

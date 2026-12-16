@@ -42,3 +42,11 @@
 - Added `docs/REFERENCE_DESIGN_ANALYSIS.md`, `docs/COMPLETE_EXPERIENCE_UPGRADE.md` and `production/PHASE32_COMPLETE_EXPERIENCE_QA.md`.
 - No backend, Supabase, database, API, auth, payment, CRM, booking, environment or deployment changes. No dependencies added.
 - Browser QA, lint, typecheck, tests and build remain to be run in a local/CI environment before merge. Do not claim production-ready until verified.
+
+
+## Repository tooling layout (16 December 2026)
+
+- Keep repository-wide framework and project guidance in `AGENTS.md`.
+- Keep shared specialist playbooks and task skills in `.agents/agents/` and `.agents/skills/`.
+- Keep GitHub Copilot-specific instructions, specialist agents, task skills and CI in `.github/copilot-instructions.md`, `.github/agents/`, `.github/skills/` and `.github/workflows/` respectively.
+- The 16 December 2026 repository audit found no Kiro `.kiro/`, Trae `.trae/`, Cursor `.cursor/`, Windsurf, VS Code `.vscode/` or JetBrains `.idea/` project configuration. No files were moved or deleted because no such editor-specific files existed. Do not create duplicate editor-owned copies of the shared guidance.
