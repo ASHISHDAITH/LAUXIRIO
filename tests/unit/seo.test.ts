@@ -110,7 +110,7 @@ describe("createBusinessStructuredData", () => {
     const data = createBusinessStructuredData();
     const graph = data["@graph"] as Array<Record<string, unknown>>;
     expect(Array.isArray(graph)).toBe(true);
-    expect(graph[0]["@type"]).toBe("BeautySalon");
+    expect(graph[0]["@type"]).toEqual(["Organization", "BeautySalon"]);
     expect(graph[1]["@type"]).toBe("WebSite");
   });
 });
