@@ -89,9 +89,9 @@ Examples include finding a unisex salon in Seawoods, checking the confirmed addr
 - **Rendering:** Server Components by default; client components for navigation, WhatsApp enquiry composer, service/gallery filters and WebGL scene.
 - **CMS:** No external CMS configured; page/service content is maintained in repository configuration.
 - **Crawler policy:** `src/app/robots.ts` permits general root crawling and disallows internal `/api/` paths. Actual CDN/WAF behavior and verified AI-crawler fetch access are unknown.
-- **Structured data:** `BeautySalon` JSON-LD is generated from `src/config/business.ts`; only confirmed facts should be included.
+- **Structured data:** one linked `Organization` / `LocalBusiness` / `BeautySalon` entity and a `WebSite` node are generated from `src/config/business.ts`. The homepage FAQ schema is generated from the same content as its visible Q&A. Only confirmed facts and visible page content belong in JSON-LD.
 - **Search audit:** `npm run seo:audit`, `npm run seo:check`, `npm run search:cluster` and `npm run search:cluster:strict` provide local checks. The daily GitHub Actions live audit uses the pinned `seomator-geo-audit==1.2.1` CLI and checks the Cloudflare Worker without calling paid AI APIs.
-- **AI context file:** `public/llms.txt` lists the main public pages and confirmed business/service facts. It is optional context, not a ranking factor or guarantee.
+- **AI context file:** `public/llms.txt` lists only the four search-ready pages and confirmed business/service facts. It is optional context, not a Google ranking factor or guarantee.
 - **External analytics:** Search Console, Bing Webmaster Tools and AI referral analytics are not connected.
 
 ## Assumptions to verify
@@ -100,3 +100,12 @@ Examples include finding a unisex salon in Seawoods, checking the confirmed addr
 - (assumption) The salon serves customers across nearby Navi Mumbai localities. Do not name specific service areas until the owner confirms them.
 - (assumption) Consultation-led language reflects actual salon operations. Confirm the staff process before making stronger claims.
 - The exact Google Maps place pin, website production origin, official social accounts, phone/email, hours, prices, service durations, staff, reviews and competitor set remain unverified.
+
+
+## Final search-readiness policy (17 December 2026)
+
+- **Indexable routes:** Home, About, Services and Contact are the only intended indexable landing pages. Gallery, Artists, Experience, Journal and Privacy remain available to visitors but are marked `noindex,follow` and excluded from the XML sitemap while they contain illustrative concepts, unverified staff/facility information, draft articles or legal support content.
+- **AEO content:** The homepage's five visible visitor questions and answers are sourced from `src/config/homepage-faq.ts`; the server-rendered FAQPage JSON-LD uses the same data. The Services page explains what a visitor should share during a consultation and which operational details must be confirmed directly.
+- **Local entity:** JSON-LD declares a single entity with Organization, LocalBusiness and BeautySalon types, plus a WebSite publisher reference. No logo, `sameAs`, phone, opening hours, coordinates, reviews or ratings are included without evidence.
+- **Google guidance:** Do not add schema, `llms.txt`, word counts or keyword variants merely to chase an AI score. Keep markup aligned with visible content and prioritize helpful, factual pages. Google Search Console and Bing Webmaster Tools are not yet connected.
+- **Monitoring:** Treat GEO score as a third-party technical/content-readiness indicator, not rank, traffic or AI citation measurement. Keep manual dated answer-engine observations separate.

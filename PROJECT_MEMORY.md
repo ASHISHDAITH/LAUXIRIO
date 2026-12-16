@@ -74,3 +74,13 @@
 - `robots.txt` always advertises the absolute `/sitemap.xml` URL; sitemap route URLs use the same origin helper.
 - Daily GEO reports include the independent llms.txt HTTP result and schema-validation verdict/types next to the composite score.
 - Production verification is incomplete until an authenticated Cloudflare Worker deployment ships these source changes and a new live audit confirms canonical, sitemap, JSON-LD and `/llms.txt` responses.
+
+
+## AEO/GEO/SEO final polish (17 December 2026)
+
+- Only `/`, `/about`, `/services` and `/contact` are intended indexable routes. `/gallery`, `/artists`, `/experience`, `/journal` and `/privacy` remain accessible but are `noindex,follow` and excluded from the XML sitemap until factual content is ready.
+- The Services page describes the Seawoods unisex menu and gives visitors a practical consultation-preparation guide.
+- `src/config/homepage-faq.ts` is the single source for visible homepage Q&A and homepage FAQPage JSON-LD.
+- The global business graph declares Organization, LocalBusiness and BeautySalon as one entity; WebSite publisher references the same stable business `@id`.
+- SEO audit checks the linked entity graph and FAQ schema. No unverified logo, social profile, hours, phone, geo, price, rating or review fields are added.
+- GSC/Bing Webmaster verification and profile ownership remain owner-side tasks; automated GEO scores are not rankings or AI citations.

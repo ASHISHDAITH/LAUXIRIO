@@ -7,6 +7,8 @@ import { getSiteContent } from "@/lib/site-content";
 import { whatsappMessages } from "@/lib/whatsapp";
 import { business } from "@/config/business";
 import { media } from "@/config/media";
+import { homepageFaqItems } from "@/config/homepage-faq";
+import { createHomepageFaqStructuredData, serializeJsonLd } from "@/lib/seo";
 
 export default async function Home() {
   const content = await getSiteContent();
@@ -15,6 +17,10 @@ export default async function Home() {
 
   return (
     <main id="main" className="velvet-home" tabIndex={-1}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(createHomepageFaqStructuredData()) }}
+      />
       <section className="vh-hero" aria-labelledby="vh-hero-title">
         <div className="vh-hero-visual">
           <div className="vh-hero-portrait">
@@ -269,25 +275,12 @@ export default async function Home() {
 
         <div className="vh-visit-panel">
           <p className="vh-section-label">Before you visit</p>
-          <details>
-            <summary>Where is Velvet Salon and Spa?</summary>
-            <p>{business.address.formatted}</p>
-          </details>
-          <details>
-            <summary>How do I ask about a service?</summary>
-            <p>
-              Use the WhatsApp enquiry action when it is available, or visit the
-              contact page for the current contact options. The website does not
-              confirm appointments online.
-            </p>
-          </details>
-          <details>
-            <summary>Are service prices and timings listed?</summary>
-            <p>
-              Prices, duration and service inclusions are confirmed directly with
-              the salon so the details are accurate for the requested service.
-            </p>
-          </details>
+          {homepageFaqItems.map((item) => (
+            <details key={item.question}>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
           <Link href="/contact" className="vh-inline-link vh-inline-link-light">
             Contact the studio <ArrowUpRight size={16} aria-hidden="true" />
           </Link>

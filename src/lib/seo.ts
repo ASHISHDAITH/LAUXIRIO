@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { business } from "@/config/business";
+import { homepageFaqItems } from "@/config/homepage-faq";
 
 const DEFAULT_SITE_ORIGIN = "https://velvet-salon-spa.noa660219.workers.dev";
 const socialImagePath = "/og-image.png";
@@ -81,7 +82,7 @@ export function createBusinessStructuredData(): Record<string, unknown> {
   const localBusiness: Record<string, unknown> = {
     // One entity with both generic and salon-specific types. Do not create a
     // second Organization with duplicate identity data.
-    "@type": ["Organization", "BeautySalon"],
+    "@type": ["Organization", "LocalBusiness", "BeautySalon"],
     "@id": businessId,
     name: business.name,
     description: `${business.name} in ${business.address.addressLocality}, ${business.address.addressRegion}.`,
@@ -115,4 +116,26 @@ export function createBusinessStructuredData(): Record<string, unknown> {
 
 export function serializeJsonLd(value: Record<string, unknown>): string {
   return JSON.stringify(value).replace(/</g, "\\u003c");
+}
+
+
+/**
+ * A page-specific FAQ graph generated from the same Q&A rendered on the
+ * homepage. This is descriptive markup, not a promise of a Google rich result.
+ */
+export function createHomepageFaqStructuredData(): Record<string, unknown> {
+  const origin = getSiteOrigin();
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": new URL("/#homepage-faq", origin).toString(),
+    mainEntity: homepageFaqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
 }
