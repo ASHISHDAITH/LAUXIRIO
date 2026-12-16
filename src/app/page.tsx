@@ -221,7 +221,7 @@ export default async function Home() {
             sizes="(max-width: 820px) 100vw, 56vw"
           />
           <span className="vh-studio-image-note">
-            Pexels stock interior · not the actual Seawoods premises
+            AI-generated interior concept · not the actual Seawoods premises
           </span>
         </div>
         <div className="vh-studio-copy">

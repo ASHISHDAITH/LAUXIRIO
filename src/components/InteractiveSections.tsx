@@ -5,11 +5,25 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import WhatsAppInquiry from "@/components/WhatsAppInquiry";
-import { galleryFilters } from "@/config/media";
+import { galleryFilters, media, type MediaImage } from "@/config/media";
 import { serviceFilters, type ServiceFilter, type SiteGalleryItem, type SiteService } from "@/config/content";
 import { whatsappMessages } from "@/lib/whatsapp";
 
 type ExplorerVariant = "home" | "page";
+
+function serviceImageFor(service: SiteService): MediaImage {
+  // Published salon-managed images take priority over editorial placeholder imagery.
+  if (service.image.id.startsWith("supabase-service-")) return service.image;
+
+  const key = [service.id, service.title, service.category].join(" ").toLowerCase();
+  if (/signature.?cut|hair.?cut|cutting/.test(key)) return media.homepageServices[0];
+  if (/colour|color|balayage|highlight/.test(key)) return media.homepageServices[1];
+  if (/scalp|treatment|texture|hair.?care/.test(key)) return media.homepageServices[2];
+  if (/groom|barber|beard/.test(key)) return media.homepageServices[3];
+
+  // Keep first-party concept artwork for services without a suitable registered photograph.
+  return service.image;
+}
 
 export function ServiceExplorer({
   variant = "home",
@@ -23,10 +37,20 @@ export function ServiceExplorer({
     filter === "All"
       ? services
       : services.filter((service) => service.filters.some((category) => category === filter));
+  const serviceVisuals = visibleServices.map((service) => ({
+    service,
+    image: serviceImageFor(service),
+  }));
+  const hasIllustrativeStock = services.some(
+    (service) => serviceImageFor(service).status === "licensed-review-pending",
+  );
+  const hasOriginalArtwork = services.some(
+    (service) => serviceImageFor(service).src.startsWith("/media/original/"),
+  );
 
   return (
     <section
-      className={`services section is-dark ${variant === "page" ? "service-explorer-page" : ""}`}
+      className={"services section is-dark " + (variant === "page" ? "service-explorer-page" : "")}
       id={variant === "home" ? "services" : "service-menu"}
       aria-labelledby="service-heading"
     >
@@ -45,13 +69,14 @@ export function ServiceExplorer({
           <div className="service-heading-aside">
             <p>Created for individuality, delivered with care.</p>
             <Link href="/services" className="text-link dark-link">
-              Explore the menu <ArrowRight size={14} />
+              Explore the menu <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </div>
         ) : (
-          <p>Service scope, timing and pricing are confirmed directly with the salon.</p>
+          <p>Choose the work you have in mind. The salon confirms suitability and practical details with you.</p>
         )}
       </div>
+
       <div className="service-tabs" role="group" aria-label="Filter services">
         {serviceFilters.map((category) => {
           const count =
@@ -64,6 +89,7 @@ export function ServiceExplorer({
               type="button"
               className={filter === category ? "active" : ""}
               aria-pressed={filter === category}
+              aria-controls={variant === "page" ? "service-results" : undefined}
               onClick={() => setFilter(category)}
             >
               {category}
@@ -72,47 +98,99 @@ export function ServiceExplorer({
           );
         })}
       </div>
-      <div className="service-list" aria-live="polite">
-        {visibleServices.map((service) => (
-          <article className="service-row" key={service.id}>
-            <span className="service-number">{service.number}</span>
+
+      <div className="service-filter-summary">
+        <p className="service-result-count" aria-live="polite">
+          {visibleServices.length === services.length
+            ? `Showing all ${services.length} services`
+            : `Showing ${visibleServices.length} of ${services.length} services`}
+        </p>
+        <p className="service-consultation-note">
+          Service scope, timing and price are confirmed before your visit.
+        </p>
+      </div>
+
+      <div
+        className={"service-list " + (variant === "page" ? "service-card-grid" : "")}
+        id={variant === "page" ? "service-results" : undefined}
+      >
+        {serviceVisuals.length > 0 ? serviceVisuals.map(({ service, image }, index) => (
+          <article
+            className={
+              "service-row " +
+              (variant === "page" ? "service-menu-card " : "") +
+              (variant === "page" && index === 0 ? "is-featured" : "")
+            }
+            key={service.id}
+          >
             <div className="service-image">
               <Image
-                src={service.image.src}
-                alt={service.image.alt}
+                src={image.src}
+                alt={image.alt}
                 fill
-                sizes="(max-width: 700px) 85vw, (max-width: 1100px) 28vw, 210px"
+                sizes={variant === "page"
+                  ? "(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                  : "(max-width: 700px) 85vw, (max-width: 1100px) 28vw, 210px"}
               />
+              {image.status === "licensed-review-pending" && (
+                <span className="service-image-label">Illustrative stock</span>
+              )}
+              {image.src.startsWith("/media/original/") && (
+                <span className="service-image-label">Original artwork</span>
+              )}
             </div>
-            <div className="service-detail">
-              <p className="service-category">{service.category}</p>
-              <h3>{service.title}</h3>
-              <p>{service.description}</p>
+
+            <div className="service-card-content">
+              <div className="service-card-top">
+                <p className="service-category">{service.category}</p>
+                <span className="service-number">{service.number}</span>
+              </div>
+
+              <div className="service-detail">
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+              </div>
+
+              <div className="service-card-footer">
+                <div className="service-meta">
+                  <span>Consultation first</span>
+                  <small>Scope, timing and pricing confirmed with the salon</small>
+                </div>
+                <WhatsAppInquiry
+                  className="service-inquiry"
+                  variant="text"
+                  label="Ask about this service"
+                  context={service.title}
+                  message={whatsappMessages.service(service.title)}
+                  hideWhenUnconfigured
+                  fallbackHref="/contact"
+                  fallbackLabel="Contact the salon"
+                />
+              </div>
             </div>
-            <div className="service-meta">
-              <span>By consultation</span>
-              <small>Timing and price confirmed with the salon</small>
-            </div>
-            <WhatsAppInquiry
-              className="service-inquiry"
-              variant="text"
-              label="Ask about this service"
-              context={service.title}
-              message={whatsappMessages.service(service.title)}
-              hideWhenUnconfigured
-              fallbackHref="/contact"
-              fallbackLabel="Contact the salon"
-            />
           </article>
-        ))}
+        )) : (
+          <div className="service-empty-state">
+            <p className="eyebrow">No matching services</p>
+            <h3>Try another category.</h3>
+            <p>Choose “All” to return to the complete service menu.</p>
+            <button type="button" onClick={() => setFilter("All")}>
+              Show all services <ArrowRight size={14} aria-hidden="true" />
+            </button>
+          </div>
+        )}
       </div>
-      <p className="media-disclosure">
-        Service imagery is original studio artwork created for Velvet Salon and Spa. It is not photography; no staff, clients or premises are depicted.
-      </p>
+
+      {(hasIllustrativeStock || hasOriginalArtwork) && (
+        <p className="media-disclosure service-media-disclosure">
+          {hasIllustrativeStock && "Some photographs are illustrative Pexels stock and do not show Velvet staff, clients or completed work. "}
+          {hasOriginalArtwork && "Original artwork is used where a suitable service photograph is not available. "}
+          Service descriptions are informational; the salon confirms the appropriate service, scope, timing and price before your visit.
+        </p>
+      )}
     </section>
   );
 }
-
 export function GalleryExplorer({
   variant = "home",
   items: galleryItems,
