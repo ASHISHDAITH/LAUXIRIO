@@ -1,5 +1,12 @@
 # Velvet Salon and Spa repository guidance
 
+## Current hosting and deployment target (Phase 36, 16 December 2026)
+
+- Production hosting is Cloudflare Workers via OpenNext. Use `wrangler.jsonc` and the `preview`, `deploy` and `upload` scripts in `package.json`; do not add Vercel build settings, Vercel deployment workflows or Vercel project files.
+- The owner has deleted the Vercel project. Keep Cloudflare as the deployment target. The GitHub Vercel App connection is managed in GitHub account/repository integrations, not by source-code changes; do not claim it is disconnected unless GitHub confirms it.
+- The production Worker hostname is not documented in this repository. Never guess a `workers.dev` URL or set `NEXT_PUBLIC_SITE_URL` until the owner-confirmed production URL is available.
+- References to Vercel in installed third-party skill metadata or historical reports are source attribution/history; do not remove or rewrite them as if they were active hosting configuration.
+
 - Keep the existing Next.js App Router, React, TypeScript, Tailwind CSS and server/client boundaries. Read the installed Next.js documentation in `node_modules/next/dist/docs/` before framework changes.
 - The public business name is `Velvet Salon and Spa`. Use the owner-confirmed address in `src/config/business.ts`; its Google Maps URL is an address search, not a verified place pin. Do not invent phone, email, hours, staff, prices, availability, client work or actual premises.
 - Preserve the GitHub repository name, technical identifiers, existing routes and service IDs (the current model has no booking APIs).

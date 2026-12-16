@@ -53,6 +53,16 @@ Optional:
 
 Never commit `.env` or paste secret values into source files. The publishable Supabase key is the only Supabase credential that may reach the browser, and it is safe **only** because every exposed table has Row Level Security enabled with select-only policies.
 
+## Production hosting (Cloudflare Workers)
+
+Production hosting is on **Cloudflare Workers** using the OpenNext adapter. The repository's deployment source of truth is `wrangler.jsonc` (Worker name: `velvet-salon-spa`). Use the Cloudflare Wrangler scripts in `package.json`:
+
+- `npm run preview` builds the OpenNext Worker and runs it in the local Cloudflare runtime.
+- `npm run deploy` builds and deploys the Worker to the authenticated Cloudflare account.
+- `npm run upload` builds and uploads the Worker without publishing it.
+
+The Vercel project has been removed by the owner. Do not add Vercel project configuration, Vercel deployment workflows or Vercel hosting instructions. Keep Cloudflare configuration and the existing provider-neutral GitHub quality workflows. The production Worker hostname/custom domain is not recorded here; set `NEXT_PUBLIC_SITE_URL` only to the confirmed public production URL, never to a guessed `workers.dev` address.
+
 ## Inquiry model (WhatsApp)
 
 The only customer conversion path is a WhatsApp **click-to-chat** enquiry.
