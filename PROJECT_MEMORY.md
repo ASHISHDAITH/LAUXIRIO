@@ -65,3 +65,12 @@
 - `SiteChrome.tsx` marks a parent navigation route active when the current path is nested beneath it (for example, Journal on a journal detail page).
 - At mobile/tablet widths, opening the navigation locks background page scrolling. Closing via Escape restores the previous overflow style and returns focus to the menu button. Desktop navigation does not lock scrolling.
 - Regression coverage: `tests/unit/site-chrome.test.tsx` verifies nested active state, mobile scroll lock, Escape/focus restoration, and desktop non-locking.
+
+
+## Search visibility production fix (17 December 2026)
+
+- Owner-confirmed public Worker origin: `https://velvet-salon-spa.noa660219.workers.dev`. This is the default in `src/lib/seo.ts`; verified custom domains may override it with build-time `NEXT_PUBLIC_SITE_URL`.
+- One Organization/BeautySalon identity node and a linked WebSite node form the homepage JSON-LD graph. No unverified logo, sameAs profile, phone, hours, price, duration, review or coordinate fields are fabricated.
+- `robots.txt` always advertises the absolute `/sitemap.xml` URL; sitemap route URLs use the same origin helper.
+- Daily GEO reports include the independent llms.txt HTTP result and schema-validation verdict/types next to the composite score.
+- Production verification is incomplete until an authenticated Cloudflare Worker deployment ships these source changes and a new live audit confirms canonical, sitemap, JSON-LD and `/llms.txt` responses.

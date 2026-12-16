@@ -933,3 +933,14 @@ decisions. It references, and does not replace, `docs/DESIGN_SYSTEM.md`,
 - Improved current-route recognition in `SiteChrome.tsx` so nested article pages keep their parent navigation item active.
 - Mobile/tablet menu opening now locks background scrolling and releases the previous body overflow value on close; Escape returns focus to the menu trigger.
 - Desktop menu state does not lock document scrolling. Regression tests are in `tests/unit/site-chrome.test.tsx`.
+
+
+## Phase 39 — production origin, entity schema and daily report correction (17 December 2026)
+
+- The first live Cloudflare GEO audit on 16 December 2026 crawled 4/4 pages (59/100 fair) but exposed a build-time origin omission: live canonical was null, `robots.txt` advertised no sitemap, and JSON-LD contained only BeautySalon/PostalAddress without a WebSite node. The public `/llms.txt` returned 404 because the Worker had not yet been redeployed with the merged file.
+- `src/lib/seo.ts` now uses the owner-confirmed Worker origin as a safe production fallback. An explicitly supplied, validated `NEXT_PUBLIC_SITE_URL` remains the override for a verified custom domain or preview deployment.
+- The business JSON-LD uses one linked entity node with both Organization and BeautySalon types plus a WebSite node. It deliberately omits unverified logo, social profiles, telephone, opening hours, prices, reviews and coordinates.
+- `robots.ts` always publishes the absolute sitemap URL; `sitemap.ts` emits absolute URLs using the same origin.
+- Daily Markdown reporting now surfaces the separate `llms-txt.json` response and schema-validation verdict/types so 404s and schema results cannot be hidden inside raw artifacts.
+- Added unit coverage for fallback canonicals, entity graph identity, report contents and missing evidence.
+- Source change only: no Cloudflare deployment was performed by the repository editor. The fixes become live after an authenticated Worker deployment and must then be confirmed by a fresh live audit.
