@@ -6273,6 +6273,7 @@ body:has(.velvet-home) footer .developer-credit {
   line-height: 1.6;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
 }
 
 .vh-service-card-footer {
@@ -6706,6 +6707,7 @@ body:has(.velvet-home) footer .developer-credit {
   .vh-service-card-copy span {
     font-size: 9px;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
   }
 
   .vh-service-card-footer {
