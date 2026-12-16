@@ -72,7 +72,7 @@ Examples include finding a unisex salon in Seawoods, checking the confirmed addr
 
 ## Current AI-visibility baseline
 
-**Not measured as of 2026-11-29.** No verified ChatGPT, Perplexity, Gemini, Claude or Google AI Overviews response/citation baseline is recorded. Do not infer presence or absence from the installed skills. Capture dated responses and source URLs in `docs/AI_VISIBILITY_TRACKER.csv`.
+**Actual answer-engine citations are not measured as of 2026-12-17.** The first live GEO readiness audit on 2026-12-16 scored 59/100 (fair) across 4/4 successfully crawled pages. That is a third-party technical/content-readiness assessment; it does not record whether ChatGPT, Perplexity, Gemini, Claude or Google AI Overviews actually cited or recommended the salon. Do not infer citation presence or absence from the GEO score. Record dated engine/product mode, exact prompt, location context, answer and cited URLs in `docs/AI_VISIBILITY_TRACKER.csv`.
 
 ## Voice & boundaries
 
