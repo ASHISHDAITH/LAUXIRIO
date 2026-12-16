@@ -297,7 +297,9 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
   const heroImage =
     slug === "about"
       ? media.story
-      : media.studio.interior;
+      : slug === "experience"
+        ? media.studio.interior
+        : media.studio.detail;
 
   return (
     <main id="main" tabIndex={-1} className={`inner-page inner-page-${slug}`}>
@@ -307,7 +309,9 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
         description={
           slug === "about"
             ? "An inclusive salon approach shaped around individual style, attentive conversation and care that fits everyday life."
-            : "From the first enquiry to the final review, the visit is guided by a clear conversation about your preferences and the details that matter."
+            : slug === "experience"
+              ? "From the first enquiry to the final review, the visit is guided by a clear conversation about your preferences and the details that matter."
+              : undefined
         }
         actions={
           slug === "about" ? (
@@ -319,7 +323,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
                 How a visit works <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </>
-          ) : (
+          ) : slug === "experience" ? (
             <>
               <Link className="inner-hero-action" href="#experience-flow">
                 See the visit flow <ArrowDown size={15} aria-hidden="true" />
@@ -328,7 +332,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
                 Ask the salon <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </>
-          )
+          ) : undefined
         }
       >
         {content.title}
