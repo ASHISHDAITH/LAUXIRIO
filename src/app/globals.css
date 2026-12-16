@@ -3846,3 +3846,18 @@ summary:focus-visible {
     padding-bottom: 92px;
   }
 }
+
+.vh-studio-chair {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 112px;
+  height: 112px;
+  pointer-events: none;
+  opacity: 0.85;
+}
+.vh-studio-chair canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

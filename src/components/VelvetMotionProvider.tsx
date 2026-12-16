@@ -141,7 +141,43 @@ export default function VelvetMotionProvider({ children }: { children: ReactNode
 
     ScrollTrigger.refresh();
 
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const magneticCleanups: Array<() => void> = [];
+    if (finePointer) {
+      const magneticButtons = document.querySelectorAll<HTMLElement>(".vh-button");
+      magneticButtons.forEach((btn) => {
+        const onMove = (e: PointerEvent) => {
+          const rect = btn.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+          const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
+          gsap.to(btn, {
+            x: dx,
+            y: dy,
+            duration: 0.45,
+            ease: "power3.out",
+          });
+        };
+        const onLeave = () => {
+          gsap.to(btn, {
+            x: 0,
+            y: 0,
+            duration: 0.65,
+            ease: "power3.out",
+          });
+        };
+        btn.addEventListener("pointermove", onMove);
+        btn.addEventListener("pointerleave", onLeave);
+        magneticCleanups.push(() => {
+          btn.removeEventListener("pointermove", onMove);
+          btn.removeEventListener("pointerleave", onLeave);
+          gsap.killTweensOf(btn);
+        });
+      });
+    }
+
     return () => {
+      magneticCleanups.forEach((fn) => fn());
       document.removeEventListener("click", onAnchorClick);
       ctx.revert();
       gsap.ticker.remove(onTick);

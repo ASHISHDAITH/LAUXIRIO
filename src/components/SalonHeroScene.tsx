@@ -22,6 +22,7 @@ import {
   Vector3,
 } from "three";
 import { craftScrollState } from "@/lib/craft-scroll";
+import { SalonCombModel, SalonScissorsModel } from "@/components/SalonModelLoader";
 
 /**
  * Velvet Salon and Spa — hero art direction object.
@@ -518,6 +519,8 @@ function Sculpture({
     <group ref={group} scale={fit} position={[0, baseY, 0]}>
       <Hairfall materials={materials} reducedMotion={reducedMotion} />
       <Basin />
+      <SalonScissorsModel />
+      <SalonCombModel />
     </group>
   );
 }

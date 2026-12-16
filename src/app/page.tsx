@@ -8,6 +8,7 @@ import CraftSectionMotion from "@/components/CraftSectionMotion";
 import StudioImageReveal from "@/components/StudioImageReveal";
 import VisitFaqPanel from "@/components/VisitFaqPanel";
 import FinalParticles from "@/components/FinalParticles";
+import StudioChair from "@/components/StudioChair";
 import WhatsAppInquiry from "@/components/WhatsAppInquiry";
 import { getSiteContent } from "@/lib/site-content";
 import { whatsappMessages } from "@/lib/whatsapp";
@@ -272,6 +273,7 @@ export default async function Home() {
           </span>
         </StudioImageReveal>
         <div className="vh-studio-copy">
+          <StudioChair />
           <p className="vh-section-label">The experience / Seawoods</p>
           <h2 id="vh-studio-title">
             A visit that
