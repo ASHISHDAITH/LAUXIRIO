@@ -58,3 +58,10 @@
 - The shared header is `src/components/SiteChrome.tsx`; do not create or reuse the retired `SiteHeader.tsx`. The active hero sculpture is `src/components/SalonHeroScene.tsx`; the unused `BeautyScene.tsx` was removed.
 - Service category controls expose accessible names including result counts; only the concise result count is a live status region. The service list itself must not be a live region. A reset action appears for active filters, and no-result states remain available.
 - The service enquiry fallback is `/contact`; when a verified number is configured, WhatsApp click-to-chat remains customer-initiated. Do not imply that the website schedules or confirms appointments.
+
+
+## Phase 39 — shared navigation interaction contract
+
+- `SiteChrome.tsx` marks a parent navigation route active when the current path is nested beneath it (for example, Journal on a journal detail page).
+- At mobile/tablet widths, opening the navigation locks background page scrolling. Closing via Escape restores the previous overflow style and returns focus to the menu button. Desktop navigation does not lock scrolling.
+- Regression coverage: `tests/unit/site-chrome.test.tsx` verifies nested active state, mobile scroll lock, Escape/focus restoration, and desktop non-locking.
