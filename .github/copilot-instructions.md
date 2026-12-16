@@ -182,3 +182,11 @@
 - The production origin fallback is defined in `src/lib/seo.ts` as the owner-confirmed Cloudflare Worker URL. `NEXT_PUBLIC_SITE_URL` is an optional build-time override for a verified custom domain or preview origin; do not leave the production build without an origin.
 - Every post-deploy AEO/GEO/SEO report must show the live `/llms.txt` status, `robots.txt` sitemap references, absolute canonicals and JSON-LD types. The GEO composite alone does not prove these individual outputs are correct.
 - The daily report consumes all three envelopes: `geo-audit.json`, `llms-txt.json` and `schema-validation.json`. Preserve all three in the workflow artifact.
+
+
+## Final AEO/GEO/SEO publishing rules
+
+- The only indexable routes are the explicit `indexable: true` entries in `src/config/seo-routes.json`. Keep draft journal pages, illustrative lookbook/staff artwork, unverified experience facilities and legal support pages out of the sitemap with `noindex,follow` until they are genuinely search-ready.
+- Maintain homepage FAQ copy in `src/config/homepage-faq.ts`; render that exact data to visitors and use it for FAQPage JSON-LD. Never add hidden questions or answers only for schema scoring.
+- Business identity is one linked Organization/LocalBusiness/BeautySalon node. The WebSite publisher must reference the same `@id`. Do not invent `logo`, `sameAs`, telephone, opening hours, geo coordinates, prices, ratings, reviews or staff identity.
+- Do not create FAQ schema to promise Google FAQ rich results or add `llms.txt` to chase Google rankings. Follow current official guidance: helpful people-first content, clear site structure, accurate local details, valid technical SEO and Search Console measurement.

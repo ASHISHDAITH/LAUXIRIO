@@ -112,6 +112,45 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
           Precision,<br /><em>made personal.</em>
         </InnerHero>
         <ServiceExplorer variant="page" services={site.services} />
+        <section className="inner-content story-content service-consultation-guide" aria-labelledby="service-consultation-title">
+          <p className="eyebrow">Before you enquire</p>
+          <h2 id="service-consultation-title">Make the consultation useful.</h2>
+          <p className="lead">
+            The menu is unisex and organised around the result you have in mind. A clear
+            starting point helps the salon discuss a suitable service and confirm its
+            practical details with you.
+          </p>
+          <div className="story-content-grid">
+            <article>
+              <h2>1. Share the result you want.</h2>
+              <p>
+                Describe the shape, length, tone, texture or occasion you have in mind.
+                A reference image can help explain the direction; say which details you
+                like rather than expecting an identical result.
+              </p>
+            </article>
+            <article>
+              <h2>2. Explain your current routine.</h2>
+              <p>
+                Share how you currently wear and maintain your hair, what you would like
+                to keep, and what you want to change. This gives the salon context for
+                discussing cut, colour, care or styling options.
+              </p>
+            </article>
+            <article>
+              <h2>3. Confirm the plan before visiting.</h2>
+              <p>
+                Ask the salon to confirm the proposed service, inclusions, timing,
+                availability and any applicable price directly. The website does not
+                display live appointment slots or confirm bookings.
+              </p>
+            </article>
+          </div>
+          <p>
+            Velvet Salon and Spa is in Seawoods, Navi Mumbai. See the confirmed address
+            and enquiry route on the <Link href="/contact">Contact &amp; Location page</Link>.
+          </p>
+        </section>
       </main>
     );
   }

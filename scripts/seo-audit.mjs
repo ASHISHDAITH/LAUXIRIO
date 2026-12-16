@@ -155,6 +155,12 @@ function checkBusinessSchema(nodes, business, origin, errors) {
     return;
   }
 
+  const salonTypes = [].concat(salon["@type"] ?? []);
+  for (const type of ["Organization", "LocalBusiness", "BeautySalon"]) {
+    if (!salonTypes.includes(type)) {
+      addFinding(errors, `Business entity is missing the ${type} type.`);
+    }
+  }
   if (salon.name !== business.name) addFinding(errors, "BeautySalon name differs from business.ts.");
   if (salon.hasMap !== business.mapsUrl) addFinding(errors, "BeautySalon Maps URL differs from business.ts.");
   const address = salon.address ?? {};
@@ -174,9 +180,15 @@ function checkBusinessSchema(nodes, business, origin, errors) {
   if (origin) {
     const expectedUrl = new URL("/", origin).toString();
     if (salon.url !== expectedUrl) addFinding(errors, "BeautySalon URL does not match the configured site origin.");
+    const expectedBusinessId = new URL("/#business", origin).toString();
+    if (salon["@id"] !== expectedBusinessId) {
+      addFinding(errors, "BeautySalon @id must be the stable homepage business entity.");
+    }
     const site = nodes.find((node) => [].concat(node["@type"] ?? []).includes("WebSite"));
     if (!site || site.url !== expectedUrl) {
       addFinding(errors, "WebSite structured data is missing or has the wrong URL.");
+    } else if (site.publisher?.["@id"] !== expectedBusinessId) {
+      addFinding(errors, "WebSite publisher must reference the same verified business entity.");
     }
   } else if (salon.url !== undefined) {
     addFinding(errors, "Business URL is present even though no site origin is configured.");
@@ -185,6 +197,28 @@ function checkBusinessSchema(nodes, business, origin, errors) {
   for (const key of ["aggregateRating", "review", "telephone", "openingHours", "openingHoursSpecification", "geo", "sameAs"]) {
     if (salon[key] !== undefined) {
       addFinding(errors, `BeautySalon contains unsupported or unverified property "${key}".`);
+    }
+  }
+}
+
+function checkHomepageFaqSchema(nodes, errors) {
+  const faq = nodes.find((node) => [].concat(node["@type"] ?? []).includes("FAQPage"));
+  if (!faq) {
+    addFinding(errors, "Homepage FAQPage structured data is missing.");
+    return;
+  }
+  const questions = Array.isArray(faq.mainEntity) ? faq.mainEntity : [];
+  if (questions.length < 4) {
+    addFinding(errors, "Homepage FAQPage must include the visible core visitor questions.");
+  }
+  for (const question of questions) {
+    if (
+      ![].concat(question["@type"] ?? []).includes("Question") ||
+      typeof question.name !== "string" ||
+      typeof question.acceptedAnswer?.text !== "string"
+    ) {
+      addFinding(errors, "Homepage FAQPage contains an incomplete Question/Answer pair.");
+      break;
     }
   }
 }
@@ -468,6 +502,7 @@ async function main() {
   if (rootRecord) {
     const schemaNodes = extractJsonLd(rootRecord.html, "/", errors);
     checkBusinessSchema(schemaNodes, business, origin, errors);
+    checkHomepageFaqSchema(schemaNodes, errors);
   }
 
   const sitemapResponse = await fetch(new URL("/sitemap.xml", baseUrl));

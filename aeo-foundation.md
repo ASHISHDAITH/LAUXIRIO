@@ -15,7 +15,7 @@ Velvet Salon and Spa is a unisex salon in Seawoods, Navi Mumbai, with a configur
 - **Address:** Shop No. 4, Krishna Changa Naik Marg, Seawoods West, Sector 44A, Seawoods, Navi Mumbai, Maharashtra 400706, India (owner confirmed).
 - **Maps:** The configured URL is an address-search URL. It is not a verified Maps place pin or Place ID.
 - **Founded / owner / key people:** Not supplied or verified.
-- **Current public website origin:** https://velvet-salon-spa.noa660219.workers.dev (owner-confirmed Cloudflare Worker URL). Verify that build-time `NEXT_PUBLIC_SITE_URL` matches by checking live canonical, social and sitemap output; the public URL does not itself prove that configuration is correct.
+- **Current public website origin:** https://velvet-salon-spa.noa660219.workers.dev (owner-confirmed Cloudflare Worker URL and default in `src/lib/seo.ts`). A verified custom domain can override it with build-time `NEXT_PUBLIC_SITE_URL`. Check live canonical, social and sitemap output after every Worker deployment.
 - **Canonical social/review profiles:** None supplied or verified.
 
 ## Offering
@@ -72,7 +72,7 @@ Examples include finding a unisex salon in Seawoods, checking the confirmed addr
 
 ## Current AI-visibility baseline
 
-**Not measured as of 2026-11-29.** No verified ChatGPT, Perplexity, Gemini, Claude or Google AI Overviews response/citation baseline is recorded. Do not infer presence or absence from the installed skills. Capture dated responses and source URLs in `docs/AI_VISIBILITY_TRACKER.csv`.
+**Actual answer-engine citations are not measured as of 2026-12-17.** The first live GEO readiness audit on 2026-12-16 scored 59/100 (fair) across 4/4 successfully crawled pages. That is a third-party technical/content-readiness assessment; it does not record whether ChatGPT, Perplexity, Gemini, Claude or Google AI Overviews actually cited or recommended the salon. Do not infer citation presence or absence from the GEO score. Record dated engine/product mode, exact prompt, location context, answer and cited URLs in `docs/AI_VISIBILITY_TRACKER.csv`.
 
 ## Voice & boundaries
 
@@ -89,9 +89,9 @@ Examples include finding a unisex salon in Seawoods, checking the confirmed addr
 - **Rendering:** Server Components by default; client components for navigation, WhatsApp enquiry composer, service/gallery filters and WebGL scene.
 - **CMS:** No external CMS configured; page/service content is maintained in repository configuration.
 - **Crawler policy:** `src/app/robots.ts` permits general root crawling and disallows internal `/api/` paths. Actual CDN/WAF behavior and verified AI-crawler fetch access are unknown.
-- **Structured data:** `BeautySalon` JSON-LD is generated from `src/config/business.ts`; only confirmed facts should be included.
+- **Structured data:** one linked `Organization` / `LocalBusiness` / `BeautySalon` entity and a `WebSite` node are generated from `src/config/business.ts`. The homepage FAQ schema is generated from the same content as its visible Q&A. Only confirmed facts and visible page content belong in JSON-LD.
 - **Search audit:** `npm run seo:audit`, `npm run seo:check`, `npm run search:cluster` and `npm run search:cluster:strict` provide local checks. The daily GitHub Actions live audit uses the pinned `seomator-geo-audit==1.2.1` CLI and checks the Cloudflare Worker without calling paid AI APIs.
-- **AI context file:** `public/llms.txt` lists the main public pages and confirmed business/service facts. It is optional context, not a ranking factor or guarantee.
+- **AI context file:** `public/llms.txt` lists only the four search-ready pages and confirmed business/service facts. It is optional context, not a Google ranking factor or guarantee.
 - **External analytics:** Search Console, Bing Webmaster Tools and AI referral analytics are not connected.
 
 ## Assumptions to verify
@@ -99,4 +99,13 @@ Examples include finding a unisex salon in Seawoods, checking the confirmed addr
 - (assumption) Local customers search using “salon in Seawoods” and service-specific phrasing. Validate with Search Console/customer questions.
 - (assumption) The salon serves customers across nearby Navi Mumbai localities. Do not name specific service areas until the owner confirms them.
 - (assumption) Consultation-led language reflects actual salon operations. Confirm the staff process before making stronger claims.
-- The exact Google Maps place pin, website production origin, official social accounts, phone/email, hours, prices, service durations, staff, reviews and competitor set remain unverified.
+- The exact Google Maps place pin, any custom domain, official social accounts, phone/email, hours, prices, service durations, staff, reviews and competitor set remain unverified.
+
+
+## Final search-readiness policy (17 December 2026)
+
+- **Indexable routes:** Home, About, Services and Contact are the only intended indexable landing pages. Gallery, Artists, Experience, Journal and Privacy remain available to visitors but are marked `noindex,follow` and excluded from the XML sitemap while they contain illustrative concepts, unverified staff/facility information, draft articles or legal support content.
+- **AEO content:** The homepage's five visible visitor questions and answers are sourced from `src/config/homepage-faq.ts`; the server-rendered FAQPage JSON-LD uses the same data. The Services page explains what a visitor should share during a consultation and which operational details must be confirmed directly.
+- **Local entity:** JSON-LD declares a single entity with Organization, LocalBusiness and BeautySalon types, plus a WebSite publisher reference. No logo, `sameAs`, phone, opening hours, coordinates, reviews or ratings are included without evidence.
+- **Google guidance:** Do not add schema, `llms.txt`, word counts or keyword variants merely to chase an AI score. Keep markup aligned with visible content and prioritize helpful, factual pages. Google Search Console and Bing Webmaster Tools are not yet connected.
+- **Monitoring:** Treat GEO score as a third-party technical/content-readiness indicator, not rank, traffic or AI citation measurement. Keep manual dated answer-engine observations separate.

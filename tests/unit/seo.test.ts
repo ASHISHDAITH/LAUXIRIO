@@ -3,9 +3,12 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   buildPageMetadata,
   createBusinessStructuredData,
+  createHomepageFaqStructuredData,
   getSiteOrigin,
   serializeJsonLd,
 } from "@/lib/seo";
+import { homepageFaqItems } from "@/config/homepage-faq";
+import { getPageMetadata, publicSeoRoutes } from "@/config/seo";
 
 const originalOrigin = process.env.NEXT_PUBLIC_SITE_URL;
 
@@ -95,7 +98,7 @@ describe("createBusinessStructuredData", () => {
     expect(data["@context"]).toBe("https://schema.org");
     const graph = data["@graph"] as Array<Record<string, unknown>>;
     expect(graph).toHaveLength(2);
-    expect(graph[0]["@type"]).toEqual(["Organization", "BeautySalon"]);
+    expect(graph[0]["@type"]).toEqual(["Organization", "LocalBusiness", "BeautySalon"]);
     expect(graph[0]["@id"]).toBe(
       "https://velvet-salon-spa.noa660219.workers.dev/#business",
     );
@@ -105,12 +108,12 @@ describe("createBusinessStructuredData", () => {
     });
   });
 
-  it("returns a graph with WebSite and BeautySalon when an origin is set", () => {
+  it("returns a graph with WebSite and Organization/LocalBusiness/BeautySalon when an origin is set", () => {
     process.env.NEXT_PUBLIC_SITE_URL = "https://example.com";
     const data = createBusinessStructuredData();
     const graph = data["@graph"] as Array<Record<string, unknown>>;
     expect(Array.isArray(graph)).toBe(true);
-    expect(graph[0]["@type"]).toEqual(["Organization", "BeautySalon"]);
+    expect(graph[0]["@type"]).toEqual(["Organization", "LocalBusiness", "BeautySalon"]);
     expect(graph[1]["@type"]).toBe("WebSite");
   });
 });
@@ -124,5 +127,37 @@ describe("serializeJsonLd", () => {
 
   it("round-trips a plain object", () => {
     expect(JSON.parse(serializeJsonLd({ a: 1 }))).toEqual({ a: 1 });
+  });
+});
+
+describe("search indexation policy", () => {
+  it("keeps only complete, fact-supported core pages indexable", () => {
+    const indexable = publicSeoRoutes
+      .filter((route) => route.indexable)
+      .map((route) => route.path);
+    expect(indexable).toEqual(["/", "/about", "/services", "/contact"]);
+  });
+
+  it("keeps draft and illustrative supporting pages noindex without canonicals", () => {
+    for (const path of ["/gallery", "/artists", "/experience", "/journal", "/privacy"]) {
+      const metadata = getPageMetadata(path);
+      expect(metadata.robots).toEqual({ index: false, follow: true });
+      expect(metadata.alternates).toEqual({});
+    }
+  });
+});
+
+describe("homepage FAQ structured data", () => {
+  it("matches the visible homepage Q&A and includes complete accepted answers", () => {
+    const faq = createHomepageFaqStructuredData();
+    expect(faq["@type"]).toBe("FAQPage");
+    expect(faq["@id"]).toBe("https://velvet-salon-spa.noa660219.workers.dev/#homepage-faq");
+    const entities = faq.mainEntity as Array<Record<string, unknown>>;
+    expect(entities).toHaveLength(homepageFaqItems.length);
+    for (const [index, item] of homepageFaqItems.entries()) {
+      expect(entities[index]["@type"]).toBe("Question");
+      expect(entities[index].name).toBe(item.question);
+      expect((entities[index].acceptedAnswer as Record<string, unknown>).text).toBe(item.answer);
+    }
   });
 });

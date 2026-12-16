@@ -22,6 +22,28 @@ The owner-confirmed public Cloudflare Worker URL is:
 
 This is the read-only live crawl target and the default origin in `src/lib/seo.ts`. Canonical URLs, Open Graph URLs, the `robots.txt` sitemap reference, sitemap entries and JSON-LD therefore receive an absolute production origin even when `NEXT_PUBLIC_SITE_URL` is unset. A verified custom domain can override it at build time through `NEXT_PUBLIC_SITE_URL`. Verify the live outputs and `/llms.txt` after each production deployment.
 
+## Indexation and content-readiness policy
+
+The XML sitemap is intentionally limited to four search-ready routes: `/`, `/about`, `/services` and `/contact`.
+
+The following supporting routes remain reachable through site navigation but carry `noindex,follow` and are omitted from the sitemap until their content is fit to stand as a search landing page:
+
+- `/gallery`: current images are illustrative studio concepts, not client portfolio results.
+- `/artists`: role labels and artwork are illustrative; verified staff identities and biographies are not yet supplied.
+- `/experience`: concept copy is present, but real facilities and accessibility details are unconfirmed.
+- `/journal` and its articles: previews remain drafts until owner review and publication.
+- `/privacy`: legal/support content is available to visitors but is not a search acquisition page.
+
+Revisit this policy when approved salon photography, verified artist profiles, confirmed facility/accessibility details or owner-approved published articles are available. Do not remove a noindex directive merely to increase the sitemap count.
+
+## AEO answer content and structured data
+
+The homepage's visible “Before you visit” Q&A is the source of its `FAQPage` JSON-LD. Both are generated from `src/config/homepage-faq.ts` so questions and accepted answers cannot drift. The service page provides a short, visible consultation guide that explains what a visitor should share and which practical details must be confirmed directly.
+
+The business entity is one linked node typed as `Organization`, `LocalBusiness` and the specific `BeautySalon` subtype, with a `WebSite` node publishing from the same stable `@id`. The graph deliberately does not invent a logo, `sameAs` accounts, phone, hours, geo coordinates, prices, reviews or ratings. Add those properties only after owner verification.
+
+FAQ markup mirrors visible answers; it is not a promise of Google FAQ rich results. Google says its generative AI features do not require special schema or `llms.txt` and recommends foundational SEO, helpful people-first content and Search Console monitoring.
+
 ## Pinned GEO audit tool
 
 The daily workflow installs `seomator-geo-audit==1.2.1` from the MIT-licensed upstream project [seo-skills/geo-audit-skill](https://github.com/seo-skills/geo-audit-skill). The upstream commit is pinned at `17fd0d29d41317c07e6d3b64daa99756ddcabc46`; provenance and the license information are recorded in `.github/skills/geo-search-audit/UPSTREAM.md`.
@@ -102,4 +124,4 @@ The owner has not supplied verified public telephone/email, opening hours, servi
 - [OpenAI: crawler documentation](https://developers.openai.com/api/docs/bots)
 - [Bing Webmaster Guidelines](https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a)
 
-Google's current guidance is that established SEO fundamentals remain applicable to AI features in Search; there are no special schema or llms.txt requirements that guarantee inclusion. Focus on accurate, helpful, indexable content and sound technical delivery.
+Google's current guidance is that established SEO fundamentals remain applicable to AI features in Search. It says llms.txt and special AI markup are not required for Google visibility; structured data remains useful where it accurately describes visible content and supports eligible search features. Focus on accurate, helpful, indexable content and sound technical delivery. Measure Google Search performance in Search Console rather than inferring it from a third-party GEO score.

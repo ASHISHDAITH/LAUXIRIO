@@ -944,3 +944,14 @@ decisions. It references, and does not replace, `docs/DESIGN_SYSTEM.md`,
 - Daily Markdown reporting now surfaces the separate `llms-txt.json` response and schema-validation verdict/types so 404s and schema results cannot be hidden inside raw artifacts.
 - Added unit coverage for fallback canonicals, entity graph identity, report contents and missing evidence.
 - Source change only: no Cloudflare deployment was performed by the repository editor. The fixes become live after an authenticated Worker deployment and must then be confirmed by a fresh live audit.
+
+
+## Phase 40 — AEO/GEO/SEO final polish (17 December 2026)
+
+- Updated indexation policy: only Home, About, Services and Contact are indexable. Gallery, Artists, Experience, Journal and Privacy remain reachable but use `noindex,follow` and are excluded from the sitemap while they are illustrative, incomplete, draft or support-only.
+- Services metadata now explicitly describes the unisex salon service intent in Seawoods, Navi Mumbai. The Services page includes a short consultation guide: share desired result, current routine and confirm scope/inclusions/timing/availability/price directly.
+- Homepage FAQ data is centralized in `src/config/homepage-faq.ts`; the same five questions/answers render as visible details and as server-rendered FAQPage JSON-LD. The FAQ markup is descriptive only and makes no promise of Google FAQ rich results.
+- Business JSON-LD now declares one linked node as Organization + LocalBusiness + BeautySalon, plus a WebSite node pointing to the same business entity. No fabricated logo, sameAs, telephone, opening hours, coordinates, service prices, reviews or ratings.
+- SEO audit checks the explicit entity types, stable business @id, WebSite publisher reference and completeness of the visible FAQ structured data.
+- `public/llms.txt` now prioritizes the four search-ready pages and clearly identifies draft/illustrative pages as excluded from the index.
+- Google Search Console and Bing Webmaster Tools are still owner-side setup tasks. Do not infer actual rankings, impressions or AI citations from the GEO score.
