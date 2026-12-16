@@ -896,3 +896,13 @@ decisions. It references, and does not replace, `docs/DESIGN_SYSTEM.md`,
 - Reference synthesis is recorded in `docs/REFERENCE_DESIGN_ANALYSIS.md`; implementation scope in `docs/COMPLETE_EXPERIENCE_UPGRADE.md`; release checklist in `production/PHASE32_COMPLETE_EXPERIENCE_QA.md`.
 - Preserve all established facts and integration boundaries. No backend/Supabase/database/API/auth/payment/CRM/booking/env/deployment changes and no new dependencies.
 - Do not mark this phase production-ready until local lint, typecheck, tests, build, responsive browser QA and Vercel preview inspection are complete.
+
+
+## Phase 36 — Cloudflare-only hosting and Vercel cleanup (16 December 2026)
+
+- Owner confirmed that the live website is deployed on Cloudflare and that the Vercel project was deleted.
+- Cloudflare Workers via OpenNext is the repository's only deployment target. `wrangler.jsonc` is the deployment configuration; `npm run preview`, `npm run deploy` and `npm run upload` are the supported Wrangler scripts.
+- Removed the unused Vercel starter asset at `public/vercel.svg` and the obsolete `.vercel` ignore entry. No Vercel-specific config, deployment workflow or Vercel package dependency was used by the app.
+- Kept third-party skill attribution and historic phase reports intact; those references document upstream sources and prior decisions, not an active hosting integration.
+- GitHub's Vercel App installation and the repository Website/Homepage metadata are account/repository settings, not tracked source files. They must be checked separately. The production Cloudflare hostname is not present in the repository and must not be guessed for canonical metadata.
+- No app code, Cloudflare configuration, environment values, secrets, Supabase settings, routes, SEO configuration or production deployment settings were changed.
