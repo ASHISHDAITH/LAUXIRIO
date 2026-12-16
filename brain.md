@@ -926,3 +926,10 @@ decisions. It references, and does not replace, `docs/DESIGN_SYSTEM.md`,
 - Added ignore rules for private `*.key`, `*.secret` and `*.bak` files. Wrangler rules remain unchanged and no Vercel artefacts were reintroduced.
 - Updated current agent/design/search guidance to describe WhatsApp click-to-chat and `/contact` fallback; there is no website booking form or schedule.
 - No dependencies, APIs, database/Supabase policies, auth, payment, CRM, Cloudflare configuration, environment secrets or production deployment changed.
+
+
+## Phase 39 — navigation refinement follow-up (16 December 2026)
+
+- Improved current-route recognition in `SiteChrome.tsx` so nested article pages keep their parent navigation item active.
+- Mobile/tablet menu opening now locks background scrolling and releases the previous body overflow value on close; Escape returns focus to the menu trigger.
+- Desktop menu state does not lock document scrolling. Regression tests are in `tests/unit/site-chrome.test.tsx`.
