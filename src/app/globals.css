@@ -3652,3 +3652,197 @@ footer .footer-brand { color: var(--porcelain); }
     transform: none;
   }
 }
+
+/* ── Step 1: 12-col 1320px grid, typography >= 15px/11px, header, asymmetric services, studio overlap, 44px targets ── */
+:root {
+  --content-max: 1320px;
+}
+
+body:has(main.velvet-home) .nav-wrap:not(.scrolled) {
+  background: linear-gradient(180deg, rgba(17, 17, 15, 0.72) 0%, rgba(17, 17, 15, 0.22) 70%, transparent 100%);
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+}
+.nav-wrap.scrolled,
+body:has(main.velvet-home) .nav-wrap.scrolled {
+  background: rgba(17, 17, 15, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(244, 239, 231, 0.14);
+}
+
+.vh-menu,
+.vh-craft,
+.vh-studio,
+.vh-visit,
+.vh-final,
+.inner-content {
+  padding-block: clamp(80px, 10vw, 160px);
+}
+
+.vh-menu-heading,
+.vh-service-grid-wrap,
+.vh-secondary-services,
+.vh-menu-note,
+.vh-craft,
+.vh-studio,
+.vh-visit,
+.inner-content > * {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+/* Typography minimums: >= 15px body, >= 11px labels */
+.vh-hero-lead,
+.vh-menu-intro p,
+.vh-craft-copy > p:not(.vh-section-label):not(.vh-craft-disclosure),
+.vh-studio-copy > p:not(.vh-section-label),
+.vh-visit-panel details p,
+.story-content p,
+.service-detail p {
+  font-size: max(15px, 0.95rem);
+  line-height: 1.75;
+}
+
+.vh-kicker,
+.vh-section-label,
+.vh-service-band,
+.vh-service-card-index,
+.vh-service-card-concept,
+.vh-studio-image-note,
+.vh-hero-image-caption,
+.vh-hero-scroll,
+.eyebrow,
+.image-disclosure {
+  font-size: max(11px, 0.6875rem);
+}
+
+/* 44px minimum touch targets & visible focus states */
+.vh-button,
+.vh-inline-link,
+.vh-service-card-footer a,
+.vh-service-card-enquire,
+.nav-links a,
+.nav-inquiry,
+.text-link,
+.service-tabs button,
+.vh-visit-panel summary {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.vh-visit-panel summary {
+  display: flex;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #c8a878;
+  outline-offset: 3px;
+}
+
+/* Asymmetric editorial service grid: 1 large featured card + 3 smaller cards */
+@media (min-width: 981px) {
+  .vh-service-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .vh-service-card {
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
+  }
+  .vh-service-card:first-child {
+    grid-column: span 6;
+    grid-row: span 2;
+  }
+  .vh-service-card:nth-child(2) {
+    grid-column: span 6;
+  }
+  .vh-service-card:nth-child(3),
+  .vh-service-card:nth-child(4) {
+    grid-column: span 3;
+  }
+  .vh-service-card:first-child .vh-service-card-visual {
+    flex: 1;
+    min-height: 520px;
+  }
+  .vh-service-card:not(:first-child) .vh-service-card-visual {
+    height: 260px;
+    min-height: 260px;
+  }
+}
+
+/* Craft 3 progressive steps */
+.vh-craft-steps {
+  list-style: none;
+  margin: 24px 0 32px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  border-top: 1px solid rgba(244, 239, 231, 0.14);
+  padding-top: 18px;
+}
+.vh-craft-steps li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  opacity: 0.56;
+  transition: opacity 0.35s ease;
+}
+.vh-craft-steps li.is-active {
+  opacity: 1;
+}
+.vh-craft-steps li span {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--vh-champagne);
+}
+.vh-craft-steps li strong {
+  display: block;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--porcelain);
+}
+.vh-craft-steps li small {
+  display: block;
+  font-size: 13px;
+  color: rgba(244, 239, 231, 0.72);
+}
+
+/* Studio: large image with overlapping editorial panel on desktop */
+@media (min-width: 821px) {
+  .vh-studio {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: center;
+    padding-inline: clamp(24px, 5vw, 68px);
+  }
+  .vh-studio-image {
+    grid-column: 1 / 9;
+    grid-row: 1;
+    min-height: 600px;
+  }
+  .vh-studio-copy {
+    grid-column: 7 / 13;
+    grid-row: 1;
+    position: relative;
+    z-index: 2;
+    background: rgba(17, 17, 15, 0.94);
+    border: 1px solid rgba(200, 168, 120, 0.26);
+    padding: clamp(36px, 4vw, 60px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+  }
+}
+
+/* Mobile bottom bar clearance so sticky bar never covers footer content */
+@media (max-width: 820px) {
+  footer#contact {
+    padding-bottom: 92px;
+  }
+}

@@ -20,7 +20,14 @@ export default function CraftSectionMotion({
 
     const section = wrapper.querySelector<HTMLElement>(".vh-craft");
     const stageCount = wrapper.querySelector<HTMLElement>("[data-craft-stage-index]");
+    const stepItems = Array.from(wrapper.querySelectorAll<HTMLElement>("[data-craft-step]"));
     if (!section) return;
+
+    const setActiveStep = (activeIndex: number) => {
+      stepItems.forEach((item, idx) => {
+        item.classList.toggle("is-active", idx === activeIndex);
+      });
+    };
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion) {
@@ -42,10 +49,13 @@ export default function CraftSectionMotion({
           if (stageCount) {
             if (self.progress < 0.33) {
               stageCount.textContent = "01 — 03 · Straight";
+              setActiveStep(0);
             } else if (self.progress < 0.66) {
               stageCount.textContent = "02 — 03 · Wavy";
+              setActiveStep(1);
             } else {
               stageCount.textContent = "03 — 03 · Curled";
+              setActiveStep(2);
             }
           }
         },

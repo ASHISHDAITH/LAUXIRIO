@@ -224,6 +224,29 @@ export default async function Home() {
             Hair is shape, texture and movement. A good consultation starts with the
             finish you want, how you wear your hair and the routine you want to keep.
           </p>
+          <ol className="vh-craft-steps" aria-label="Hair movement stages">
+            <li data-craft-step="0" className="is-active">
+              <span>01</span>
+              <div>
+                <strong>Straight</strong>
+                <small>Clean architectural fall and controlled line</small>
+              </div>
+            </li>
+            <li data-craft-step="1">
+              <span>02</span>
+              <div>
+                <strong>Wavy</strong>
+                <small>Soft movement and natural dimensional bend</small>
+              </div>
+            </li>
+            <li data-craft-step="2">
+              <span>03</span>
+              <div>
+                <strong>Curled</strong>
+                <small>Defined volume, bounce and sculpted texture</small>
+              </div>
+            </li>
+          </ol>
           <Link href="/services" className="vh-inline-link vh-inline-link-light">
             Explore the service menu <ArrowRight size={16} aria-hidden="true" />
           </Link>
