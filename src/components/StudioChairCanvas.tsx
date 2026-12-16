@@ -2,7 +2,7 @@
 
 import { Canvas } from "@react-three/fiber";
 import { useEffect, useRef, useState } from "react";
-import { SalonChairModel } from "@/components/SalonModelLoader";
+import { SalonFeminineHairModel } from "@/components/SalonModelLoader";
 
 function detectWebGL(): boolean {
   if (typeof window === "undefined") return false;
@@ -80,7 +80,7 @@ export default function StudioChairCanvas() {
         <ambientLight intensity={0.7} />
         <directionalLight position={[3, 4, 3]} intensity={1.8} color="#f4efe7" />
         <directionalLight position={[-3, 1, -2]} intensity={0.9} color="#9c8061" />
-        <SalonChairModel />
+        <SalonFeminineHairModel />
       </Canvas>
     </div>
   );

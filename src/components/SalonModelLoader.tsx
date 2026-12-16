@@ -2,8 +2,8 @@
 
 import { useGLTF } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
-import { Component, Suspense, useRef, type ReactNode } from "react";
-import type { Group } from "three";
+import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { CatmullRomCurve3, Group, TubeGeometry, Vector2, Vector3 } from "three";
 import { craftScrollState } from "@/lib/craft-scroll";
 
 class ModelErrorBoundary extends Component<
@@ -22,6 +22,42 @@ class ModelErrorBoundary extends Component<
 function GltfAsset({ url, scale = 1 }: { url: string; scale?: number }) {
   const { scene } = useGLTF(url);
   return <primitive object={scene} scale={scale} />;
+}
+
+function OptionalGltfModel({
+  url,
+  scale = 1,
+  fallback,
+}: {
+  url: string;
+  scale?: number;
+  fallback: ReactNode;
+}) {
+  const [available, setAvailable] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch(url, { method: "HEAD" })
+      .then((res) => {
+        if (active && res.ok) setAvailable(true);
+      })
+      .catch(() => {
+        // Keep procedural placeholder when .glb is not yet present
+      });
+    return () => {
+      active = false;
+    };
+  }, [url]);
+
+  if (!available) return <>{fallback}</>;
+
+  return (
+    <ModelErrorBoundary fallback={fallback}>
+      <Suspense fallback={fallback}>
+        <GltfAsset url={url} scale={scale} />
+      </Suspense>
+    </ModelErrorBoundary>
+  );
 }
 
 function ProceduralScissors() {
@@ -74,7 +110,6 @@ function ProceduralComb() {
     if (!combRef.current) return;
     const p = craftScrollState.progress;
     const t = clock.getElapsedTime();
-    // Passes smoothly from crown to tips along the hair strands on scroll
     combRef.current.position.y = 1.05 - p * 1.9 + Math.sin(t * 0.5) * 0.03;
     combRef.current.position.x = 0.72 + Math.sin(p * Math.PI) * 0.28;
     combRef.current.rotation.z = -0.28 + p * 0.22;
@@ -106,27 +141,22 @@ function ProceduralChair() {
 
   return (
     <group ref={chairRef} position={[0, -0.35, 0]} scale={0.9}>
-      {/* Pedestal base */}
       <mesh position={[0, -0.75, 0]}>
         <cylinderGeometry args={[0.48, 0.52, 0.06, 36]} />
         <meshStandardMaterial color="#c8a878" metalness={0.88} roughness={0.22} />
       </mesh>
-      {/* Hydraulic column */}
       <mesh position={[0, -0.4, 0]}>
         <cylinderGeometry args={[0.08, 0.08, 0.68, 24]} />
         <meshStandardMaterial color="#b3946e" metalness={0.85} roughness={0.28} />
       </mesh>
-      {/* Seat cushion */}
       <mesh position={[0, -0.02, 0]}>
         <boxGeometry args={[0.78, 0.14, 0.72]} />
         <meshStandardMaterial color="#1a1916" metalness={0.15} roughness={0.74} />
       </mesh>
-      {/* Backrest */}
       <mesh position={[0, 0.42, -0.32]} rotation={[-0.12, 0, 0]}>
         <boxGeometry args={[0.74, 0.78, 0.12]} />
         <meshStandardMaterial color="#1a1916" metalness={0.15} roughness={0.74} />
       </mesh>
-      {/* Gold armrests */}
       <mesh position={[-0.41, 0.22, -0.02]}>
         <boxGeometry args={[0.05, 0.06, 0.6]} />
         <meshStandardMaterial color="#c8a878" metalness={0.86} roughness={0.24} />
@@ -141,30 +171,113 @@ function ProceduralChair() {
 
 export function SalonScissorsModel() {
   return (
-    <ModelErrorBoundary fallback={<ProceduralScissors />}>
-      <Suspense fallback={<ProceduralScissors />}>
-        <GltfAsset url="/models/salon-scissors.glb" scale={0.65} />
-      </Suspense>
-    </ModelErrorBoundary>
+    <OptionalGltfModel
+      url="/models/salon-scissors.glb"
+      scale={0.65}
+      fallback={<ProceduralScissors />}
+    />
   );
 }
 
 export function SalonCombModel() {
   return (
-    <ModelErrorBoundary fallback={<ProceduralComb />}>
-      <Suspense fallback={<ProceduralComb />}>
-        <GltfAsset url="/models/salon-comb.glb" scale={0.75} />
-      </Suspense>
-    </ModelErrorBoundary>
+    <OptionalGltfModel
+      url="/models/salon-comb.glb"
+      scale={0.75}
+      fallback={<ProceduralComb />}
+    />
   );
 }
 
 export function SalonChairModel() {
   return (
-    <ModelErrorBoundary fallback={<ProceduralChair />}>
-      <Suspense fallback={<ProceduralChair />}>
-        <GltfAsset url="/models/salon-chair.glb" scale={0.85} />
-      </Suspense>
-    </ModelErrorBoundary>
+    <OptionalGltfModel
+      url="/models/salon-chair.glb"
+      scale={0.85}
+      fallback={<ProceduralChair />}
+    />
+  );
+}
+
+function ProceduralFeminineHairSculpture() {
+  const rootRef = useRef<Group>(null);
+
+  const bustProfile = useMemo(
+    () => [
+      new Vector2(0, -0.85),
+      new Vector2(0.52, -0.85),
+      new Vector2(0.42, -0.58),
+      new Vector2(0.18, -0.32),
+      new Vector2(0.16, -0.1),
+      new Vector2(0.24, 0.14),
+      new Vector2(0.22, 0.38),
+      new Vector2(0, 0.48),
+    ],
+    [],
+  );
+
+  const hairRibbons = useMemo(() => {
+    const geometries: TubeGeometry[] = [];
+    const count = 16;
+    for (let i = 0; i < count; i++) {
+      const angle = (i / count) * Math.PI * 1.45 - Math.PI * 0.725 + Math.PI;
+      const spread = 0.25 + (i % 3) * 0.04;
+      const points: Vector3[] = [];
+      for (let s = 0; s <= 6; s++) {
+        const u = s / 6;
+        const r = 0.14 + Math.sin(u * Math.PI * 0.85) * spread;
+        const wave = Math.sin(u * Math.PI * 2.2 + i * 0.6) * 0.055;
+        points.push(
+          new Vector3(
+            Math.sin(angle) * r + wave,
+            0.46 - u * 1.15,
+            Math.cos(angle) * r * 0.88 - 0.04,
+          ),
+        );
+      }
+      geometries.push(new TubeGeometry(new CatmullRomCurve3(points), 28, 0.014, 6, false));
+    }
+    return geometries;
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      hairRibbons.forEach((g) => g.dispose());
+    };
+  }, [hairRibbons]);
+
+  useFrame(({ clock }) => {
+    if (!rootRef.current) return;
+    const t = clock.getElapsedTime();
+    rootRef.current.rotation.y = Math.sin(t * 0.35) * 0.45;
+    rootRef.current.position.y = Math.sin(t * 0.6) * 0.04;
+  });
+
+  return (
+    <group ref={rootRef} position={[0, 0.08, 0]} scale={0.95}>
+      <mesh>
+        <latheGeometry args={[bustProfile, 40]} />
+        <meshStandardMaterial color="#1f1a16" metalness={0.22} roughness={0.58} />
+      </mesh>
+      {hairRibbons.map((geo, idx) => (
+        <mesh key={idx} geometry={geo}>
+          <meshStandardMaterial
+            color={idx % 3 === 0 ? "#e6d3b3" : idx % 3 === 1 ? "#d4a988" : "#c8a878"}
+            metalness={0.78}
+            roughness={0.24}
+          />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+export function SalonFeminineHairModel() {
+  return (
+    <OptionalGltfModel
+      url="/models/salon-female-hair.glb"
+      scale={0.95}
+      fallback={<ProceduralFeminineHairSculpture />}
+    />
   );
 }
