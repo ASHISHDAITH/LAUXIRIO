@@ -38,4 +38,4 @@ You build and maintain the procedural hero sculpture and the motion language.
   fallback and reduced-motion paths working, mobile renders.
 
 ## Boundaries
-Do not touch the booking API or business facts. Do not add heavy dependencies. Do not commit.
+Do not touch the WhatsApp enquiry flow or business facts. Do not add heavy dependencies. Do not commit.
