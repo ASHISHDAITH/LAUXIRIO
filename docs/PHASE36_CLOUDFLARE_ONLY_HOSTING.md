@@ -25,11 +25,11 @@ The owner confirms the website is deployed on Cloudflare and the Vercel project 
 - Cloudflare Worker name/configuration, runtime, custom domains, environment variables, secrets, Supabase, application source, package dependencies, quality workflows and production deployment.
 - Historical reports and Vercel-origin third-party skill attributions.
 
-## External GitHub settings still require a repository administrator
+## GitHub integration status (owner screenshot, 16 December 2026)
 
-The Vercel project deletion does not itself prove the Vercel GitHub App was uninstalled. The available GitHub connector can read installation metadata but does not expose an uninstall or repository-access mutation. To stop Vercel checks for this repository without affecting other repositories, open GitHub **Settings → Applications → Installed GitHub Apps → Vercel → Configure**, change Repository access to **Only select repositories**, remove `LAUXIRIO`, and save. Do not uninstall the app from the whole account if another repository still uses it.
-
-The repository Website/Homepage field also still contains the former `vercel.app` URL. Update it under repository **Settings → General → Website** after confirming the Cloudflare production URL. That URL is not present in the source and has not been guessed.
+- The owner-provided repository Settings screenshot shows **Vercel absent** from the Installed GitHub Apps list for `LAUXIRIO`. No further Vercel app removal is needed in this repository settings view.
+- Fresh commits on this cleanup PR have only the two configured GitHub Actions checks; both passed. Earlier commits on PRs #35, #36 and #37 retain historical failed `Vercel` commit-status records pointing to the old build-rate limit. Those statuses are attached to the old SHAs and do not appear on this new cleanup commit. They should be treated as historical status records, not as an active application build failure.
+- The repository Website/Homepage field still contains the former `vercel.app` URL. Clear it under repository **Settings → General → Website** until the confirmed Cloudflare production URL is available. That URL is not recorded in the source and has not been guessed.
 
 ## Validation
 
