@@ -39,7 +39,7 @@ Do not fill rows with guessed or generated answers. No AI citations or recommend
 
 ## Cadence
 
-A manual monthly baseline is a reasonable starting point after the production domain and Google Business Profile are verified. The weekly GitHub workflow measures code/readiness only, not AI answer presence.
+A manual monthly baseline remains appropriate for actual AI answer/citation observations. The daily GitHub workflow now checks live crawler access, server-readable content, schema, citability and llms.txt through a deterministic GEO CLI; it does not ask ChatGPT, Gemini, Claude or Perplexity questions and does not measure whether those services cite the salon.
 
 ## Limits
 

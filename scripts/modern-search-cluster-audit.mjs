@@ -68,7 +68,8 @@ const requiredFiles = [
   "docs/AI_VISIBILITY_TRACKING.md",
   "docs/AI_VISIBILITY_PROMPTS.csv",
   "docs/AI_VISIBILITY_TRACKER.csv",
-  "docs/SEARCH_PERFORMANCE_SETUP.md"
+  "docs/SEARCH_PERFORMANCE_SETUP.md",
+  "public/llms.txt"
 ];
 const missingRequired = [];
 for (const file of requiredFiles) if (!(await exists(file))) missingRequired.push(file);

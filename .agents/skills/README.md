@@ -73,3 +73,15 @@ Use each `SKILL.md` as task-specific guidance. Consult reference files when need
 - `vendor/haar-ui-reference/ADAPTATION.md` — project-specific notes for using HAAR's arch and editorial UI ideas without importing its backend or booking dependencies.
 
 This is a UI-only reference import, not a full HAAR template clone.
+
+
+## Search visibility
+
+| Skill | Purpose | Upstream |
+|---|---|---|
+| geo-search-audit | Deterministic live crawl, AEO/GEO readiness, crawler-policy interpretation and historical comparison | https://github.com/seo-skills/geo-audit-skill (MIT CLI, v1.2.1 pinned) |
+
+- Local operating instructions: `geo-search-audit/SKILL.md`.
+- Daily specialist agent: `../agents/daily-search-visibility-auditor.md`.
+- Daily GitHub Actions evidence: `reports/search-visibility/` artifact, produced by `.github/workflows/search-visibility-daily.yml`.
+- The scheduled workflow uses no AI-provider keys and never calls paid assistant APIs.

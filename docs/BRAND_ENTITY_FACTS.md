@@ -17,8 +17,9 @@ The Maps URL is a search query for the supplied address. It is not a verified Go
 ## Website configuration
 
 - Repository: https://github.com/ASHISHDAITH/LAUXIRIO
-- Production website origin: **not yet confirmed/configured**. Do not infer it from the GitHub repository or preview deployment.
-- Canonical and absolute social URLs are intentionally omitted until `NEXT_PUBLIC_SITE_URL` is set to the verified production origin.
+- Current public Worker origin: **https://velvet-salon-spa.noa660219.workers.dev** (owner-confirmed deployment URL, 17 December 2026).
+- This is the live crawl target. Confirm that build-time `NEXT_PUBLIC_SITE_URL` matches this origin by inspecting production canonicals, social metadata and sitemap; the existence of the Worker alone does not prove those tags are populated.
+- If a custom domain replaces the Worker URL, update this record, `public/llms.txt`, and the daily workflow together.
 
 ## Not supplied or not verified
 

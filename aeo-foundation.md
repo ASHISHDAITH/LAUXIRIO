@@ -1,6 +1,6 @@
 # AEO foundation — Velvet Salon and Spa
 
-_Last updated: 2026-11-29_
+_Last updated: 2026-12-17_
 
 > Sources: owner-confirmed business details in `src/config/business.ts`; configured service list in `src/config/content.ts`; local SEO facts in `docs/BRAND_ENTITY_FACTS.md`; seed prompts in `docs/AI_VISIBILITY_PROMPTS.csv`. This file is an AEO context summary, not an independent claim of ranking, reputation or customer research.
 
@@ -15,7 +15,7 @@ Velvet Salon and Spa is a unisex salon in Seawoods, Navi Mumbai, with a configur
 - **Address:** Shop No. 4, Krishna Changa Naik Marg, Seawoods West, Sector 44A, Seawoods, Navi Mumbai, Maharashtra 400706, India (owner confirmed).
 - **Maps:** The configured URL is an address-search URL. It is not a verified Maps place pin or Place ID.
 - **Founded / owner / key people:** Not supplied or verified.
-- **Canonical website origin:** Not confirmed/configured. Do not infer the production website domain from the repository or a preview deployment.
+- **Current public website origin:** https://velvet-salon-spa.noa660219.workers.dev (owner-confirmed Cloudflare Worker URL). Verify that build-time `NEXT_PUBLIC_SITE_URL` matches by checking live canonical, social and sitemap output; the public URL does not itself prove that configuration is correct.
 - **Canonical social/review profiles:** None supplied or verified.
 
 ## Offering
@@ -90,7 +90,8 @@ Examples include finding a unisex salon in Seawoods, checking the confirmed addr
 - **CMS:** No external CMS configured; page/service content is maintained in repository configuration.
 - **Crawler policy:** `src/app/robots.ts` permits general root crawling and disallows internal `/api/` paths. Actual CDN/WAF behavior and verified AI-crawler fetch access are unknown.
 - **Structured data:** `BeautySalon` JSON-LD is generated from `src/config/business.ts`; only confirmed facts should be included.
-- **Search audit:** `npm run seo:audit`, `npm run seo:check`, `npm run search:cluster` and `npm run search:cluster:strict` provide local checks.
+- **Search audit:** `npm run seo:audit`, `npm run seo:check`, `npm run search:cluster` and `npm run search:cluster:strict` provide local checks. The daily GitHub Actions live audit uses the pinned `seomator-geo-audit==1.2.1` CLI and checks the Cloudflare Worker without calling paid AI APIs.
+- **AI context file:** `public/llms.txt` lists the main public pages and confirmed business/service facts. It is optional context, not a ranking factor or guarantee.
 - **External analytics:** Search Console, Bing Webmaster Tools and AI referral analytics are not connected.
 
 ## Assumptions to verify

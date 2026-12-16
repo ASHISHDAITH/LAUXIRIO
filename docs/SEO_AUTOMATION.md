@@ -43,7 +43,7 @@ npm run seo:check
 
 No Search Console or Analytics account has been connected. A verified domain and permission to its Search Console property are required to measure indexing, impressions, clicks, queries or search performance. Analytics is optional and is not required for technical checks. Core Web Vitals field data, rankings, backlinks and AI citation outcomes are not established by this code audit, and the skill cannot guarantee rankings or citation.
 
-Still unconfirmed: production origin, phone/email, public hours, staff identities, service prices, and owner approval/publication of journal drafts. The business address and Maps search URL remain the confirmed owner-provided values in `src/config/business.ts`.
+Still unconfirmed: whether the build-time `NEXT_PUBLIC_SITE_URL` has been set to the owner-confirmed public Worker origin and is reflected in live canonicals/social metadata/sitemap; phone/email, public hours, staff identities, service prices, and owner approval/publication of journal drafts also remain unconfirmed. The public live crawl target is `https://velvet-salon-spa.noa660219.workers.dev`. The business address and Maps search URL remain the confirmed owner-provided values in `src/config/business.ts`.
 
 ## Design references
 
