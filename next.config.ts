@@ -67,8 +67,6 @@ function supabaseRemotePatterns(): { protocol: "https"; hostname: string; pathna
 
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   // Suppress the framework-identifying `X-Powered-By: Next.js` response header.
   poweredByHeader: false,
   async headers() {
