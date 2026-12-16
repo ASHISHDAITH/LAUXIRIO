@@ -34,7 +34,7 @@ function visualForArtist(artist: SiteArtist): ArtistVisual {
   }
 
   return {
-    image: ROLE_ARTWORK[artist.id] ?? artist.image,
+    image: ROLE_ARTWORK[artist.id] ?? media.artists[0].image,
     label: "Original artwork",
     note: "A visual study for this discipline, not a staff portrait or service result.",
   };
