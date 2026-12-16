@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import WhatsAppInquiry from "@/components/WhatsAppInquiry";
 import { useInquiry } from "@/components/InquiryProvider";
 import { whatsappMessages } from "@/lib/whatsapp";
@@ -13,7 +14,15 @@ import { whatsappMessages } from "@/lib/whatsapp";
  */
 export default function MobileInquiryBar() {
   const { whatsappNumber } = useInquiry();
-  if (!whatsappNumber) return null;
+  if (!whatsappNumber) {
+    return (
+      <div className="mobile-inquiry-bar">
+        <Link className="whatsapp-inquiry whatsapp-mobile" href="/contact">
+          Contact the salon
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="mobile-inquiry-bar">

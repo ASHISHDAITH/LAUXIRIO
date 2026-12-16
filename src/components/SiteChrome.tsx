@@ -48,15 +48,27 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       <header className={scrolled ? "nav-wrap scrolled" : "nav-wrap"}>
         <Link className="brand" href="/" aria-label={`${business.name} home`}>{business.name}</Link>
         <nav id="primary-navigation" className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Main navigation">
-          {links.map(([label, href]) => (
-            <Link key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</Link>
-          ))}
+          {links.map(([label, href]) => {
+            const current = pathname === href;
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={current ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                {label}
+              </Link>
+            );
+          })}
           <WhatsAppInquiry
             className="mobile-nav-inquiry"
             variant="nav"
             label="Enquire on WhatsApp"
             message={whatsappMessages.home}
             hideWhenUnconfigured
+            fallbackHref="/contact"
+            fallbackLabel="Contact the salon"
             onClick={() => setMenuOpen(false)}
           />
         </nav>
@@ -66,6 +78,8 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
           label="Enquire on WhatsApp"
           message={whatsappMessages.home}
           hideWhenUnconfigured
+          fallbackHref="/contact"
+          fallbackLabel="Contact the salon"
         />
         <button
           ref={menuButtonRef}
@@ -85,6 +99,11 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
           <div>
             <Link className="brand footer-brand" href="/">{business.name}</Link>
             <p>Unisex hair, beauty and grooming in Seawoods.</p>
+            <nav className="footer-nav" aria-label="Footer">
+              {links.map(([label, href]) => (
+                <Link key={href} href={href}>{label}</Link>
+              ))}
+            </nav>
           </div>
           <div className="footer-column">
             <p>Studio</p>
@@ -106,6 +125,8 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
               label="Enquire on WhatsApp"
               message={whatsappMessages.home}
               hideWhenUnconfigured
+              fallbackHref="/contact"
+              fallbackLabel="Contact the salon"
             />
             <Link href="/contact">Contact information</Link>
           </div>

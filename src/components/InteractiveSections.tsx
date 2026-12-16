@@ -37,7 +37,7 @@ export function ServiceExplorer({
             {variant === "home" ? (
               <>Signature <em>services</em></>
             ) : (
-              <>Precision, <em>made personal.</em></>
+              <>Choose by <em>result.</em></>
             )}
           </h2>
         </div>
@@ -100,6 +100,8 @@ export function ServiceExplorer({
               context={service.title}
               message={whatsappMessages.service(service.title)}
               hideWhenUnconfigured
+              fallbackHref="/contact"
+              fallbackLabel="Contact the salon"
             />
           </article>
         ))}
@@ -227,6 +229,8 @@ export function GalleryExplorer({
           label="Discuss your look"
           message={whatsappMessages.lookbook}
           hideWhenUnconfigured
+          fallbackHref="/contact"
+          fallbackLabel="Contact the salon"
         />
         <div className="gallery-grid" aria-live="polite">
           {visibleItems.map((item) => (

@@ -118,12 +118,12 @@ test.describe("Performance regression protection (§11)", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/", { waitUntil: "domcontentloaded" });
 
-    await expect(page.locator(".hero").first()).toBeVisible();
+    await expect(page.locator(".vh-hero").first()).toBeVisible();
     await expect(page.locator("h1").first()).toBeVisible();
 
-    // The hero poster/inset is the LCP-critical image; require a real image
+    // The hero portrait is the LCP-critical image; require a real image
     // element that resolved, then confirm the server actually returns it.
-    const heroImage = page.locator(".hero img").first();
+    const heroImage = page.locator(".vh-hero img").first();
     await expect(heroImage).toBeVisible();
     const src = await heroImage.evaluate((el: HTMLImageElement) => el.currentSrc || el.src);
     expect(src).toBeTruthy();

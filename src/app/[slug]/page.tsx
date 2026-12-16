@@ -146,6 +146,9 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
                   label="Discuss your look"
                   context={artist.role}
                   message={whatsappMessages.lookbook}
+                  hideWhenUnconfigured
+                  fallbackHref="/contact"
+                  fallbackLabel="Contact the salon"
                 />
               </article>
             ))}
@@ -259,6 +262,9 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
               label="Enquire on WhatsApp"
               context="the studio experience"
               message={whatsappMessages.studio}
+              hideWhenUnconfigured
+              fallbackHref="/contact"
+              fallbackLabel="Contact the salon"
             />
             <Link className="text-link dark-link" href="/services">Review the service menu <ArrowRight size={14} /></Link>
           </div>
