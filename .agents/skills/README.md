@@ -2,6 +2,24 @@
 
 Curated, attribution-preserving agent guidance for the Velvet Salon & Spa frontend.
 
+## Repository instruction and tooling layout
+
+This project keeps agent guidance in shared, repository-owned locations rather than storing editor-specific copies:
+
+| Path | Purpose | Keep / update when |
+|---|---|---|
+| `AGENTS.md` | Root project guidance and generated Next.js agent rules | Framework-wide or repository-wide conventions change |
+| `.agents/agents/` | Provider-neutral specialist playbooks | A reusable project role or review procedure changes |
+| `.agents/skills/` | Provider-neutral task skills used during implementation | A reusable design, engineering or SEO skill changes |
+| `.github/copilot-instructions.md` | GitHub Copilot repository instructions | GitHub Copilot needs current repository-specific constraints |
+| `.github/agents/` | GitHub Copilot specialist agents | A Copilot agent role changes |
+| `.github/skills/` | GitHub Copilot task skills, references and provenance | A Copilot skill or its upstream provenance changes |
+| `.github/workflows/` | GitHub Actions quality checks | CI verification changes |
+
+Do not create parallel copies under editor-specific paths. No Kiro `.kiro/`, Trae `.trae/`, Cursor `.cursor/`, Windsurf, VS Code `.vscode/` or JetBrains `.idea/` project configuration was present in the audited `main` tree on 16 December 2026. No useful file needed to be moved. If an editor-specific folder is introduced later, review each file individually: migrate generally useful guidance into the paths above, update every reference, then remove only the redundant editor-specific copy.
+
+Historical production reports may name the tool or shell that was used at that time. Keep those records for audit traceability; do not treat them as active editor integrations.
+
 ## Included skill families
 
 | Skill | Purpose | Upstream |
