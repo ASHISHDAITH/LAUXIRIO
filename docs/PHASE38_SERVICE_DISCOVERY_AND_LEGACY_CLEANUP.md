@@ -41,3 +41,8 @@ The associated `.scene-fallback` styles were removed. The active `.salon-scene-f
 ## Protected scope
 
 No backend, Supabase schema/policies, database, API, authentication, payments, CRM, business facts, media rights, package dependencies, Cloudflare configuration, secrets or production deployment changed.
+
+
+## Navigation refinement follow-up (Phase 39)
+
+The shared `SiteChrome` component also received two focused navigation improvements in the Phase 38 service-discovery merge: nested article routes now keep their parent navigation item marked with `aria-current="page"`, and the mobile menu locks background document scrolling while open. Escape closes the menu, restores focus to the menu button and releases the previous body overflow style. The follow-up regression tests live in `tests/unit/site-chrome.test.tsx`.
