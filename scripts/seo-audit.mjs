@@ -113,6 +113,7 @@ function parseBusinessConfig(source) {
     postalCode: literal("postalCode"),
     country: literal("addressCountry"),
     mapsUrl: literal("googleMapsUrl"),
+    websiteOrigin: literal("websiteOrigin"),
   };
 }
 
@@ -309,8 +310,9 @@ async function main() {
   if (!["http:", "https:"].includes(baseUrl.protocol)) {
     throw new Error("SEO audit base URL must use HTTP or HTTPS.");
   }
+  const business = parseBusinessConfig(await readFile(join(root, "src", "config", "business.ts"), "utf8"));
   const origin = normalizeOrigin(
-    option("--origin") ?? process.env.NEXT_PUBLIC_SITE_URL,
+    option("--origin") || process.env.NEXT_PUBLIC_SITE_URL?.trim() || business.websiteOrigin,
     "SEO audit origin",
   );
   const originIsTest = Boolean(origin) && process.env.SEO_AUDIT_TEST_ORIGIN === origin;
@@ -324,7 +326,6 @@ async function main() {
   if (new Set(routePaths).size !== routePaths.length || routePaths.some((path) => typeof path !== "string")) {
     throw new Error("The shared public route inventory contains missing or duplicate paths.");
   }
-  const business = parseBusinessConfig(await readFile(join(root, "src", "config", "business.ts"), "utf8"));
   const errors = [];
   const warnings = [];
   const notices = [];
