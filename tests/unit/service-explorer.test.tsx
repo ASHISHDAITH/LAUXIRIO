@@ -6,7 +6,7 @@ import { ServiceExplorer } from "@/components/InteractiveSections";
 import { services } from "@/config/content";
 
 vi.mock("next/image", () => ({
-  default: (props: ImgHTMLAttributes<HTMLImageElement>) => <img {...props} />
+  default: () => <span aria-hidden="true" data-testid="mock-image" />
 }));
 
 vi.mock("next/link", () => ({
@@ -43,7 +43,7 @@ describe("Live service discovery", () => {
     const user = userEvent.setup();
     const { container } = render(<ServiceExplorer variant="page" services={services} />);
 
-    await user.click(screen.getByRole("button", { name: "Colour (1 service)" }));
+    await user.click(screen.getByRole("button", { name: "Colour (2 services)" }));
     expect(container.querySelector(".service-list")).not.toHaveAttribute("aria-live");
     expect(screen.getByRole("status")).toHaveAttribute("aria-atomic", "true");
   });
