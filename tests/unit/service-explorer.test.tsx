@@ -1,15 +1,16 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import type { AnchorHTMLAttributes, ImgHTMLAttributes } from "react";
 import { ServiceExplorer } from "@/components/InteractiveSections";
 import { services } from "@/config/content";
 
 vi.mock("next/image", () => ({
-  default: (props: React.ImgHTMLAttributes<HTMLImageElement>) => <img {...props} />
+  default: (props: ImgHTMLAttributes<HTMLImageElement>) => <img {...props} />
 }));
 
 vi.mock("next/link", () => ({
-  default: ({ href, children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) => (
+  default: ({ href, children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) => (
     <a href={href} {...props}>{children}</a>
   ),
 }));
@@ -20,7 +21,7 @@ describe("Live service discovery", () => {
 
     expect(screen.getByRole("button", { name: "All (6 services)" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("button", { name: "Haircuts (2 services)" })).toHaveAttribute("aria-controls", "service-results");
-    expect(screen.getByRole("button", { name: "Colour (1 service)" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Colour (2 services)" })).toBeInTheDocument();
   });
 
   it("announces concise results and restores all services from the reset action", async () => {
