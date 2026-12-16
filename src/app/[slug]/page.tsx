@@ -213,18 +213,124 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
     );
   }
 
+  if (slug === "contact") {
+    return (
+      <main id="main" tabIndex={-1} className="inner-page inner-page-contact">
+        <InnerHero
+          eyebrow="Contact · Velvet Salon and Spa"
+          image={media.studio.detail}
+          description="Send a service enquiry or open the Seawoods address in Maps. Telephone, email and public opening hours have not been supplied for this website."
+          disclosure="Original studio artwork · Not a photograph of the salon premises"
+          actions={
+            <>
+              <Link className="inner-hero-action" href="#contact-start">
+                Start an enquiry <ArrowDown size={15} aria-hidden="true" />
+              </Link>
+              <a className="inner-hero-action" href={business.googleMapsUrl} target="_blank" rel="noreferrer">
+                Find the address <ArrowRight size={15} aria-hidden="true" />
+              </a>
+            </>
+          }
+        >
+          Start a<br /><em>conversation.</em>
+        </InnerHero>
+
+        <section id="contact-start" className="inner-content contact-page">
+          <div className="contact-page-intro">
+            <p className="eyebrow">Direct contact · Seawoods</p>
+            <p className="lead">
+              Tell the salon what you have in mind. The right service and its practical details can be discussed before you visit.
+            </p>
+          </div>
+
+          <div className="contact-page-layout">
+            <div className="contact-page-compose">
+              <p className="eyebrow">Service enquiries</p>
+              <h2>What would you like to explore?</h2>
+              <InquiryComposer
+                serviceNames={site.services.map((service) => service.title)}
+                idPrefix="contact-inquiry"
+              />
+            </div>
+
+            <aside className="contact-address-panel" aria-labelledby="contact-address-title">
+              <p className="eyebrow">Find Velvet</p>
+              <h2 id="contact-address-title">Seawoods West.</h2>
+              <address>{business.address.formatted}</address>
+              <a
+                className="contact-address-directions"
+                href={business.googleMapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Open a Google Maps address search for Velvet Salon and Spa"
+              >
+                Open directions <ArrowRight size={15} aria-hidden="true" />
+              </a>
+              <p className="contact-address-note">
+                This link opens a Google Maps search for the owner-confirmed address, not a verified place pin.
+              </p>
+
+              <div className="contact-address-detail">
+                <span>Opening hours</span>
+                <p>Public opening hours have not been supplied. Please confirm them with the salon before planning your visit.</p>
+              </div>
+              <div className="contact-address-detail">
+                <span>Telephone and email</span>
+                <p>No public telephone number or email address has been provided for this website.</p>
+              </div>
+            </aside>
+          </div>
+
+          <div className="contact-page-footer">
+            <span>Still deciding on a service?</span>
+            <Link href="/services">
+              Explore the service menu <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
   const content = pageContent[slug];
   if (!content) notFound();
   const heroImage =
     slug === "about"
       ? media.story
-      : slug === "experience"
-        ? media.studio.interior
-        : media.studio.detail;
+      : media.studio.interior;
 
   return (
-    <main id="main" tabIndex={-1} className="inner-page">
-      <InnerHero eyebrow={content.eyebrow} image={heroImage}>
+    <main id="main" tabIndex={-1} className={`inner-page inner-page-${slug}`}>
+      <InnerHero
+        eyebrow={content.eyebrow}
+        image={heroImage}
+        description={
+          slug === "about"
+            ? "An inclusive salon approach shaped around individual style, attentive conversation and care that fits everyday life."
+            : "From the first enquiry to the final review, the visit is guided by a clear conversation about your preferences and the details that matter."
+        }
+        actions={
+          slug === "about" ? (
+            <>
+              <Link className="inner-hero-action" href="/services">
+                Explore the menu <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+              <Link className="inner-hero-action" href="/experience">
+                How a visit works <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link className="inner-hero-action" href="#experience-flow">
+                See the visit flow <ArrowDown size={15} aria-hidden="true" />
+              </Link>
+              <Link className="inner-hero-action" href="/contact">
+                Ask the salon <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </>
+          )
+        }
+      >
         {content.title}
       </InnerHero>
       <section className="inner-content story-content">
@@ -234,6 +340,59 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
             <article key={title}><h2>{title}</h2><p>{text}</p></article>
           ))}
         </div>
+        {slug === "about" && (
+          <section className="about-principles" aria-labelledby="about-principles-title">
+            <div className="about-principles-heading">
+              <p className="eyebrow">The Velvet approach</p>
+              <h2 id="about-principles-title">Personal style, <em>never a template.</em></h2>
+            </div>
+            <div className="about-principle-grid">
+              <article>
+                <h3>Listen first.</h3>
+                <p>Every appointment begins with listening, so preferences and everyday routines shape the conversation.</p>
+              </article>
+              <article>
+                <h3>Interpret individually.</h3>
+                <p>Technical discipline meets individual interpretation. The aim is work that feels expressive rather than manufactured.</p>
+              </article>
+              <article>
+                <h3>Care you can maintain.</h3>
+                <p>The finish and its care routine should feel wearable, understood and suited to the way you live with your hair.</p>
+              </article>
+            </div>
+          </section>
+        )}
+        {slug === "experience" && (
+          <section id="experience-flow" className="experience-flow" aria-labelledby="experience-flow-title">
+            <div className="experience-flow-heading">
+              <p className="eyebrow">Before · during · after</p>
+              <h2 id="experience-flow-title">A clear conversation, <em>at every step.</em></h2>
+              <p>Service suitability and practical details are discussed directly with the salon. This is an enquiry-led visit, not an online booking or instant confirmation.</p>
+            </div>
+            <ol className="experience-flow-grid">
+              <li>
+                <span>01</span>
+                <h3>Share your brief.</h3>
+                <p>Describe the look, service or change you have in mind. Reference images and details of your everyday routine can help explain your preferences.</p>
+              </li>
+              <li>
+                <span>02</span>
+                <h3>Discuss the options.</h3>
+                <p>Talk through suitability, the finish you prefer and the level of care you are comfortable maintaining.</p>
+              </li>
+              <li>
+                <span>03</span>
+                <h3>Confirm the details.</h3>
+                <p>The salon confirms the service scope, timing, availability and price directly before your visit.</p>
+              </li>
+              <li>
+                <span>04</span>
+                <h3>Review the finish.</h3>
+                <p>Use the final conversation to understand the result and any suggested care or upkeep for your everyday routine.</p>
+              </li>
+            </ol>
+          </section>
+        )}
         {(slug === "about" || slug === "experience") && (
           <div className="studio-editorial">
             <div className="studio-editorial-copy">
@@ -279,61 +438,6 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
             />
             <Link className="text-link dark-link" href="/services">Review the service menu <ArrowRight size={14} /></Link>
           </div>
-        )}
-        {slug === "contact" && (
-          <div className="contact-actions">
-            <WhatsAppInquiry
-              className="primary-button"
-              variant="button"
-              label="Enquire on WhatsApp"
-              message={whatsappMessages.contact}
-            />
-            <Link className="text-link dark-link" href="/services">Review the service menu <ArrowRight size={14} /></Link>
-          </div>
-        )}
-        {slug === "contact" && (
-          <InquiryComposer
-            serviceNames={site.services.map((service) => service.title)}
-            idPrefix="contact-inquiry"
-          />
-        )}
-        {slug === "contact" && (
-          <section className="contact-visit" aria-labelledby="contact-visit-title">
-            <p className="eyebrow">Visit information</p>
-            <h2 id="contact-visit-title">Before your visit.</h2>
-            <div className="contact-visit-grid">
-              <article>
-                <h3>WhatsApp enquiries</h3>
-                <p>
-                  Send a short message on WhatsApp and the studio replies from its own WhatsApp. Nothing is stored on this website.
-                </p>
-                <WhatsAppInquiry
-                  className="text-link dark-link"
-                  variant="text"
-                  label="Contact the studio"
-                  message={whatsappMessages.contact}
-                />
-              </article>
-              <article>
-                <h3>Services and pricing</h3>
-                <p>
-                  Service scope, timing, availability and any applicable price are confirmed directly with the salon before your visit.
-                </p>
-              </article>
-              <article>
-                <h3>Opening hours</h3>
-                <p>
-                  Confirmed public opening hours have not been supplied for this website. Please request confirmation before planning a visit.
-                </p>
-              </article>
-              <article>
-                <h3>Studio address</h3>
-                <p>
-                  Velvet Salon and Spa is at the owner-confirmed Seawoods West address shown above. Use the directions link to open it in Google Maps.
-                </p>
-              </article>
-            </div>
-          </section>
         )}
       </section>
     </main>

@@ -896,3 +896,13 @@ decisions. It references, and does not replace, `docs/DESIGN_SYSTEM.md`,
 - Reference synthesis is recorded in `docs/REFERENCE_DESIGN_ANALYSIS.md`; implementation scope in `docs/COMPLETE_EXPERIENCE_UPGRADE.md`; release checklist in `production/PHASE32_COMPLETE_EXPERIENCE_QA.md`.
 - Preserve all established facts and integration boundaries. No backend/Supabase/database/API/auth/payment/CRM/booking/env/deployment changes and no new dependencies.
 - Do not mark this phase production-ready until local lint, typecheck, tests, build, responsive browser QA and Vercel preview inspection are complete.
+
+
+## Phase 33.3 — About, Experience and Contact refinement (16 December 2026)
+
+- Refined the About, Experience and Contact page compositions using the existing Velvet design system and original artwork. No new images, fonts, dependencies or fabricated business facts were added.
+- About now presents the existing brand philosophy through three editorial principles: listen first, interpret individually and care that can be maintained.
+- Experience now explains the enquiry-led visit in four steps and states that service scope, timing, availability and price are confirmed directly before the visit. It does not claim online booking or instant confirmation.
+- Contact now has one clear WhatsApp enquiry composer beside the owner-confirmed Seawoods address and its Google Maps address-search link. Telephone, email and public opening hours remain explicitly unavailable. Duplicate contact CTAs were removed.
+- Scope remains public frontend only. Backend, Supabase, API, database, SEO, AEO, GEO, structured data, sitemap, robots and deployment configuration are unchanged.
+- Local lint, typecheck, tests, build and browser screenshots have not been run from the GitHub editing environment; confirm CI and perform desktop/mobile visual QA before any deployment.

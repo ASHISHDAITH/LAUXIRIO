@@ -42,3 +42,5 @@
 - Added `docs/REFERENCE_DESIGN_ANALYSIS.md`, `docs/COMPLETE_EXPERIENCE_UPGRADE.md` and `production/PHASE32_COMPLETE_EXPERIENCE_QA.md`.
 - No backend, Supabase, database, API, auth, payment, CRM, booking, environment or deployment changes. No dependencies added.
 - Browser QA, lint, typecheck, tests and build remain to be run in a local/CI environment before merge. Do not claim production-ready until verified.
+
+- Phase 33.3 adds page-specific About, Experience and Contact layouts while preserving the existing server-rendered page architecture, WhatsApp click-to-chat composer, owner-confirmed Seawoods address and honest missing-contact details. No online booking, API or backend behavior was added. See docs/PHASE33_3_INNER_PAGE_EXPERIENCE.md.
