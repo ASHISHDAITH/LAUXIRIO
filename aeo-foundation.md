@@ -29,7 +29,7 @@ The site's current service configuration contains:
 - Bridal & occasion beauty (`bridal-beauty`).
 - Personal consultation (`consultation`).
 
-Descriptions, scope and service IDs are in `src/config/content.ts` and the booking configuration. Public pricing, durations, availability, product brands and detailed inclusions are not confirmed. An appointment request remains pending until the salon confirms it.
+Descriptions, scope and service IDs are in `src/config/content.ts`; the retired booking configuration is not used by the site. Public pricing, durations, availability, product brands and detailed inclusions are not confirmed. Customers can start a WhatsApp enquiry, but the website does not schedule or confirm appointments.
 
 ## Audience & personas
 
@@ -47,7 +47,7 @@ Actual segment sizes, age groups, gender mix, booking frequency and customer lan
 
 `docs/AI_VISIBILITY_PROMPTS.csv` contains 18 initial prompts across awareness, consideration and decision stages. They are labelled as hypotheses, not observed customer questions or live search demand. Replace/prioritize them only when customer conversations, Search Console or live search evidence is collected.
 
-Examples include finding a unisex salon in Seawoods, checking the confirmed address, preparing for a haircut or colour consultation, and understanding how an appointment request is confirmed.
+Examples include finding a unisex salon in Seawoods, checking the confirmed address, preparing for a haircut or colour consultation, and understanding how to start an enquiry with the salon.
 
 ## Competitor / alternative set
 
@@ -81,12 +81,12 @@ Examples include finding a unisex salon in Seawoods, checking the confirmed addr
 - Do not invent phone/email, hours, prices, durations, staff, qualifications, reviews, ratings, awards, customer numbers, outcomes or product partnerships.
 - Do not make medical, dermatological or therapeutic claims about scalp/hair treatments.
 - Do not describe stock images or the 3D concept as actual customer results, employees or premises.
-- Never state an appointment is booked/confirmed unless the existing booking backend confirms it.
+- Never state that an appointment is booked or confirmed: the website has no booking backend, booking form or scheduling API.
 
 ## Technical context
 
 - **Platform:** Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4.
-- **Rendering:** Server Components by default; client components for navigation, booking, filters and WebGL scene.
+- **Rendering:** Server Components by default; client components for navigation, WhatsApp enquiry composer, service/gallery filters and WebGL scene.
 - **CMS:** No external CMS configured; page/service content is maintained in repository configuration.
 - **Crawler policy:** `src/app/robots.ts` permits general root crawling and disallows internal `/api/` paths. Actual CDN/WAF behavior and verified AI-crawler fetch access are unknown.
 - **Structured data:** `BeautySalon` JSON-LD is generated from `src/config/business.ts`; only confirmed facts should be included.

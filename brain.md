@@ -915,3 +915,14 @@ decisions. It references, and does not replace, `docs/DESIGN_SYSTEM.md`,
 - Documented these canonical paths in `.agents/skills/README.md` and `PROJECT_MEMORY.md`; removed editor-specific TRAE shell wording from current Copilot guidance while preserving the underlying quality-gate warning.
 - Updated the current release gate wording to refer to Cloudflare preview checks rather than a Vercel preview. Historic production reports retain tool names as audit context.
 - No application source, dependencies, build config, workflows, assets, Cloudflare config or production settings changed.
+
+
+## Phase 38 — live service discovery and legacy component cleanup (16 December 2026)
+
+- The live Services route imports `ServiceExplorer` from `src/components/InteractiveSections.tsx`. The duplicate `ServiceExplorer.tsx`, `ServiceExplorerClient.tsx` and `ServiceExplorerLoading.tsx` files were unreferenced and removed.
+- Service category buttons expose category and result counts in their accessible names. The concise result count is a single atomic status region; the full service list is not a live region. A visible, keyboard-operable `Show all services` reset appears for active filters.
+- Added `tests/unit/service-explorer.test.tsx` for category labels/counts, filter results, reset behaviour, status announcements and the unconfigured `/contact` fallback for each service enquiry.
+- Removed duplicate legacy `SiteHeader.tsx` (active header: `SiteChrome.tsx`) and `BeautyScene.tsx` (active hero scene: `SalonHeroScene.tsx`), plus the now-unused `.scene-fallback` CSS. The active `.salon-scene-fallback` remains.
+- Added ignore rules for private `*.key`, `*.secret` and `*.bak` files. Wrangler rules remain unchanged and no Vercel artefacts were reintroduced.
+- Updated current agent/design/search guidance to describe WhatsApp click-to-chat and `/contact` fallback; there is no website booking form or schedule.
+- No dependencies, APIs, database/Supabase policies, auth, payment, CRM, Cloudflare configuration, environment secrets or production deployment changed.

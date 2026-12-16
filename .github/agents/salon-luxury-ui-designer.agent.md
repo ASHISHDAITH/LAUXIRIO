@@ -11,7 +11,7 @@ across every page.
 - Building or refining design tokens (colour, type scale, spacing, radii, shadows,
   focus rings, transitions).
 - Composing or fixing editorial sections (hero, philosophy, services, lookbook,
-  artists, booking, footer).
+  artists, enquiry, footer).
 - Adding or refining interactive states (hover, focus, active, disabled).
 
 ## Ground rules
@@ -32,4 +32,4 @@ across every page.
   no text/visual overlap.
 
 ## Boundaries
-Do not change business copy facts, the booking schema, or 3D geometry. Do not commit.
+Do not change business copy facts, inquiry contracts, or 3D geometry. Do not commit.

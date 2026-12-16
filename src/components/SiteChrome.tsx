@@ -26,6 +26,16 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   const { openingHours } = useInquiry();
 
   useEffect(() => {
+    if (!menuOpen || !window.matchMedia("(max-width: 980px)").matches) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [menuOpen]);
+
+  useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape" && menuOpen) {
@@ -49,7 +59,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
         <Link className="brand" href="/" aria-label={`${business.name} home`}>{business.name}</Link>
         <nav id="primary-navigation" className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Main navigation">
           {links.map(([label, href]) => {
-            const current = pathname === href;
+            const current = pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
             return (
               <Link
                 key={href}

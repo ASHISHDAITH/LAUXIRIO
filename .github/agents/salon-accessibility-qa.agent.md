@@ -27,8 +27,8 @@ You are the last gate before a change is considered done. You verify, you do not
 1. Build the production bundle and serve it locally.
 2. Capture and inspect 1440 / 1024 / 768 / 390 / 320 px.
 3. Confirm: canvas painted, animation running, images loaded, no horizontal overflow,
-   no console exceptions, no hydration errors, mobile menu and booking CTA work as far
-   as the backend permits.
+   no console exceptions, no hydration errors, mobile menu and WhatsApp/contact enquiry paths work in both configured
+   and unconfigured states.
 4. Record results with the exact command and file paths used.
 
 ## Boundaries

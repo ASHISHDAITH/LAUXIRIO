@@ -419,8 +419,6 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
 @keyframes heroContentIn { from { opacity: 0; transform: translate3d(0, 18px, 0) translateY(var(--hero-content-offset)); } to { opacity: 1; transform: translate3d(0, 0, 0) translateY(var(--hero-content-offset)); } }
 @keyframes heroVisualIn { from { opacity: 0; transform: translate3d(0, 22px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
 .scene-loading { width: 240px; height: 380px; margin: 10% auto; border: 1px solid rgba(156,128,97,.3); border-radius: 50%; opacity: .5; animation: breathe 2s ease-in-out infinite; }
-.scene-fallback { position: relative; display: grid; width: min(100%, 360px); height: 100%; min-height: 260px; margin: auto; place-items: center; opacity: .8; }
-.scene-fallback span { width: 42%; height: 72%; border: 1px solid rgba(156,128,97,.62); border-radius: 48% 48% 42% 42%; background: linear-gradient(135deg, rgba(244,239,231,.16), rgba(156,128,97,.08) 48%, rgba(11,11,11,.2)); box-shadow: inset 12px 0 24px rgba(255,255,255,.08), 0 0 80px rgba(156,128,97,.12); }
 @keyframes breathe { 50% { transform: scale(.94); opacity: .22; } }
 @media (max-width: 980px) {
   .hero { min-height: 720px; }
@@ -540,6 +538,7 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
   border-left: 1px solid var(--line);
 }
 .service-tabs button {
+  min-width: 0;
   min-height: 66px;
   border: 0;
   border-right: 1px solid var(--line);
@@ -3221,6 +3220,25 @@ footer .footer-brand { color: var(--porcelain); }
   line-height: 1.6;
 }
 .service-result-count { color: #d7c4a4; font-variant-numeric: tabular-nums; }
+.service-filter-reset {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(215, 196, 164, .5);
+  background: transparent;
+  color: var(--porcelain);
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard);
+}
+.service-filter-reset:hover { color: #d7c4a4; border-color: #d7c4a4; }
+.service-filter-reset:focus-visible { outline: 2px solid #d7c4a4; outline-offset: 4px; }
 .service-explorer-page .service-list.service-card-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3418,6 +3436,7 @@ footer .footer-brand { color: var(--porcelain); }
   .service-page-hero h1 { font-size: clamp(62px, 13vw, 88px); }
   .inner-hero-description { max-width: 40ch; font-size: 14px; }
   .service-filter-summary { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .service-filter-reset { align-self: flex-start; }
   .service-explorer-page .service-list.service-card-grid { grid-template-columns: 1fr; }
   .service-explorer-page .service-row.is-featured {
     grid-template-columns: 1fr;

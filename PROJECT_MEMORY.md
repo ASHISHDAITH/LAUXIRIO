@@ -50,3 +50,11 @@
 - Keep shared specialist playbooks and task skills in `.agents/agents/` and `.agents/skills/`.
 - Keep GitHub Copilot-specific instructions, specialist agents, task skills and CI in `.github/copilot-instructions.md`, `.github/agents/`, `.github/skills/` and `.github/workflows/` respectively.
 - The 16 December 2026 repository audit found no Kiro `.kiro/`, Trae `.trae/`, Cursor `.cursor/`, Windsurf, VS Code `.vscode/` or JetBrains `.idea/` project configuration. No files were moved or deleted because no such editor-specific files existed. Do not create duplicate editor-owned copies of the shared guidance.
+
+
+## Phase 38 — live service discovery and component ownership
+
+- The live Services page is rendered by `ServiceExplorer` exported from `src/components/InteractiveSections.tsx`, imported by `src/app/[slug]/page.tsx`. Keep service-filter UX work in this implementation. The old `ServiceExplorer.tsx`, `ServiceExplorerClient.tsx` and `ServiceExplorerLoading.tsx` files were unreferenced and removed.
+- The shared header is `src/components/SiteChrome.tsx`; do not create or reuse the retired `SiteHeader.tsx`. The active hero sculpture is `src/components/SalonHeroScene.tsx`; the unused `BeautyScene.tsx` was removed.
+- Service category controls expose accessible names including result counts; only the concise result count is a live status region. The service list itself must not be a live region. A reset action appears for active filters, and no-result states remain available.
+- The service enquiry fallback is `/contact`; when a verified number is configured, WhatsApp click-to-chat remains customer-initiated. Do not imply that the website schedules or confirms appointments.
