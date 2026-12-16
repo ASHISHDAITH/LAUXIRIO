@@ -33,12 +33,9 @@ yarn-error.log*
 # env & sensitive files (never commit credentials or keys)
 .env*
 !.env.example
-*.pem
 *.key
 *.secret
 *.bak
-.dev.vars*
-!.dev.vars.example
 
 # vercel
 .vercel
