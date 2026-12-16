@@ -89,6 +89,7 @@ export function ServiceExplorer({
               type="button"
               className={filter === category ? "active" : ""}
               aria-pressed={filter === category}
+              aria-label={`${category} (${count} ${count === 1 ? "service" : "services"})`}
               aria-controls={variant === "page" ? "service-results" : undefined}
               onClick={() => setFilter(category)}
             >
@@ -100,11 +101,20 @@ export function ServiceExplorer({
       </div>
 
       <div className="service-filter-summary">
-        <p className="service-result-count" aria-live="polite">
+        <p className="service-result-count" role="status" aria-atomic="true">
           {visibleServices.length === services.length
             ? `Showing all ${services.length} services`
             : `Showing ${visibleServices.length} of ${services.length} services`}
         </p>
+        {filter !== "All" && (
+          <button
+            className="service-filter-reset"
+            type="button"
+            onClick={() => setFilter("All")}
+          >
+            Show all services <ArrowRight size={13} aria-hidden="true" />
+          </button>
+        )}
         <p className="service-consultation-note">
           Service scope, timing and price are confirmed before your visit.
         </p>
