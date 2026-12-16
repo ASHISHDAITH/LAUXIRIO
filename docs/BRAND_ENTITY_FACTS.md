@@ -17,8 +17,9 @@ The Maps URL is a search query for the supplied address. It is not a verified Go
 ## Website configuration
 
 - Repository: https://github.com/ASHISHDAITH/LAUXIRIO
-- Production website origin: **not yet confirmed/configured**. Do not infer it from the GitHub repository or preview deployment.
-- Canonical and absolute social URLs are intentionally omitted until `NEXT_PUBLIC_SITE_URL` is set to the verified production origin.
+- Production website origin: `https://velvet-salon-spa.noa660219.workers.dev` (the owner-entered GitHub repository Website field, mirrored by `business.websiteOrigin` in code).
+- `NEXT_PUBLIC_SITE_URL` overrides this default when a separately verified custom domain is configured. Do not replace the origin with an unverified preview URL.
+- The origin is configured for canonical, Open Graph, Twitter and sitemap generation. Public HTTP reachability, CDN/WAF behavior and crawler access have not yet been independently confirmed.
 
 ## Not supplied or not verified
 
