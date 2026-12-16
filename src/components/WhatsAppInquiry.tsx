@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { useInquiry } from "@/components/InquiryProvider";
 
@@ -17,6 +18,12 @@ type WhatsAppInquiryProps = {
   context?: string;
   /** When true, nothing is rendered if no verified number is configured. */
   hideWhenUnconfigured?: boolean;
+  /**
+   * Internal page used when WhatsApp is not configured. Keeps the action
+   * useful without inventing a number or a booking confirmation.
+   */
+  fallbackHref?: string;
+  fallbackLabel?: string;
   /** Optional click handler (e.g. to close an open mobile menu). */
   onClick?: () => void;
 };
@@ -54,6 +61,8 @@ export default function WhatsAppInquiry({
   className = "",
   context,
   hideWhenUnconfigured = false,
+  fallbackHref,
+  fallbackLabel = "Contact the salon",
   onClick,
 }: WhatsAppInquiryProps) {
   const { whatsappNumber } = useInquiry();
@@ -61,6 +70,16 @@ export default function WhatsAppInquiry({
   const classes = ["whatsapp-inquiry", `whatsapp-${variant}`, className].filter(Boolean).join(" ");
 
   if (!href) {
+    if (fallbackHref) {
+      return (
+        <Link className={classes} href={fallbackHref} onClick={onClick}>
+          <span>{fallbackLabel}</span>
+          {(variant === "button" || variant === "nav" || variant === "mobile") && (
+            <ArrowRight size={15} aria-hidden="true" />
+          )}
+        </Link>
+      );
+    }
     if (hideWhenUnconfigured) return null;
     return (
       <span className={`${classes} is-unconfigured`} role="note">

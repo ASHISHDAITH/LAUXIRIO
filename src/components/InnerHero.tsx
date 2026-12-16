@@ -22,7 +22,7 @@ export default function InnerHero({
     width: image.width ?? 1600,
     height: image.height ?? 1100,
     sizes: "100vw",
-    quality: 65,
+    quality: 75,
   });
 
   return (

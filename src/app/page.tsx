@@ -57,6 +57,8 @@ export default async function Home() {
               label="Enquire on WhatsApp"
               message={whatsappMessages.home}
               hideWhenUnconfigured
+              fallbackHref="/contact"
+              fallbackLabel="Contact the salon"
             />
             <Link className="vh-button vh-button-quiet" href="/services">
               Explore the menu <ArrowUpRight size={16} aria-hidden="true" />
@@ -65,7 +67,7 @@ export default async function Home() {
 
           <div className="vh-hero-foot">
             <span>{business.address.formatted}</span>
-            <a href="#vh-menu" aria-label="Discover the salon service menu">
+            <a href="#vh-menu" aria-label="Discover the menu">
               Discover the menu <ArrowDown size={15} aria-hidden="true" />
             </a>
           </div>
@@ -116,16 +118,12 @@ export default async function Home() {
             const artwork = media.homepageServices[index] ?? media.hero.campaignPortrait;
             return (
               <article className="vh-service-card" key={service.id}>
-                <Link
-                  className="vh-service-card-visual"
-                  href="/services"
-                  aria-label={`Explore ${service.title} service details`}
-                >
+                <Link className="vh-service-card-visual" href="/services">
                   <Image
                     src={artwork.src}
                     alt={artwork.alt}
                     fill
-                    quality={82}
+                    quality={88}
                     sizes="(max-width: 560px) 92vw, (max-width: 980px) 45vw, 23vw"
                   />
                   <span className="vh-service-card-index">{service.number}</span>
@@ -145,8 +143,10 @@ export default async function Home() {
                     context={service.title}
                     message={whatsappMessages.service(service.title)}
                     hideWhenUnconfigured
+                    fallbackHref="/contact"
+                    fallbackLabel="Contact"
                   />
-                  <Link href="/services" aria-label={`View details for ${service.title}`}>
+                  <Link href="/services" aria-label={`Service details for ${service.title}`}>
                     Service details <ArrowUpRight size={15} aria-hidden="true" />
                   </Link>
                 </div>
@@ -217,7 +217,7 @@ export default async function Home() {
             src={media.studio.campaignInterior.src}
             alt={media.studio.campaignInterior.alt}
             fill
-            quality={82}
+            quality={88}
             sizes="(max-width: 820px) 100vw, 56vw"
           />
           <span className="vh-studio-image-note">
@@ -258,7 +258,7 @@ export default async function Home() {
             href={business.googleMapsUrl}
             target="_blank"
             rel="noreferrer"
-            aria-label="Search the Velvet Salon and Spa address in Google Maps"
+            aria-label="Search this address in Google Maps"
           >
             Search this address in Google Maps <ArrowUpRight size={16} aria-hidden="true" />
           </a>
@@ -294,7 +294,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="vh-final" aria-labelledby="vh-final-title">
+      <section className="vh-final" id="enquire" aria-labelledby="vh-final-title">
         <p className="vh-section-label">Your next look starts here</p>
         <h2 id="vh-final-title">
           Start with
@@ -308,9 +308,11 @@ export default async function Home() {
             label="Start a WhatsApp enquiry"
             message={whatsappMessages.home}
             hideWhenUnconfigured
+            fallbackHref="/contact"
+            fallbackLabel="Contact the salon"
           />
-          <Link href="/contact" className="vh-button vh-button-quiet">
-            Contact details <ArrowUpRight size={16} aria-hidden="true" />
+          <Link href="/services" className="vh-button vh-button-quiet">
+            View the service menu <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </div>
         <p className="vh-final-note">
