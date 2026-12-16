@@ -8,8 +8,10 @@ The website currently contains the owner-confirmed business name and address. Th
 - [x] Same data used by the shared footer and local-business JSON-LD.
 - [x] Get Directions uses the owner-provided Maps address-search URL.
 - [x] No guessed telephone, email, hours, coordinates, rating or social profile in schema.
-- [ ] Configure `NEXT_PUBLIC_SITE_URL` after the production domain is confirmed.
-- [ ] Re-run the SEO audit after the production origin is configured.
+- [x] Set the canonical production origin from the owner-entered GitHub Website field in `src/config/business.ts` (`business.websiteOrigin`).
+- [x] Keep `NEXT_PUBLIC_SITE_URL` as an optional build-time override for a separately verified custom domain.
+- [x] Generate absolute canonical, Open Graph, Twitter and sitemap URLs from the shared origin source.
+- [ ] Verify the public worker origin, `/robots.txt` and `/sitemap.xml` over HTTP from an external network and confirm no CDN/WAF challenge blocks search crawlers.
 
 ## Google Business Profile (requires owner account)
 
@@ -18,7 +20,7 @@ The website currently contains the owner-confirmed business name and address. Th
 - [ ] Confirm public business name policy-compliant and matches storefront/business documents.
 - [ ] Confirm primary/secondary categories based on actual services.
 - [ ] Add public phone, website and hours only after owner confirmation.
-- [ ] Confirm service list, service area and booking link.
+- [ ] Confirm the public service list, any owner-approved service area and the customer enquiry/contact link. The website does not offer online booking.
 - [ ] Upload genuine owner-approved exterior/interior/team photographs, not stock placeholders.
 - [ ] Complete Google's verification process.
 - [ ] Replace the current address-search URL with a verified listing URL only after exact pin/Place ID is confirmed.
@@ -40,4 +42,4 @@ The website currently contains the owner-confirmed business name and address. Th
 
 ## Required owner inputs
 
-The website currently lacks a verified production domain, public telephone, public email, opening hours, exact Maps place pin, confirmed public social profiles and review-platform records.
+The production origin is configured from the repository Website field; external reachability remains to be checked. The website still lacks a verified public telephone, public email, opening hours, exact Maps place pin, confirmed public social profiles, GBP listing details and review-platform records.
