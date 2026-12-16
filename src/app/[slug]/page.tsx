@@ -229,7 +229,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
             These original editorial previews are awaiting owner review. No publication dates or expert credentials have been supplied.
           </p>
           <article className="journal-featured">
-            <Link className="journal-featured-image" href={`/journal/${featuredArticle.slug}`} aria-label={`Read preview: ${featuredArticle.title}`}>
+            <Link className="journal-featured-image" href={`/journal/${featuredArticle.slug}`} aria-label={`Read preview: ${featuredArticle.title} — Illustrative editorial image`}>
               <Image src={journalImages[0]} alt={featuredArticle.image.alt} fill sizes="(max-width: 800px) 90vw, 55vw" />
               <span className="image-disclosure">Illustrative editorial image</span>
             </Link>
@@ -244,7 +244,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
           <div className="journal-grid">
             {articles.map((article, index) => (
               <article className="journal-card" key={article.slug}>
-                <Link className="journal-card-image" href={`/journal/${article.slug}`} aria-label={`Read preview: ${article.title}`}>
+                <Link className="journal-card-image" href={`/journal/${article.slug}`} aria-label={`Read preview: ${article.title} — Illustrative editorial image`}>
                   <Image src={journalImages[(index + 1) % journalImages.length]} alt={article.image.alt} fill sizes="(max-width: 700px) 90vw, 33vw" />
                   <span className="image-disclosure">Illustrative editorial image</span>
                 </Link>
