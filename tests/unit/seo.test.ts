@@ -1,5 +1,7 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import robots from "@/app/robots";
+import { getPageMetadata } from "@/config/seo";
 import {
   buildPageMetadata,
   createBusinessStructuredData,
@@ -19,8 +21,8 @@ afterEach(() => {
 });
 
 describe("getSiteOrigin", () => {
-  it("returns undefined when unset", () => {
-    expect(getSiteOrigin()).toBeUndefined();
+  it("uses the owner-declared Cloudflare website origin when no override is set", () => {
+    expect(getSiteOrigin()).toBe("https://velvet-salon-spa.noa660219.workers.dev");
   });
 
   it("normalises a valid origin", () => {
@@ -40,7 +42,7 @@ describe("getSiteOrigin", () => {
 });
 
 describe("buildPageMetadata", () => {
-  it("omits origin-dependent fields when no origin is configured", () => {
+  it("builds absolute canonical and social metadata from the default production origin", () => {
     const metadata = buildPageMetadata({
       path: "/services",
       title: "Services",
@@ -48,8 +50,8 @@ describe("buildPageMetadata", () => {
       type: "website",
       indexable: true,
     });
-    expect(metadata.metadataBase).toBeUndefined();
-    expect(metadata.alternates).toEqual({});
+    expect(metadata.metadataBase?.toString()).toBe("https://velvet-salon-spa.noa660219.workers.dev/");
+    expect(metadata.alternates).toEqual({ canonical: "https://velvet-salon-spa.noa660219.workers.dev/services" });
     expect(metadata.robots).toEqual({ index: true, follow: true });
   });
 
@@ -84,11 +86,13 @@ describe("buildPageMetadata", () => {
 });
 
 describe("createBusinessStructuredData", () => {
-  it("returns a standalone BeautySalon without an origin", () => {
+  it("returns a BeautySalon and WebSite graph using the default production origin", () => {
     const data = createBusinessStructuredData();
     expect(data["@context"]).toBe("https://schema.org");
-    expect(data["@type"]).toBe("BeautySalon");
-    expect(data["@graph"]).toBeUndefined();
+    const graph = data["@graph"] as Array<Record<string, unknown>>;
+    expect(graph[0]["@type"]).toBe("BeautySalon");
+    expect(graph[1]["@type"]).toBe("WebSite");
+    expect(graph[0].url).toBe("https://velvet-salon-spa.noa660219.workers.dev/");
   });
 
   it("returns a graph with WebSite and BeautySalon when an origin is set", () => {
@@ -98,6 +102,27 @@ describe("createBusinessStructuredData", () => {
     expect(Array.isArray(graph)).toBe(true);
     expect(graph[0]["@type"]).toBe("BeautySalon");
     expect(graph[1]["@type"]).toBe("WebSite");
+  });
+});
+
+describe("journal indexability", () => {
+  it("keeps the draft-only journal index out of search until an article is published", () => {
+    const metadata = getPageMetadata("/journal");
+    expect(metadata.robots).toEqual({ index: false, follow: true });
+    expect(metadata.alternates).toEqual({});
+  });
+});
+
+describe("robots policy", () => {
+  it("allows public search crawlers while keeping API routes private", () => {
+    const policy = robots();
+    const rules = Array.isArray(policy.rules) ? policy.rules : [policy.rules];
+    const agents = rules.flatMap((rule) => Array.isArray(rule.userAgent) ? rule.userAgent : [rule.userAgent]);
+    for (const agent of ["Googlebot", "Bingbot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "*"]) {
+      expect(agents).toContain(agent);
+    }
+    expect(rules.every((rule) => rule.allow === "/" && rule.disallow === "/api/")).toBe(true);
+    expect(policy.sitemap).toBe("https://velvet-salon-spa.noa660219.workers.dev/sitemap.xml");
   });
 });
 
