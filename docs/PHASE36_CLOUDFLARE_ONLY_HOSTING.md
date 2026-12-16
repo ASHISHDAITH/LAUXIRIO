@@ -25,11 +25,12 @@ The owner confirms the website is deployed on Cloudflare and the Vercel project 
 - Cloudflare Worker name/configuration, runtime, custom domains, environment variables, secrets, Supabase, application source, package dependencies, quality workflows and production deployment.
 - Historical reports and Vercel-origin third-party skill attributions.
 
-## External GitHub settings still require a repository administrator
+## GitHub integration and repository metadata status (owner screenshots, 16 December 2026)
 
-The Vercel project deletion does not itself prove the Vercel GitHub App was uninstalled. The available GitHub connector can read installation metadata but does not expose an uninstall or repository-access mutation. To stop Vercel checks for this repository without affecting other repositories, open GitHub **Settings → Applications → Installed GitHub Apps → Vercel → Configure**, change Repository access to **Only select repositories**, remove `LAUXIRIO`, and save. Do not uninstall the app from the whole account if another repository still uses it.
-
-The repository Website/Homepage field also still contains the former `vercel.app` URL. Update it under repository **Settings → General → Website** after confirming the Cloudflare production URL. That URL is not present in the source and has not been guessed.
+- The owner-provided repository Settings screenshot shows **Vercel absent** from the Installed GitHub Apps list for `LAUXIRIO`. No further Vercel app removal is required for this repository.
+- The Vercel project is deleted, and the Vercel project is absent from the Vercel team's linked-project list for `LAUXIRIO`.
+- The cleanup PR (#38) was merged. Its new commit carried only GitHub Actions checks, both successful. Older feature PR commits retain historical failed `Vercel` status records from the prior build-rate limit; those statuses remain attached to earlier commit SHAs and do not run on the current cleanup commit.
+- The owner subsequently cleared the repository Website/Homepage field. Its API value is now empty. Keep it blank until the confirmed Cloudflare production URL is available; do not guess a `workers.dev` address.
 
 ## Validation
 
