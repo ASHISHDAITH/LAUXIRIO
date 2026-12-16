@@ -7,7 +7,6 @@ import InnerHero from "@/components/InnerHero";
 import { getJournalReadingTime, journalArticles } from "@/config/content";
 import { getJournalArticleMetadata } from "@/config/seo";
 
-export const instant = false;
 
 export function generateStaticParams() {
   return journalArticles.map((article) => ({ slug: article.slug }));

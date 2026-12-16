@@ -16,7 +16,6 @@ import { contentRouteSlugs, getPageMetadata } from "@/config/seo";
 
 const slugs = [...contentRouteSlugs];
 
-export const instant = false;
 
 export function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
