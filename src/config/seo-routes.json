@@ -1,13 +1,40 @@
 {
   "routes": [
-    { "path": "/", "indexable": true },
-    { "path": "/about", "indexable": true },
-    { "path": "/services", "indexable": true },
-    { "path": "/gallery", "indexable": true },
-    { "path": "/artists", "indexable": true },
-    { "path": "/experience", "indexable": true },
-    { "path": "/journal", "indexable": true },
-    { "path": "/contact", "indexable": true },
-    { "path": "/privacy", "indexable": true }
+    {
+      "path": "/",
+      "indexable": true
+    },
+    {
+      "path": "/about",
+      "indexable": true
+    },
+    {
+      "path": "/services",
+      "indexable": true
+    },
+    {
+      "path": "/gallery",
+      "indexable": true
+    },
+    {
+      "path": "/artists",
+      "indexable": true
+    },
+    {
+      "path": "/experience",
+      "indexable": true
+    },
+    {
+      "path": "/journal",
+      "indexable": false
+    },
+    {
+      "path": "/contact",
+      "indexable": true
+    },
+    {
+      "path": "/privacy",
+      "indexable": true
+    }
   ]
 }
