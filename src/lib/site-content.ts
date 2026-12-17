@@ -61,7 +61,7 @@ function toMediaImage(input: {
   };
 }
 
-const excludedWomenSalonCopy = /\\b(?:unisex|men'?s|mens|gents?|barber(?:ing)?|beard|grooming)\\b/i;
+const excludedWomenSalonCopy = /\b(?:unisex|men(?:'s|s)?|male|gents?|barber(?:ing)?|beard|grooming)\b/i;
 
 function isExcludedServiceCopy(...values: Array<string | null | undefined>): boolean {
   return excludedWomenSalonCopy.test(values.filter(Boolean).join(" "));
