@@ -2,22 +2,29 @@
 
 ## Current frontend media set — 2026-12-17
 
-The `frontend/premium-editorial-redesign` branch replaces the public SVG-artwork mappings with raster Pexels photographs. The runtime source of truth is `src/config/media.ts`.
+The premium editorial frontend maps visible media placements to raster Pexels photographs. The runtime source of truth is `src/config/media.ts`. The catalogue contains 11 distinct photographic sources:
 
 | Photo | Creator | Intended use | Source | Status |
 |---|---|---|---|---|
-| Pexels 29991415 | Toni | Hero portrait / editorial portrait | [Pexels](https://www.pexels.com/photo/29991415/) | `licensed-review-pending` |
-| Pexels 9992816 | Alex Urezkov | Cutting / haircut and grooming category | [Pexels](https://www.pexels.com/photo/a-man-having-a-haircut-9992816/) | `licensed-review-pending` |
+| Pexels 29991415 | Toni | Hero / editorial portrait | [Pexels](https://www.pexels.com/photo/29991415/) | `licensed-review-pending` |
+| Pexels 9992816 | Alex Urezkov | Cutting / haircut | [Pexels](https://www.pexels.com/photo/a-man-having-a-haircut-9992816/) | `licensed-review-pending` |
 | Pexels 29189919 | SIE7E | Colour application | [Pexels](https://www.pexels.com/photo/professional-hair-styling-session-in-salon-29189919/) | `licensed-review-pending` |
 | Pexels 2504952 | Rene Terp | Hair finishing / care | [Pexels](https://www.pexels.com/photo/woman-styling-hair-of-customer-2504952/) | `licensed-review-pending` |
-| Pexels 10024237 | Alex Urezkov | Barber finishing / grooming | [Pexels](https://www.pexels.com/photo/a-barber-drying-the-hair-of-a-customer-using-blow-dryer-10024237/) | `licensed-review-pending` |
+| Pexels 10024237 | Alex Urezkov | Barber finishing | [Pexels](https://www.pexels.com/photo/a-barber-drying-the-hair-of-a-customer-using-blow-dryer-10024237/) | `licensed-review-pending` |
 | Pexels 7750130 | Max Vakhtbovych | Generic salon-interior reference | [Pexels](https://www.pexels.com/photo/wide-shot-of-a-hair-salon-7750130/) | `licensed-review-pending` |
+| Pexels 37472879 | Alexander Mass | Bridal / occasion styling | [Pexels](https://www.pexels.com/photo/bride-getting-ready-with-elegant-hairdo-37472879/) | `licensed-review-pending` |
+| Pexels 7128583 | cottonbro studio | Curl / texture styling | [Pexels](https://www.pexels.com/photo/close-up-photo-of-hair-styling-7128583/) | `licensed-review-pending` |
+| Pexels 32894759 | Ayumi Photo | Finished updo / styling | [Pexels](https://www.pexels.com/photo/elegant-hairstyle-preparation-in-a-salon-setting-32894759/) | `licensed-review-pending` |
+| Pexels 29546551 | Doğan Alpaslan Demir | Close-up colour process | [Pexels](https://www.pexels.com/photo/close-up-of-hair-coloring-process-in-salon-29546551/) | `licensed-review-pending` |
+| Pexels 4625645 | Antoni Shkraba | Beard / barbering detail | [Pexels](https://www.pexels.com/photo/a-man-doing-a-haircut-on-his-client-4625645/) | `licensed-review-pending` |
 
-The Pexels CDN files are raster photographs. Pexels' platform license/source attribution is recorded in the media catalogue. This does not establish separate model/property releases, implied endorsement rights or owner approval. These images must be labelled as illustrative stock and must never be represented as Velvet staff, clients, actual service results or the Seawoods premises. The salon-interior image is a generic reference only. Keep every record pending until the applicable checks are completed.
+Pexels' platform license/source page is recorded in the media catalogue. This does not establish separate model/property releases, implied endorsement rights or owner approval. All stock images remain illustrative only; they must not be represented as Velvet employees, clients, completed salon work or the actual Seawoods premises. The interior photograph is a generic reference, not a photograph of the business.
 
-The runtime catalogue no longer references `public/media/original/*.svg`. The old files and the historical SVG generator remain only as repository history/unused assets; they are not part of the public page image composition. Next Image SVG support has been removed from `next.config.ts`.
+The runtime media catalogue no longer maps public pages to `public/media/original/*.svg`, and `next.config.ts` no longer enables SVG image rendering. The old SVG assets and generator are retained as historical repository files only; no public page image placement should reference them.
 
-**Release state:** photographic frontend composition is implemented; stock-rights review and owner-supplied actual-premises/team/client photography remain outstanding. Regenerate `docs/MEDIA_AUDIT.md` with `npm run audit:media` before commercial approval.
+**Release state:** photo-led frontend composition is implemented; rights review and owner-approved team, client-work and actual-premises photography remain outstanding. Regenerate `docs/MEDIA_AUDIT.md` using `npm run audit:media` before commercial media approval.
+
+---
 
 ---
 
