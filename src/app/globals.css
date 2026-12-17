@@ -442,7 +442,8 @@ img {
   z-index: -1;
   inset: 0;
   opacity: .075;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  background-image: radial-gradient(rgba(244, 240, 232, .22) .45px, transparent .75px);
+  background-size: 4px 4px;
   pointer-events: none;
 }
 
