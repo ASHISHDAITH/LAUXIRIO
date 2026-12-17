@@ -60,7 +60,7 @@ const PHOTO_REFERENCES: Record<PhotoKey, {
   portrait: {
     src: "https://images.pexels.com/photos/29991415/pexels-photo-29991415.jpeg?cs=srgb&dl=pexels-toni-29991415.jpg&fm=jpg",
     creator: "Toni (Pexels contributor)",
-    sourceUrl: "https://www.pexels.com/photo/29991415/",
+    sourceUrl: "https://images.pexels.com/photos/29991415/pexels-photo-29991415.jpeg?cs=srgb&dl=pexels-toni-29991415.jpg&fm=jpg",
     alt: "Illustrative editorial portrait of a woman with long dark hair; not a Velvet stylist, customer or client result.",
   },
 };
@@ -157,7 +157,7 @@ function pexelsArtwork(
     src,
     alt,
     width: 1600,
-    height: 1100,
+    height: /hero-portrait/.test(artwork) ? 2000 : 1100,
     creator,
     sourceUrl,
     licenseUrl: "https://www.pexels.com/license/",
