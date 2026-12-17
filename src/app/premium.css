@@ -111,6 +111,13 @@ body:has(main.velvet-home) .nav-wrap.scrolled {
 .menu-button { color: var(--porcelain); }
 .skip-link:focus { z-index: 999; }
 
+/* No embedded SVG image textures; keep grain as a CSS-only raster-like pattern. */
+.hero-grain {
+  opacity: .045;
+  background-image: radial-gradient(rgba(244,240,232,.28) .45px, transparent .75px);
+  background-size: 4px 4px;
+}
+
 /* A consistent page frame */
 .inner-content,
 .vh-menu-heading,
