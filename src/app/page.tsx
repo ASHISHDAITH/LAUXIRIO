@@ -374,7 +374,7 @@ export default async function Home() {
             View the Google Maps listing <ArrowUpRight size={16} aria-hidden="true" />
           </a>
           <p className="vh-visit-note">
-            The map link opens an address search. It is not a verified business place pin.
+            Opens the owner-provided Google Maps listing for Velvet Salon and Spa.
           </p>
         </div>
 
