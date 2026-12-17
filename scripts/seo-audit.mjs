@@ -104,6 +104,16 @@ function parseBusinessConfig(source) {
     return JSON.parse(`"${match[1]}"`);
   };
 
+  const openingBlock = source.match(/openingHoursSpecification:\s*{([\s\S]*?)\n\s*},\s*\n\s*address:/)?.[1];
+  if (!openingBlock) throw new Error("Could not read openingHoursSpecification from src/config/business.ts.");
+  const daysBlock = openingBlock.match(/dayOfWeek:\s*\[([\s\S]*?)\]/)?.[1] ?? "";
+  const dayOfWeek = [...daysBlock.matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+  const opens = openingBlock.match(/\bopens:\s*"([^"]+)"/)?.[1];
+  const closes = openingBlock.match(/\bcloses:\s*"([^"]+)"/)?.[1];
+  if (!dayOfWeek.length || !opens || !closes) {
+    throw new Error("Business opening hours in src/config/business.ts are incomplete.");
+  }
+
   return {
     name: literal("name"),
     formattedAddress: literal("formatted"),
@@ -113,6 +123,7 @@ function parseBusinessConfig(source) {
     postalCode: literal("postalCode"),
     country: literal("addressCountry"),
     mapsUrl: literal("googleMapsUrl"),
+    openingHours: { dayOfWeek, opens, closes },
   };
 }
 
@@ -194,7 +205,28 @@ function checkBusinessSchema(nodes, business, origin, errors) {
     addFinding(errors, "Business URL is present even though no site origin is configured.");
   }
 
-  for (const key of ["aggregateRating", "review", "telephone", "openingHours", "openingHoursSpecification", "geo", "sameAs"]) {
+  const expectedOpeningHours = business.openingHours;
+  const specifications = salon.openingHoursSpecification;
+  if (!Array.isArray(specifications) || specifications.length !== 1) {
+    addFinding(errors, "BeautySalon openingHoursSpecification must contain one verified weekly schedule.");
+  } else {
+    const specification = specifications[0];
+    const actualDays = Array.isArray(specification.dayOfWeek)
+      ? specification.dayOfWeek
+      : [specification.dayOfWeek].filter(Boolean);
+    const expectedDays = expectedOpeningHours.dayOfWeek.map((day) => `https://schema.org/${day}`);
+    if (specification["@type"] !== "OpeningHoursSpecification") {
+      addFinding(errors, "BeautySalon opening hours must use OpeningHoursSpecification.");
+    }
+    if (JSON.stringify(actualDays) !== JSON.stringify(expectedDays)) {
+      addFinding(errors, "BeautySalon opening days differ from business.ts.");
+    }
+    if (specification.opens !== expectedOpeningHours.opens || specification.closes !== expectedOpeningHours.closes) {
+      addFinding(errors, "BeautySalon opening times differ from business.ts.");
+    }
+  }
+
+  for (const key of ["aggregateRating", "review", "telephone", "openingHours", "geo", "sameAs"]) {
     if (salon[key] !== undefined) {
       addFinding(errors, `BeautySalon contains unsupported or unverified property "${key}".`);
     }
