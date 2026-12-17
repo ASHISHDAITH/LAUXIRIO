@@ -49,7 +49,7 @@ A premium ladies’ salon and spa marketing website built with Next.js 16, React
 
 ## Key Features
 
-- **Customer experience:** Editorial homepage, filterable ladies’ hair and beauty service menu (`/services`), lookbook with keyboard/touch lightbox (`/gallery`), artist profiles (`/artists`), studio ritual (`/experience`), journal previews (`/journal`), and direct WhatsApp enquiry (`/contact`).
+- **Customer experience:** Editorial homepage, filterable ladies’ hair and beauty service menu (`/services`), lookbook with keyboard/touch lightbox (`/gallery`), service-specialty editorial page (`/artists`), studio ritual (`/experience`), journal previews (`/journal`), and direct WhatsApp enquiry (`/contact`).
 - **Frontend & UI:** Next.js 16 App Router, Tailwind CSS 4 semantic tokens (`src/app/globals.css`), Lenis smooth scrolling synced with GSAP `ScrollTrigger`, `vhVideoPan` cinematic transitions, and viewport-aware procedural 3D WebGL scenes (`SalonHeroScene.tsx`, `HeroStrands.tsx`, `StudioChairCanvas.tsx`, `FinalParticles.tsx`) with `SalonModelLoader.tsx` `.glb` + procedural placeholder support.
 - **Content management:** Client-owned Supabase tables edited directly in the Supabase dashboard, overlaid at request time with zero-empty-section local fallback in `src/config/content.ts` and `src/config/media.ts`.
 - **Accessibility:** Semantic headings, visible focus rings, `aria-live` filter status announcements, keyboard-navigable lightbox, and automated axe-core WCAG 2.2 AA checks.

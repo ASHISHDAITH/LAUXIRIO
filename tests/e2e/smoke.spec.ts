@@ -102,6 +102,20 @@ test.describe("Application shell", () => {
     // the enquiry section is the on-page entry point.
     await expect(page.locator("#enquire")).toBeVisible();
   });
+
+  test("home page shows the confirmed daily hours and directions link", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".vh-visit-hours")).toContainText("Daily, 11:30 AM–8:00 PM");
+    await expect(page.getByRole("link", { name: /get directions to velvet salon and spa/i }))
+      .toHaveAttribute("href", "https://share.google/KMmaQpsQDrFtdXTSc");
+  });
+
+  test("artists route describes service specialties without presenting stock models as staff", async ({ page }) => {
+    await page.goto("/artists");
+    await expect(page.getByText(/individual staff names, portraits and biographies have not yet been supplied/i))
+      .toBeVisible();
+    await expect(page.getByRole("heading", { name: "Artistry, in every detail." })).toBeVisible();
+  });
 });
 
 /**

@@ -13,7 +13,7 @@ const links = [
   ["About", "/about"],
   ["Services", "/services"],
   ["Lookbook", "/gallery"],
-  ["Artists", "/artists"],
+  ["Our craft", "/artists"],
   ["Studio", "/experience"],
   ["Journal", "/journal"],
 ];

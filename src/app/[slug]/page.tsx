@@ -173,59 +173,54 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
   }
 
   if (slug === "artists") {
-    const candidateArtistsHero = site.artists[0]?.image ?? media.hero.campaignPortrait;
-    const artistsHeroImage = /\.svg(?:$|[?#])/i.test(candidateArtistsHero.src)
-      ? media.hero.campaignPortrait
-      : candidateArtistsHero;
+    const heroImage = media.hero.campaignPortrait;
     return (
       <main id="main" tabIndex={-1} className="inner-page">
         <InnerHero
-          eyebrow="Our collective · Profiles in progress"
-          image={artistsHeroImage}
-          description="Specialist hair, colour, beauty and occasion styling. Artist identities and biographies will be published once confirmed."
-          disclosure="Illustrative editorial photography · not Velvet Salon and Spa staff"
+          eyebrow="The craft · Women’s hair & beauty"
+          image={heroImage}
+          description="A closer look at the service areas at Velvet Salon and Spa, from personal consultation and cutting to colour, care and occasion styling."
+          disclosure="Illustrative stock portrait · not a Velvet stylist or client"
         >
-          Artists with<br /><em>a point of view.</em>
+          Artistry,<br /><em>in every detail.</em>
         </InnerHero>
         <section className="inner-content artist-page">
           <p className="content-lead">
-            Artist identities, biographies, qualifications and availability will be published after they are confirmed.
+            Good hair work begins with listening. Explore the salon’s current
+            service focus, then speak with the team about the approach that suits
+            your hair, preferences and routine.
           </p>
           <p className="media-disclosure">
-            Current role labels and photography are illustrative, not representations of confirmed Velvet Salon and Spa staff.
+            Individual staff names, portraits and biographies have not yet been
+            supplied for publication. This page presents service specialties,
+            not staff profiles. Photographs are illustrative stock references,
+            not confirmed Velvet team members or client results.
           </p>
-          <div className="artist-directory">
-            {site.artists.map((artist, index) => (
-              <article className="artist-card" key={artist.id}>
-                <div className="artist-image">
-                  <Image
-                    src={/\.svg(?:$|[?#])/i.test(artist.image.src)
-                      ? media.homepageServices[index % media.homepageServices.length].src
-                      : artist.image.src}
-                    alt={/\.svg(?:$|[?#])/i.test(artist.image.src)
-                      ? media.homepageServices[index % media.homepageServices.length].alt
-                      : artist.image.alt}
-                    fill
-                    sizes="(max-width: 700px) 90vw, 33vw"
-                  />
-                  <span className="image-disclosure">Illustrative editorial image</span>
-                </div>
-                <p>Profile in progress</p>
-                <h2>{artist.role}</h2>
-                <span>{artist.specialties}</span>
-                <p>Profile details are pending confirmation.</p>
-                <WhatsAppInquiry
-                  className="text-link dark-link"
-                  variant="text"
-                  label="Discuss your look"
-                  context={artist.role}
-                  message={whatsappMessages.lookbook}
-                  hideWhenUnconfigured
-                  fallbackHref="/contact"
-                  fallbackLabel="Contact the salon"
-                />
-              </article>
-            ))}
+          <div className="artist-focus-grid">
+            {site.services.map((service, index) => {
+              const serviceImage = media.homepageServices[index] ?? media.gallery[index % media.gallery.length].image;
+              return (
+                <article className="artist-focus-card" key={service.id}>
+                  <div className="artist-focus-image">
+                    <Image
+                      src={serviceImage.src}
+                      alt={serviceImage.alt}
+                      fill
+                      sizes="(max-width: 700px) 90vw, 31vw"
+                    />
+                    <span className="image-disclosure">Editorial stock reference</span>
+                  </div>
+                  <div className="artist-focus-copy">
+                    <p>{service.category} · {service.number}</p>
+                    <h2>{service.title}</h2>
+                    <span>{service.description}</span>
+                    <Link className="text-link dark-link" href="/services">
+                      Explore service details <ArrowRight size={14} aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
       </main>
