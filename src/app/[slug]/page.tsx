@@ -178,17 +178,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
   }
 
   if (slug === "artists") {
-    const artistsHeroImage = {
-      ...media.artists[0].image,
-      src: "/media/hero/hero-inset-hair-texture.webp",
-      width: 1600,
-      height: 1100,
-    };
-    const artistCardImages = [
-      "/media/services/precision-cut-detail.webp",
-      "/media/services/dimensional-colour-curls.webp",
-      "/media/services/bridal-updo-detail.webp",
-    ];
+    const artistsHeroImage = site.artists[0]?.image ?? media.hero.campaignPortrait;
     return (
       <main id="main" tabIndex={-1} className="inner-page">
         <InnerHero
@@ -211,7 +201,9 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
               <article className="artist-card" key={artist.id}>
                 <div className="artist-image">
                   <Image
-                    src={artistCardImages[index % artistCardImages.length] ?? artist.image.src}
+                    src={/\\.svg(?:$|[?#])/i.test(artist.image.src)
+                      ? media.homepageServices[index % media.homepageServices.length].src
+                      : artist.image.src}
                     alt={artist.image.alt}
                     fill
                     sizes="(max-width: 700px) 90vw, 33vw"
@@ -248,11 +240,6 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
       width: 1600,
       height: 1100,
     };
-    const journalImages = [
-      "/media/services/dimensional-colour-curls.webp",
-      "/media/services/signature-cut-process.webp",
-      "/media/gallery/wet-hair-texture-study.webp",
-    ];
     return (
       <main id="main" tabIndex={-1} className="inner-page">
         <InnerHero
@@ -269,7 +256,12 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
           </p>
           <article className="journal-featured">
             <Link className="journal-featured-image" href={`/journal/${featuredArticle.slug}`} aria-label={`Read preview: ${featuredArticle.title} — Illustrative editorial image`}>
-              <Image src={journalImages[0]} alt={featuredArticle.image.alt} fill sizes="(max-width: 800px) 90vw, 55vw" />
+              <Image
+                src={/\\.svg(?:$|[?#])/i.test(featuredArticle.image.src) ? media.homepageServices[1].src : featuredArticle.image.src}
+                alt={featuredArticle.image.alt}
+                fill
+                sizes="(max-width: 800px) 90vw, 55vw"
+              />
               <span className="image-disclosure">Illustrative editorial image</span>
             </Link>
             <div className="journal-featured-copy">
@@ -284,7 +276,12 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
             {articles.map((article, index) => (
               <article className="journal-card" key={article.slug}>
                 <Link className="journal-card-image" href={`/journal/${article.slug}`} aria-label={`Read preview: ${article.title} — Illustrative editorial image`}>
-                  <Image src={journalImages[(index + 1) % journalImages.length]} alt={article.image.alt} fill sizes="(max-width: 700px) 90vw, 33vw" />
+                  <Image
+                    src={/\\.svg(?:$|[?#])/i.test(article.image.src) ? media.homepageServices[index % media.homepageServices.length].src : article.image.src}
+                    alt={article.image.alt}
+                    fill
+                    sizes="(max-width: 700px) 90vw, 33vw"
+                  />
                   <span className="image-disclosure">Illustrative editorial image</span>
                 </Link>
                 <p>{article.category} · Preview</p>
