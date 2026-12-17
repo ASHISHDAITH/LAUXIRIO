@@ -5,14 +5,15 @@ This file is the public-fact reference for SEO/AEO/GEO work. The canonical code 
 ## Confirmed by the business owner
 
 - Public business name: **Velvet Salon and Spa**
+- Audience: **Women**. This is a ladies’ hair and beauty salon, not a unisex salon (owner correction, 17 December 2026).
+- Business category: **Beauty salon**.
 - Full postal address: **Shop No. 4, Krishna Changa Naik Marg, Seawoods West, Sector 44A, Seawoods, Navi Mumbai, Maharashtra 400706, India**
 - Address locality field in code: Seawoods, Navi Mumbai
 - Region: Maharashtra
 - Postal code: 400706
 - Country code: IN
-- Google Maps URL: owner-provided address-search URL in `src/config/business.ts`
-
-The Maps URL is a search query for the supplied address. It is not a verified Google Maps place pin or verified Place ID.
+- Google Maps listing: owner-provided share link in `src/config/business.ts` (`https://share.google/KMmaQpsQDrFtdXTSc`). The public listing matches the business name and configured Seawoods address.
+- Listed opening hours: **Daily, 11:30 AM–8:00 PM**, as displayed on the owner-provided Google Maps listing and in `src/config/business.ts`.
 
 ## Website configuration
 
@@ -25,8 +26,6 @@ The Maps URL is a search query for the supplied address. It is not a verified Go
 
 - Public telephone number.
 - Public email address.
-- Opening hours.
-- Verified Google Business Profile URL/Place ID.
 - Geographic coordinates.
 - Official social profile URLs.
 - Founding date.
@@ -40,19 +39,20 @@ Do not add these details to copy, JSON-LD, maps embeds, outreach messages or age
 
 ## Verified on-site service catalog
 
-The current site configuration contains six service IDs:
+The current women-focused site configuration contains five service IDs:
 - `signature-cut` — Signature cut
 - `dimensional-colour` — Dimensional colour
 - `hair-scalp-ritual` — Hair & scalp ritual
-- `grooming-ritual` — Grooming ritual
 - `bridal-beauty` — Bridal & occasion beauty
 - `consultation` — Personal consultation
 
-These are the website's configured catalog entries. Public availability, service duration and price still require operational confirmation.
+The former `grooming-ritual` service was removed from the public site because the salon is not unisex. Published backend entries containing unisex, men's, barbering, beard or grooming-only copy are filtered from the frontend. Public availability, service duration and price still require operational confirmation.
 
 ## Media/reputation context
 
-- The 3D salon scene is a stylized, code-generated concept, not actual staff, customer, premises or photographic evidence.
-- All public placements are original, project-owned artwork under `public/media/original/`; do not describe them as real photography, staff, clients or actual premises.
-- Client-supplied photography, staff portraits and hero video remain pending owner supply and documented rights; do not mark them approved before that.
-- Genuine review data, citations and independent mentions have not been provided.
+- Public imagery uses raster Pexels stock photographs registered in `src/config/media.ts`; all remain pending separate model/property-rights review.
+- Stock photographs are illustrative, not actual Velvet staff, customers, completed work or premises.
+- The 3D salon scene is a stylized, code-generated concept, not actual staff, customers or premises.
+- Owner-supplied staff portraits, client-work photography and actual-premises photography remain outstanding.
+- Genuine review data, citations and independent mentions have not been approved for publication.
+
