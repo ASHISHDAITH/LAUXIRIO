@@ -206,8 +206,12 @@ function checkBusinessSchema(nodes, business, origin, errors) {
   }
 
   const expectedOpeningHours = business.openingHours;
-  const specifications = salon.openingHoursSpecification;
-  if (!Array.isArray(specifications) || specifications.length !== 1) {
+  const specifications = Array.isArray(salon.openingHoursSpecification)
+    ? salon.openingHoursSpecification
+    : salon.openingHoursSpecification
+      ? [salon.openingHoursSpecification]
+      : [];
+  if (specifications.length !== 1) {
     addFinding(errors, "BeautySalon openingHoursSpecification must contain one verified weekly schedule.");
   } else {
     const specification = specifications[0];
