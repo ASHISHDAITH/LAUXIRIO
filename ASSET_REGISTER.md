@@ -2,27 +2,24 @@
 
 ## Current frontend media set — 2026-12-17
 
-The premium editorial frontend maps visible media placements to raster Pexels photographs. The runtime source of truth is `src/config/media.ts`. The catalogue contains 13 distinct photographic sources:
+The premium editorial frontend maps visible media placements to raster photographs. The runtime source of truth is `src/config/media.ts`. The current catalogue contains 10 distinct Pexels photographs appropriate to a women-focused hair and beauty salon:
 
 | Photo | Creator | Intended use | Source | Status |
 |---|---|---|---|---|
-| Pexels 29991415 | Antonio Friedemann | Hero / editorial portrait | [Pexels](https://www.pexels.com/photo/elegant-portrait-of-a-woman-with-long-dark-hair-29991415/) | `licensed-review-pending` |
-| Pexels 9992816 | Alex Urezkov | Cutting / haircut | [Pexels](https://www.pexels.com/photo/a-man-having-a-haircut-9992816/) | `licensed-review-pending` |
-| Pexels 9992818 | Alex Urezkov | Additional haircut / cutting detail | [Pexels](https://www.pexels.com/photo/a-man-having-a-haircut-in-a-barber-shop-9992818/) | `licensed-review-pending` |
-| Pexels 29555677 | Doğan Alpaslan Demir | Hair colour application | [Pexels](https://www.pexels.com/photo/professional-hair-coloring-session-in-salon-29555677/) | `licensed-review-pending` |
+| Pexels 29991415 | Antonio Friedemann | Hero / women's editorial portrait | [Pexels](https://www.pexels.com/photo/elegant-portrait-of-a-woman-with-long-dark-hair-29991415/) | `licensed-review-pending` |
+| Pexels 17784000 | Alex Ozerov-Meyer | Hairdresser with comb and scissors | [Pexels](https://www.pexels.com/photo/woman-holding-comb-and-scissors-17784000/) | `licensed-review-pending` |
 | Pexels 29189919 | SIE7E | Colour application | [Pexels](https://www.pexels.com/photo/professional-hair-styling-session-in-salon-29189919/) | `licensed-review-pending` |
 | Pexels 2504952 | Rene Terp | Hair finishing / care | [Pexels](https://www.pexels.com/photo/woman-styling-hair-of-customer-2504952/) | `licensed-review-pending` |
-| Pexels 10024237 | Alex Urezkov | Barber finishing | [Pexels](https://www.pexels.com/photo/a-barber-drying-the-hair-of-a-customer-using-blow-dryer-10024237/) | `licensed-review-pending` |
 | Pexels 7750130 | Max Vakhtbovych | Generic salon-interior reference | [Pexels](https://www.pexels.com/photo/wide-shot-of-a-hair-salon-7750130/) | `licensed-review-pending` |
 | Pexels 37472879 | Alexander Mass | Bridal / occasion styling | [Pexels](https://www.pexels.com/photo/bride-getting-ready-with-elegant-hairdo-37472879/) | `licensed-review-pending` |
 | Pexels 7128583 | cottonbro studio | Curl / texture styling | [Pexels](https://www.pexels.com/photo/close-up-photo-of-hair-styling-7128583/) | `licensed-review-pending` |
 | Pexels 32894759 | Ayumi Photo | Finished updo / styling | [Pexels](https://www.pexels.com/photo/elegant-hairstyle-preparation-in-a-salon-setting-32894759/) | `licensed-review-pending` |
 | Pexels 29546551 | Doğan Alpaslan Demir | Close-up colour process | [Pexels](https://www.pexels.com/photo/close-up-of-hair-coloring-process-in-salon-29546551/) | `licensed-review-pending` |
-| Pexels 4625645 | Antoni Shkraba | Beard / barbering detail | [Pexels](https://www.pexels.com/photo/a-man-doing-a-haircut-on-his-client-4625645/) | `licensed-review-pending` |
+| Pexels 19239103 | Farhad Ibrahimzade | Women's haircut process | [Pexels](https://www.pexels.com/photo/young-beautiful-woman-having-her-hair-cut-at-the-hairdresser-scissors-cut-the-girls-hair-19239103/) | `licensed-review-pending` |
 
-Pexels' platform license/source page is recorded in the media catalogue. This does not establish separate model/property releases, implied endorsement rights or owner approval. All stock images remain illustrative only; they must not be represented as Velvet employees, clients, completed salon work or the actual Seawoods premises. The interior photograph is a generic reference, not a photograph of the business.
+Pexels' platform license/source page is recorded in the media catalogue. This does not establish separate model/property releases, implied endorsement rights or owner approval. All stock images remain illustrative only; they must not be represented as Velvet employees, clients or completed salon work. The interior photograph is a generic reference, not a photograph of the actual Seawoods premises.
 
-All standalone `.svg` files under `public/` and the retired SVG media generator have been removed from this branch. `next.config.ts` does not enable SVG image rendering. Git history retains the older assets, but they are not part of this branch's deployable files or page imagery.
+The branch contains no standalone `.svg` files under `public/`, and the retired SVG media generator has been removed. The Next Image configuration does not enable SVG image rendering. Historical tables below record older/rejected media decisions only; those retired barber/grooming assets are not part of the current women's salon site.
 
 **Release state:** photo-led frontend composition is implemented; rights review and owner-approved team, client-work and actual-premises photography remain outstanding. Regenerate `docs/MEDIA_AUDIT.md` using `npm run audit:media` before commercial media approval.
 
