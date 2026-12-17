@@ -61,9 +61,9 @@ export default async function Home() {
           </h1>
 
           <p className="vh-hero-lead">
-            Considered cuts, dimensional colour, hair and scalp care, and modern
-            grooming. A unisex salon experience shaped around the way you want to
-            wear your hair.
+            Thoughtful haircuts, dimensional colour, hair and scalp care, and
+            occasion styling in a women’s salon shaped around personal consultation
+            and careful product selection.
           </p>
 
           <div className="vh-hero-actions">
@@ -277,9 +277,9 @@ export default async function Home() {
             </div>
             <div>
               <p className="vh-artists-intro">
-                Hair, colour, beauty and grooming are different disciplines.
-                Explore the specialist focus, then speak with the studio about
-                the person best suited to your brief.
+                Hair, colour, beauty and occasion styling each call for a
+                considered approach. Explore the specialist focus, then contact
+                the salon to discuss the service that suits your brief.
               </p>
               <Link href="/artists" className="vh-inline-link">
                 Meet the artists <ArrowUpRight size={16} aria-hidden="true" />
