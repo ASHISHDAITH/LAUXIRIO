@@ -23,7 +23,7 @@ function slugify(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
 
-type PhotoKey = "cut" | "colour" | "care" | "grooming" | "portrait" | "studio" | "bridal" | "texture" | "styling" | "colourDetail" | "groomingDetail" | "cutDetail";
+type PhotoKey = "cut" | "colour" | "care" | "portrait" | "studio" | "bridal" | "texture" | "styling" | "colourDetail" | "cutDetail";
 
 const PHOTO_REFERENCES: Record<PhotoKey, {
   src: string;
@@ -33,11 +33,11 @@ const PHOTO_REFERENCES: Record<PhotoKey, {
   acquiredAt: string;
 }> = {
   cut: {
-    src: "https://images.pexels.com/photos/9992816/pexels-photo-9992816.jpeg?cs=srgb&dl=pexels-instasky-9992816.jpg&fm=jpg",
-    creator: "Alex Urezkov (Pexels contributor)",
-    sourceUrl: "https://www.pexels.com/photo/a-man-having-a-haircut-9992816/",
-    alt: "Illustrative stock photograph of a barber cutting a client's hair with scissors and comb.",
-    acquiredAt: "2026-12-14",
+    src: "https://images.pexels.com/photos/17784000/pexels-photo-17784000.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    creator: "Alex Ozerov-Meyer (Pexels contributor)",
+    sourceUrl: "https://www.pexels.com/photo/woman-holding-comb-and-scissors-17784000/",
+    alt: "Illustrative stock photograph of a woman hairdresser holding a comb and scissors in a salon; not Velvet staff.",
+    acquiredAt: "2026-12-17",
   },
   colour: {
     src: "https://images.pexels.com/photos/29555677/pexels-photo-29555677.jpeg?auto=compress&cs=tinysrgb&w=1600",
@@ -51,13 +51,6 @@ const PHOTO_REFERENCES: Record<PhotoKey, {
     creator: "Rene Terp (Pexels contributor)",
     sourceUrl: "https://www.pexels.com/photo/woman-styling-hair-of-customer-2504952/",
     alt: "Illustrative stock photograph of a stylist arranging a client's hair during a finishing session.",
-    acquiredAt: "2026-12-14",
-  },
-  grooming: {
-    src: "https://images.pexels.com/photos/10024237/pexels-photo-10024237.jpeg?cs=srgb&dl=pexels-instasky-10024237.jpg&fm=jpg",
-    creator: "Alex Urezkov (Pexels contributor)",
-    sourceUrl: "https://www.pexels.com/photo/a-barber-drying-the-hair-of-a-customer-using-blow-dryer-10024237/",
-    alt: "Illustrative stock photograph of a barber finishing a client's haircut.",
     acquiredAt: "2026-12-14",
   },
   portrait: {
@@ -102,18 +95,11 @@ const PHOTO_REFERENCES: Record<PhotoKey, {
     alt: "Illustrative stock photograph of close-up hair colour application with foils; not a Velvet service result.",
     acquiredAt: "2026-12-17",
   },
-  groomingDetail: {
-    src: "https://images.pexels.com/photos/4625645/pexels-photo-4625645.jpeg?auto=compress&cs=tinysrgb&w=1600",
-    creator: "Antoni Shkraba (Pexels contributor)",
-    sourceUrl: "https://www.pexels.com/photo/a-man-doing-a-haircut-on-his-client-4625645/",
-    alt: "Illustrative stock photograph of a barber trimming a client's beard in a barbershop; not a Velvet client result.",
-    acquiredAt: "2026-12-17",
-  },
   cutDetail: {
-    src: "https://images.pexels.com/photos/9992818/pexels-photo-9992818.jpeg?auto=compress&cs=tinysrgb&w=1600",
-    creator: "Alex Urezkov (Pexels contributor)",
-    sourceUrl: "https://www.pexels.com/photo/a-man-having-a-haircut-in-a-barber-shop-9992818/",
-    alt: "Illustrative stock photograph of a barber carefully trimming a client's hair in a modern salon.",
+    src: "https://images.pexels.com/photos/19239103/pexels-photo-19239103.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    creator: "Farhad Ibrahimzade (Pexels contributor)",
+    sourceUrl: "https://www.pexels.com/photo/young-beautiful-woman-having-her-hair-cut-at-the-hairdresser-scissors-cut-the-girls-hair-19239103/",
+    alt: "Illustrative stock photograph of a woman receiving a haircut in a salon; not a Velvet client or service result.",
     acquiredAt: "2026-12-17",
   },
 };
@@ -122,7 +108,7 @@ function artworkPhotoKey(artwork: string, placement: string): PhotoKey {
   if (artwork === "artist-profile") {
     const role = placement.toLowerCase();
     if (role.includes("colour")) return "colour";
-    if (role.includes("beauty") || role.includes("grooming")) return "grooming";
+    if (role.includes("beauty") || role.includes("occasion")) return "styling";
     return "cut";
   }
   const map: Record<string, PhotoKey> = {
@@ -137,7 +123,6 @@ function artworkPhotoKey(artwork: string, placement: string): PhotoKey {
     "gallery-styling": "styling",
     "gallery-portrait": "portrait",
     "studio-detail": "styling",
-    "gallery-grooming": "groomingDetail",
     "studio-interior": "studio",
   };
   return map[artwork] ?? "portrait";
@@ -227,8 +212,8 @@ export const media = {
     campaignPortrait: pexelsArtwork(
       "hero-portrait-29991415",
       "https://images.pexels.com/photos/29991415/pexels-photo-29991415.jpeg?cs=srgb&dl=pexels-toni-29991415.jpg&fm=jpg",
-      "Toni (Pexels contributor)",
-      "https://images.pexels.com/photos/29991415/pexels-photo-29991415.jpeg?cs=srgb&dl=pexels-toni-29991415.jpg&fm=jpg",
+      "Antonio Friedemann (Pexels contributor)",
+      "https://www.pexels.com/photo/elegant-portrait-of-a-woman-with-long-dark-hair-29991415/",
       "Editorial portrait of a woman with long dark hair. Pexels stock photography; not a Velvet stylist, customer or client result.",
       ["Homepage hero portrait; illustrative stock only"],
     ),
@@ -261,13 +246,6 @@ export const media = {
       1250,
       "Abstract woven cross-hatch texture of intersecting bronze and obsidian lines on a warm muted ground.",
       ["Service menu: hair and scalp care"],
-    ),
-    grooming: stockPhotoForPlacement(
-      "gallery-grooming",
-      1000,
-      1250,
-      "Abstract architectural line study of vertical antique gold ranks on a bronze to obsidian field.",
-      ["Service menu: grooming"],
     ),
     bridal: stockPhotoForPlacement(
       "gallery-bridal",
@@ -325,20 +303,6 @@ export const media = {
         1250,
         "Abstract botanical ornament artwork of delicate bronze and antique gold branches on porcelain.",
         ["Lookbook: bridal and occasion styling"],
-      ),
-    },
-    {
-      id: "modern-grooming",
-      title: "Modern grooming",
-      label: "Grooming",
-      categories: ["Grooming", "Haircuts"],
-      orientation: "portrait",
-      image: stockPhotoForPlacement(
-        "gallery-grooming",
-        1000,
-        1250,
-        "Abstract architectural line study of vertical antique gold ranks on a bronze to obsidian field.",
-        ["Lookbook: grooming"],
       ),
     },
     {
@@ -426,7 +390,7 @@ export const media = {
         900,
         1200,
         "Abstract portrait artwork of nested antique gold contour arches over an obsidian to bronze field.",
-        ["Artists: beauty and grooming placeholder"],
+        ["Artists: beauty and occasion styling placeholder"],
       ),
     },
   ],
@@ -456,10 +420,10 @@ export const media = {
   homepageServices: [
     pexelsArtwork(
       "signature-cut-9992816",
-      "https://images.pexels.com/photos/9992816/pexels-photo-9992816.jpeg?cs=srgb&dl=pexels-instasky-9992816.jpg&fm=jpg",
-      "Alex Urezkov (Pexels contributor)",
-      "https://www.pexels.com/photo/a-man-having-a-haircut-9992816/",
-      "Close-up of a barber cutting a man's hair with scissors and comb. Pexels stock image; not a Velvet client or completed service result.",
+      "https://images.pexels.com/photos/17784000/pexels-photo-17784000.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "Alex Ozerov-Meyer (Pexels contributor)",
+      "https://www.pexels.com/photo/woman-holding-comb-and-scissors-17784000/",
+      "Illustrative stock photograph of a woman hairdresser holding a comb and scissors in a salon; not Velvet staff.",
       ["Homepage service card: signature cut; illustrative stock only", "Services menu: signature cut; illustrative stock only"],
     ),
     pexelsArtwork(
@@ -479,12 +443,12 @@ export const media = {
       ["Homepage service card: hair and scalp care; illustrative stock only", "Services menu: hair and scalp care; illustrative stock only"],
     ),
     pexelsArtwork(
-      "grooming-10024237",
-      "https://images.pexels.com/photos/10024237/pexels-photo-10024237.jpeg?cs=srgb&dl=pexels-instasky-10024237.jpg&fm=jpg",
-      "Alex Urezkov (Pexels contributor)",
-      "https://www.pexels.com/photo/a-barber-drying-the-hair-of-a-customer-using-blow-dryer-10024237/",
-      "Barber finishing a customer's hair in a barbershop. Pexels stock image; not a Velvet client or completed service result.",
-      ["Homepage service card: grooming; illustrative stock only", "Services menu: grooming; illustrative stock only"],
+      "bridal-occasion-37472879",
+      "https://images.pexels.com/photos/37472879/pexels-photo-37472879.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "Alexander Mass (Pexels contributor)",
+      "https://www.pexels.com/photo/bride-getting-ready-with-elegant-hairdo-37472879/",
+      "Illustrative stock photograph of an elegant bridal updo; not a Velvet client or service result.",
+      ["Homepage service card: bridal and occasion styling; illustrative stock only"],
     ),
   ],
 } as const;
@@ -495,7 +459,6 @@ export const galleryFilters = [
   "Styling",
   "Colour",
   "Texture",
-  "Grooming",
   "Bridal",
   "Editorial",
 ] as const;
