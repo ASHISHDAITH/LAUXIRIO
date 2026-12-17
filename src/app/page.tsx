@@ -369,9 +369,9 @@ export default async function Home() {
             href={business.googleMapsUrl}
             target="_blank"
             rel="noreferrer"
-            aria-label="Search this address in Google Maps"
+            aria-label="View Velvet Salon and Spa on Google Maps"
           >
-            Search this address in Google Maps <ArrowUpRight size={16} aria-hidden="true" />
+            View the Google Maps listing <ArrowUpRight size={16} aria-hidden="true" />
           </a>
           <p className="vh-visit-note">
             The map link opens an address search. It is not a verified business place pin.
