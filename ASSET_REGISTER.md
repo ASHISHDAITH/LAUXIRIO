@@ -6,7 +6,7 @@ The premium editorial frontend maps visible media placements to raster Pexels ph
 
 | Photo | Creator | Intended use | Source | Status |
 |---|---|---|---|---|
-| Pexels 29991415 | Toni | Hero / editorial portrait | [Pexels](https://www.pexels.com/photo/29991415/) | `licensed-review-pending` |
+| Pexels 29991415 | Antonio Friedemann | Hero / editorial portrait | [Pexels](https://www.pexels.com/photo/elegant-portrait-of-a-woman-with-long-dark-hair-29991415/) | `licensed-review-pending` |
 | Pexels 9992816 | Alex Urezkov | Cutting / haircut | [Pexels](https://www.pexels.com/photo/a-man-having-a-haircut-9992816/) | `licensed-review-pending` |
 | Pexels 9992818 | Alex Urezkov | Additional haircut / cutting detail | [Pexels](https://www.pexels.com/photo/a-man-having-a-haircut-in-a-barber-shop-9992818/) | `licensed-review-pending` |
 | Pexels 29555677 | Doğan Alpaslan Demir | Hair colour application | [Pexels](https://www.pexels.com/photo/professional-hair-coloring-session-in-salon-29555677/) | `licensed-review-pending` |
