@@ -22,6 +22,29 @@ export default async function Home() {
   const content = await getSiteContent();
   const featuredServices = content.services.slice(0, 4);
   const additionalServices = content.services.slice(4);
+  const craftHighlights = [
+    {
+      number: "01",
+      label: "Cut & styling",
+      title: "A shape that feels like you.",
+      description: "A considered cut and finish shaped around your preferences and everyday routine.",
+      image: media.homepageServices[0],
+    },
+    {
+      number: "02",
+      label: "Dimensional colour",
+      title: "Colour with dimension.",
+      description: "Explore tone and placement with the salon before settling on a colour plan.",
+      image: media.homepageServices[1],
+    },
+    {
+      number: "03",
+      label: "Hair & scalp care",
+      title: "Care from the roots.",
+      description: "Discuss hair and scalp needs, product choices and a routine that suits you.",
+      image: media.homepageServices[2],
+    },
+  ] as const;
 
   return (
     <main id="main" className="velvet-home" tabIndex={-1}>
@@ -272,51 +295,47 @@ export default async function Home() {
         <div className="vh-artists-inner">
           <div className="vh-artists-heading">
             <div>
-              <p className="vh-section-label">The people / The craft</p>
-              <h2 id="vh-artists-title">A point of <em>view.</em></h2>
+              <p className="vh-section-label">The craft / Service focus</p>
+              <h2 id="vh-artists-title">Care, with <em>craft.</em></h2>
             </div>
             <div>
               <p className="vh-artists-intro">
-                Hair, colour, beauty and occasion styling each call for a
-                considered approach. Explore the specialist focus, then contact
-                the salon to discuss the service that suits your brief.
+                Explore the salon’s core areas of work, from a considered cut to
+                dimensional colour and ongoing hair and scalp care. Every service
+                starts with a personal conversation.
               </p>
-              <Link href="/artists" className="vh-inline-link">
-                Meet the artists <ArrowUpRight size={16} aria-hidden="true" />
+              <Link href="/services" className="vh-inline-link">
+                Explore the service menu <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             </div>
           </div>
 
-          <div className="vh-artists-grid">
-            {content.artists.slice(0, 3).map((artist, index) => {
-              const artistImage = /\.svg(?:$|[?#])/i.test(artist.image.src)
-                ? media.homepageServices[index % media.homepageServices.length]
-                : artist.image;
-              return (
-                <article className="vh-artist-card" key={artist.id}>
-                  <Link href="/artists" aria-label={`Explore ${artist.role} profile`}>
-                    <div className="vh-artist-image">
-                      <Image
-                        src={artistImage.src}
-                        alt={artistImage.alt}
-                        fill
-                        sizes="(max-width: 700px) 50vw, 31vw"
-                      />
-                    </div>
-                    <div className="vh-artist-copy">
-                      <p>Specialist profile / 0{index + 1}</p>
-                      <h3>{artist.role}</h3>
-                      <span>{artist.specialties}</span>
-                    </div>
-                  </Link>
-                </article>
-              );
-            })}
+          <div className="vh-craft-grid">
+            {craftHighlights.map((item) => (
+              <article className="vh-craft-card" key={item.number}>
+                <Link className="vh-craft-card-link" href="/services" aria-label={`Explore ${item.label} services`}>
+                  <div className="vh-craft-image">
+                    <Image
+                      src={item.image.src}
+                      alt={item.image.alt}
+                      fill
+                      sizes="(max-width: 700px) 90vw, 31vw"
+                    />
+                    <span className="vh-craft-image-index">{item.number}</span>
+                  </div>
+                  <div className="vh-craft-copy">
+                    <p>{item.label}</p>
+                    <h3>{item.title}</h3>
+                    <span>{item.description}</span>
+                  </div>
+                </Link>
+              </article>
+            ))}
           </div>
           <p className="vh-artists-disclosure">
-            Illustrative stock photography only. These images do not depict
-            confirmed Velvet Salon and Spa staff; artist identities and
-            biographies are published once verified.
+            These are service areas, not individual staff profiles. The images are
+            illustrative stock photographs and do not depict Velvet staff, clients
+            or completed salon work.
           </p>
         </div>
       </section>
@@ -364,14 +383,18 @@ export default async function Home() {
             <em>this way.</em>
           </h2>
           <address>{business.address.formatted}</address>
+          <div className="vh-visit-hours">
+            <span>Opening hours</span>
+            <strong>{business.openingHoursDisplay}</strong>
+          </div>
           <a
             className="vh-inline-link"
             href={business.googleMapsUrl}
             target="_blank"
-            rel="noreferrer"
-            aria-label="View Velvet Salon and Spa on Google Maps"
+            rel="noopener noreferrer"
+            aria-label="Get directions to Velvet Salon and Spa on Google Maps"
           >
-            View the Google Maps listing <ArrowUpRight size={16} aria-hidden="true" />
+            Get directions <ArrowUpRight size={16} aria-hidden="true" />
           </a>
           <p className="vh-visit-note">
             Opens the owner-provided Google Maps listing for Velvet Salon and Spa.
