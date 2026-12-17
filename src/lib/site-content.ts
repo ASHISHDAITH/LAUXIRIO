@@ -108,7 +108,7 @@ function mapGalleryItem(row: GalleryItemRow): SiteGalleryItem | null {
 
 function mapArtist(row: TeamMemberRow): SiteArtist | null {
   if (!row.name || !row.role || !row.image_path) return null;
-  if (isExcludedServiceCopy(row.role)) return null;
+  if (isExcludedServiceCopy(row.role, ...(row.specialties ?? []))) return null;
   return {
     id: row.id,
     role: row.role,
