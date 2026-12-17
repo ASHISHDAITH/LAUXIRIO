@@ -1,8 +1,7 @@
 # LAUXIRIO frontend redesign — implementation record
 
-**Branch:** `frontend/premium-editorial-redesign`  
-**Scope:** Frontend presentation, image selection, responsive composition and interaction styling.  
-**Scope:** frontend presentation, photo selection, responsive composition, accurate women-focused positioning, Google Maps business identity/hours and related page metadata. Supabase tables, database, APIs, authentication, enquiry routing, Cloudflare deployment and secrets remain untouched.
+**Merged branch:** `frontend/premium-editorial-redesign` → `main` (PR #49, merge commit `8ff5384eb135d3ef03c1786147bd809928b2603e`)  
+**Scope:** Frontend presentation, photo selection, responsive composition, accurate women-focused positioning, Google Maps business identity/hours and related page metadata. Supabase tables, database, APIs, authentication, enquiry routing, Cloudflare deployment and secrets remain untouched.
 
 ## Design direction
 
@@ -42,7 +41,7 @@ The frontend now maps the media catalogue to raster Pexels photographs rather th
 |---|---|
 | Hero portrait | [Pexels photo 29991415](https://www.pexels.com/photo/elegant-portrait-of-a-woman-with-long-dark-hair-29991415/) |
 | Hairdresser with tools | [Pexels photo 17784000](https://www.pexels.com/photo/woman-holding-comb-and-scissors-17784000/) |
-| Colour application | [Pexels photo 29189919](https://www.pexels.com/photo/professional-hair-styling-session-in-salon-29189919/) |
+| Colour application | [Pexels photo 29555677](https://www.pexels.com/photo/professional-hair-coloring-session-in-salon-29555677/) |
 | Hair finishing and care | [Pexels photo 2504952](https://www.pexels.com/photo/woman-styling-hair-of-customer-2504952/) |
 | Salon interior reference | [Pexels photo 7750130](https://www.pexels.com/photo/wide-shot-of-a-hair-salon-7750130/) |
 | Bridal / occasion updo | [Pexels photo 37472879](https://www.pexels.com/photo/bride-getting-ready-with-elegant-hairdo-37472879/) |
