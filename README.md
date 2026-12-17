@@ -105,7 +105,7 @@ LAUXIRIO/
 │   └── workflows/            # GitHub Actions (free-ci.yml, seo-check.yml, search-visibility-daily.yml, bundle-analysis.yml)
 ├── docs/                     # Architecture, design system, media/SEO audits, phase notes
 ├── production/               # Historical phase reports and MASTER_TEST_MANIFEST.json
-├── public/media/original/    # First-party SVG studio artwork
+├── public/media/            # Raster campaign media; provenance in ASSET_REGISTER.md
 ├── scripts/                  # Quality gate, media audit, SEO audit, header & cluster scripts
 ├── src/
 │   ├── app/                  # App Router pages, [slug], journal/[slug], /api/health, robots, sitemap
