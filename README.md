@@ -1,6 +1,6 @@
 # LAUXIRIO — Velvet Salon and Spa
 
-A luxury unisex salon and spa marketing website built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, React Three Fiber, read-only Supabase, and Cloudflare Workers.
+A premium ladies’ salon and spa marketing website built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, React Three Fiber, read-only Supabase, and Cloudflare Workers.
 
 [![Free CI](https://github.com/ASHISHDAITH/LAUXIRIO/actions/workflows/free-ci.yml/badge.svg)](https://github.com/ASHISHDAITH/LAUXIRIO/actions/workflows/free-ci.yml)
 ![Next.js](https://img.shields.io/badge/Next.js-16.4.6-000000?logo=nextdotjs)
@@ -37,7 +37,7 @@ A luxury unisex salon and spa marketing website built with Next.js 16, React 19,
 
 ## Project Overview
 
-**Velvet Salon and Spa** (`LAUXIRIO`) is a marketing website for a unisex salon in Seawoods, Navi Mumbai. Following the Phase 25 architectural shift, the site intentionally operates without a booking engine, database writes, or admin portal:
+**Velvet Salon and Spa** (`LAUXIRIO`) is a marketing website for a women-focused salon in Seawoods, Navi Mumbai. Following the Phase 25 architectural shift, the site intentionally operates without a booking engine, database writes, or admin portal:
 
 - **Editorial luxury frontend** with a dark-luxury palette, `Cormorant Garamond` display typography, `DM Sans` UI/body typography, and a client-only procedural WebGL hero sculpture (`src/components/SalonHeroScene.tsx`).
 - **WhatsApp-only customer conversion** via official `https://wa.me/<digits>?text=...` click-to-chat links resolved server-side.
@@ -49,7 +49,7 @@ A luxury unisex salon and spa marketing website built with Next.js 16, React 19,
 
 ## Key Features
 
-- **Customer experience:** Editorial homepage, filterable unisex service menu (`/services`), lookbook with keyboard/touch lightbox (`/gallery`), artist profiles (`/artists`), studio ritual (`/experience`), journal previews (`/journal`), and direct WhatsApp enquiry (`/contact`).
+- **Customer experience:** Editorial homepage, filterable ladies’ hair and beauty service menu (`/services`), lookbook with keyboard/touch lightbox (`/gallery`), artist profiles (`/artists`), studio ritual (`/experience`), journal previews (`/journal`), and direct WhatsApp enquiry (`/contact`).
 - **Frontend & UI:** Next.js 16 App Router, Tailwind CSS 4 semantic tokens (`src/app/globals.css`), Lenis smooth scrolling synced with GSAP `ScrollTrigger`, `vhVideoPan` cinematic transitions, and viewport-aware procedural 3D WebGL scenes (`SalonHeroScene.tsx`, `HeroStrands.tsx`, `StudioChairCanvas.tsx`, `FinalParticles.tsx`) with `SalonModelLoader.tsx` `.glb` + procedural placeholder support.
 - **Content management:** Client-owned Supabase tables edited directly in the Supabase dashboard, overlaid at request time with zero-empty-section local fallback in `src/config/content.ts` and `src/config/media.ts`.
 - **Accessibility:** Semantic headings, visible focus rings, `aria-live` filter status announcements, keyboard-navigable lightbox, and automated axe-core WCAG 2.2 AA checks.
