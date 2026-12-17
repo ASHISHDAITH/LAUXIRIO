@@ -50,7 +50,7 @@ Defined in `src/app/globals.css` and `docs/SALON_DESIGN_SYSTEM.md`:
   1. `About` → `/about`
   2. `Services` → `/services`
   3. `Lookbook` → `/gallery`
-  4. `Artists` → `/artists`
+  4. `Our craft` → `/artists`
   5. `Studio` → `/experience`
   6. `Journal` → `/journal`
 - **Primary Header CTA (`WhatsAppInquiry`):**
