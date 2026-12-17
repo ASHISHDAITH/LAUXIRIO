@@ -45,9 +45,6 @@ export function ServiceExplorer({
   const hasIllustrativeStock = services.some(
     (service) => serviceImageFor(service).status === "licensed-review-pending",
   );
-  const hasOriginalArtwork = services.some(
-    (service) => serviceImageFor(service).src.startsWith("/media/original/"),
-  );
 
   return (
     <section
@@ -146,9 +143,6 @@ export function ServiceExplorer({
               {image.status === "licensed-review-pending" && (
                 <span className="service-image-label">Illustrative stock</span>
               )}
-              {image.src.startsWith("/media/original/") && (
-                <span className="service-image-label">Illustrative photography</span>
-              )}
             </div>
 
             <div className="service-card-content">
@@ -192,10 +186,9 @@ export function ServiceExplorer({
         )}
       </div>
 
-      {(hasIllustrativeStock || hasOriginalArtwork) && (
+      {hasIllustrativeStock && (
         <p className="media-disclosure service-media-disclosure">
           {hasIllustrativeStock && "Some photographs are illustrative Pexels stock and do not show Velvet staff, clients or completed work. "}
-          {hasOriginalArtwork && "Illustrative photography is used where a suitable service photograph is not available. "}
           Service descriptions are informational; the salon confirms the appropriate service, scope, timing and price before your visit.
         </p>
       )}
