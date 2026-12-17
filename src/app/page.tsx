@@ -104,16 +104,16 @@ export default async function Home() {
           <div className="vh-service-band-group">
             <span>Cut & styling</span><i aria-hidden="true" />
             <span>Colour</span><i aria-hidden="true" />
-            <span>Texture & care</span><i aria-hidden="true" />
-            <span>Grooming</span><i aria-hidden="true" />
-            <span>Occasion</span><i aria-hidden="true" />
+            <span>Hair & scalp care</span><i aria-hidden="true" />
+            <span>Bridal styling</span><i aria-hidden="true" />
+            <span>Personal consultation</span><i aria-hidden="true" />
           </div>
           <div className="vh-service-band-group" aria-hidden="true">
             <span>Cut & styling</span><i />
             <span>Colour</span><i />
-            <span>Texture & care</span><i />
-            <span>Grooming</span><i />
-            <span>Occasion</span><i />
+            <span>Hair & scalp care</span><i />
+            <span>Bridal styling</span><i />
+            <span>Personal consultation</span><i />
           </div>
         </div>
       </section>
@@ -130,9 +130,9 @@ export default async function Home() {
           </div>
           <div className="vh-menu-intro">
             <p>
-              Browse by the result you have in mind, not by gender. Explore the
-              essentials, then speak with the salon about suitability, inclusions
-              and the details of your visit.
+              Explore haircuts, colour, hair and scalp care, and occasion styling.
+              Each service begins with a conversation about your preferences, hair
+              and routine before the salon confirms the practical details.
             </p>
             <Link href="/services" className="vh-inline-link vh-inline-link-light">
               View the full service menu <ArrowUpRight size={16} aria-hidden="true" />
