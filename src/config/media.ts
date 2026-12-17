@@ -101,7 +101,7 @@ function artworkPhotoKey(artwork: string, placement: string): PhotoKey {
  * They are not Velvet staff, clients, verified service results or the actual
  * Seawoods premises. All remain pending separate rights checks and owner review.
  */
-function originalArtwork(
+function stockPhotoForPlacement(
   artwork: string,
   width: number,
   height: number,
@@ -168,14 +168,14 @@ function pexelsArtwork(
 
 export const media = {
   hero: {
-    poster: originalArtwork(
+    poster: stockPhotoForPlacement(
       "hero-poster",
       2400,
       1600,
       "Abstract editorial artwork of flowing antique gold and bronze linework across a deep obsidian colour field.",
       ["Homepage hero poster"],
     ),
-    inset: originalArtwork(
+    inset: stockPhotoForPlacement(
       "hero-inset",
       1100,
       1400,
@@ -191,7 +191,7 @@ export const media = {
       ["Homepage hero portrait; illustrative stock only"],
     ),
   },
-  story: originalArtwork(
+  story: stockPhotoForPlacement(
     "service-detail",
     1400,
     1100,
@@ -199,42 +199,42 @@ export const media = {
     ["Homepage philosophy section"],
   ),
   services: {
-    signatureCut: originalArtwork(
+    signatureCut: stockPhotoForPlacement(
       "gallery-editorial",
       1000,
       1250,
       "Abstract editorial artwork of flowing antique gold linework on obsidian.",
       ["Service menu: signature cut"],
     ),
-    dimensionalColour: originalArtwork(
+    dimensionalColour: stockPhotoForPlacement(
       "gallery-colour",
       1000,
       1250,
       "Abstract colour-field artwork of soft overlapping bronze, antique gold and warm muted forms with grain.",
       ["Service menu: dimensional colour"],
     ),
-    hairScalpRitual: originalArtwork(
+    hairScalpRitual: stockPhotoForPlacement(
       "gallery-texture",
       1000,
       1250,
       "Abstract woven cross-hatch texture of intersecting bronze and obsidian lines on a warm muted ground.",
       ["Service menu: hair and scalp care"],
     ),
-    grooming: originalArtwork(
+    grooming: stockPhotoForPlacement(
       "gallery-grooming",
       1000,
       1250,
       "Abstract architectural line study of vertical antique gold ranks on a bronze to obsidian field.",
       ["Service menu: grooming"],
     ),
-    bridal: originalArtwork(
+    bridal: stockPhotoForPlacement(
       "gallery-bridal",
       1000,
       1250,
       "Abstract botanical ornament artwork of delicate bronze and antique gold branches on porcelain.",
       ["Service menu: bridal and occasion"],
     ),
-    consultation: originalArtwork(
+    consultation: stockPhotoForPlacement(
       "gallery-styling",
       1200,
       850,
@@ -249,7 +249,7 @@ export const media = {
       label: "Haircuts",
       categories: ["Haircuts", "Styling", "Editorial"],
       orientation: "portrait",
-      image: originalArtwork(
+      image: stockPhotoForPlacement(
         "gallery-editorial",
         1000,
         1250,
@@ -263,7 +263,7 @@ export const media = {
       label: "Colour",
       categories: ["Colour", "Editorial"],
       orientation: "portrait",
-      image: originalArtwork(
+      image: stockPhotoForPlacement(
         "gallery-colour",
         1000,
         1250,
@@ -277,7 +277,7 @@ export const media = {
       label: "Styling",
       categories: ["Styling", "Editorial"],
       orientation: "portrait",
-      image: originalArtwork(
+      image: stockPhotoForPlacement(
         "gallery-bridal",
         1000,
         1250,
@@ -291,7 +291,7 @@ export const media = {
       label: "Grooming",
       categories: ["Grooming", "Haircuts"],
       orientation: "portrait",
-      image: originalArtwork(
+      image: stockPhotoForPlacement(
         "gallery-grooming",
         1000,
         1250,
@@ -305,7 +305,7 @@ export const media = {
       label: "Texture",
       categories: ["Texture", "Styling", "Editorial"],
       orientation: "portrait",
-      image: originalArtwork(
+      image: stockPhotoForPlacement(
         "gallery-texture",
         1000,
         1250,
@@ -319,7 +319,7 @@ export const media = {
       label: "Styling",
       categories: ["Styling", "Editorial"],
       orientation: "landscape",
-      image: originalArtwork(
+      image: stockPhotoForPlacement(
         "gallery-styling",
         1200,
         850,
@@ -333,7 +333,7 @@ export const media = {
       label: "Editorial",
       categories: ["Editorial", "Bridal"],
       orientation: "portrait",
-      image: originalArtwork(
+      image: stockPhotoForPlacement(
         "gallery-portrait",
         1000,
         1250,
@@ -347,7 +347,7 @@ export const media = {
       label: "Colour",
       categories: ["Colour", "Styling"],
       orientation: "portrait",
-      image: originalArtwork(
+      image: stockPhotoForPlacement(
         "gallery-colour-study",
         1000,
         1250,
@@ -359,7 +359,7 @@ export const media = {
   artists: [
     {
       id: "hair-artist",
-      image: originalArtwork(
+      image: stockPhotoForPlacement(
         "artist-profile",
         900,
         1200,
@@ -369,7 +369,7 @@ export const media = {
     },
     {
       id: "colour-artist",
-      image: originalArtwork(
+      image: stockPhotoForPlacement(
         "artist-profile",
         900,
         1200,
@@ -379,7 +379,7 @@ export const media = {
     },
     {
       id: "beauty-artist",
-      image: originalArtwork(
+      image: stockPhotoForPlacement(
         "artist-profile",
         900,
         1200,
@@ -389,26 +389,26 @@ export const media = {
     },
   ],
   studio: {
-    interior: originalArtwork(
+    interior: stockPhotoForPlacement(
       "studio-interior",
       1600,
       1100,
       "Abstract architectural line study of bronze perspective lines and quiet rectangular volumes on porcelain.",
       ["Studio: interior concept"],
     ),
-    detail: originalArtwork(
+    detail: stockPhotoForPlacement(
       "studio-detail",
       1200,
       1400,
       "Abstract material-study artwork of soft bronze, antique gold and warm muted bands with fine diagonal hatching.",
       ["Studio: detail concept"],
     ),
-    campaignInterior: generatedConceptArtwork(
-      "studio-interior-concept",
-      768,
-      512,
-      "AI-generated concept of an unbranded contemporary luxury salon interior; not the actual Velvet Salon and Spa premises.",
-      ["Homepage studio atmosphere concept; replace with owner-approved premises photography"],
+    campaignInterior: stockPhotoForPlacement(
+      "studio-interior",
+      1800,
+      1200,
+      "Illustrative stock photograph of a contemporary salon interior; not the actual Velvet Salon and Spa premises.",
+      ["Homepage studio atmosphere reference; replace with owner-approved premises photography"],
     ),
   },
   homepageServices: [
