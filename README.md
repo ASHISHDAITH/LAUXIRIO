@@ -181,7 +181,7 @@ Defined in [`.env.example`](./.env.example). Both Supabase and WhatsApp can rema
 | Route | Type | Description |
 | :--- | :--- | :--- |
 | `/` | Static | Editorial homepage with WebGL sculpture, service highlights, and enquiry CTAs |
-| `/services` | SSG | Filterable unisex service menu with category counts and `/contact` enquiry links |
+| `/services` | SSG | Filterable ladies’ hair and beauty service menu with category counts and `/contact` enquiry links |
 | `/gallery` | SSG | Curated lookbook with keyboard/touch lightbox |
 | `/artists` | SSG | Salon artist discipline profiles |
 | `/experience` | SSG | Studio ritual and hospitality overview |
