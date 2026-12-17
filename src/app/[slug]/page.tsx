@@ -182,7 +182,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
         <InnerHero
           eyebrow="Our collective · Profiles in progress"
           image={artistsHeroImage}
-          description="Specialist hair, colour, beauty and grooming disciplines. Artist identities and biographies will be published once confirmed."
+          description="Specialist hair, colour, beauty and occasion styling. Artist identities and biographies will be published once confirmed."
           disclosure="Illustrative editorial photography · not Velvet Salon and Spa staff"
         >
           Artists with<br /><em>a point of view.</em>
