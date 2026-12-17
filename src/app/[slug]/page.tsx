@@ -202,7 +202,9 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
                     src={/\.svg(?:$|[?#])/i.test(artist.image.src)
                       ? media.homepageServices[index % media.homepageServices.length].src
                       : artist.image.src}
-                    alt={artist.image.alt}
+                    alt={/\.svg(?:$|[?#])/i.test(artist.image.src)
+                      ? media.homepageServices[index % media.homepageServices.length].alt
+                      : artist.image.alt}
                     fill
                     sizes="(max-width: 700px) 90vw, 33vw"
                   />
