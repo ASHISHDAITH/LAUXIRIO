@@ -2,7 +2,7 @@
 
 ## Creative objective
 
-Build a coherent, dark-luxury, unisex salon campaign that feels editorial rather than like a collage of unrelated stock photography. Media must communicate craft, texture, hospitality and a real physical studio without inventing salon facts or presenting illustrative models as LAUXIRIO people.
+Build a coherent, dark-luxury, ladies’ hair and beauty campaign that feels editorial rather than like a collage of unrelated stock photography. Media must communicate craft, texture, hospitality and a real physical studio without inventing salon facts or presenting illustrative models as LAUXIRIO people.
 
 ## Visual system
 
@@ -11,7 +11,7 @@ Build a coherent, dark-luxury, unisex salon campaign that feels editorial rather
 - **Composition:** editorial negative space for headings and calls to action. Keep eyes, hair shape and stylist hands inside mobile-safe crops. Avoid text baked into imagery.
 - **Texture:** retain pores, flyaways, curls and natural hair detail. Avoid excessive smoothing, artificial shine and over-sharpening.
 - **Colour grade:** one restrained warm-neutral grade across the collection. Do not force identical exposure or skin tones; consistency should come from contrast, white balance and highlight treatment.
-- **Styling:** contemporary, timeless, inclusive and unisex. Coordinate wardrobe and set dressing with the dark-neutral identity; no visible third-party salon branding or unapproved products.
+- **Styling:** contemporary, timeless and designed for a women-focused hair and beauty salon. Coordinate wardrobe and set dressing with the dark-neutral identity; no visible third-party salon branding or unapproved products.
 - **Variety:** vary people, hair types, lengths, curl patterns, skin tones, framing and studio details. Do not reuse the same photograph across unrelated service/lookbook placements merely to fill the grid.
 
 ## Capture and selection
