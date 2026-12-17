@@ -1,5 +1,8 @@
 # Phase 33 — Frontend experience direction
 
+> **Historical brief notice (17 December 2026):** This document records an earlier planning brief that described Velvet Salon and Spa as unisex. The owner has since clarified that the business is a ladies’ / women-focused hair and beauty salon, not a unisex salon. Current requirements are in `docs/BRAND_ENTITY_FACTS.md`, `src/config/business.ts` and `PROJECT_MEMORY.md`.
+
+
 **Brand:** Velvet Salon and Spa, Seawoods, Navi Mumbai  
 **Branch:** `feat/frontend-experience-refinement`  
 **Date:** 16 December 2026
