@@ -66,7 +66,7 @@ export async function GET() {
           letterSpacing: 3,
         }}
       >
-        <span>HAIR · BEAUTY · GROOMING</span>
+        <span>HAIR · COLOUR · BEAUTY</span>
         <span>ILLUSTRATIVE SALON CONCEPT</span>
       </div>
     </div>,
