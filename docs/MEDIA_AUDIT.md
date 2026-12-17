@@ -12,6 +12,8 @@ This is a branch-level summary of the current photo catalogue. Regenerate the de
 |---|---|---|---|---|
 | Pexels 29991415 | Toni | [Pexels](https://www.pexels.com/photo/29991415/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
 | Pexels 9992816 | Alex Urezkov | [Pexels](https://www.pexels.com/photo/a-man-having-a-haircut-9992816/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
+| Pexels 9992818 | Alex Urezkov | [Pexels](https://www.pexels.com/photo/a-man-having-a-haircut-in-a-barber-shop-9992818/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
+| Pexels 29555677 | Doğan Alpaslan Demir | [Pexels](https://www.pexels.com/photo/professional-hair-coloring-session-in-salon-29555677/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
 | Pexels 29189919 | SIE7E | [Pexels](https://www.pexels.com/photo/professional-hair-styling-session-in-salon-29189919/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
 | Pexels 2504952 | Rene Terp | [Pexels](https://www.pexels.com/photo/woman-styling-hair-of-customer-2504952/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
 | Pexels 10024237 | Alex Urezkov | [Pexels](https://www.pexels.com/photo/a-barber-drying-the-hair-of-a-customer-using-blow-dryer-10024237/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
