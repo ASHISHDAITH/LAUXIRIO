@@ -56,7 +56,7 @@ The frontend now maps the media catalogue to raster Pexels photographs rather th
 
 These are illustrative stock photographs. They are not Velvet staff, client work, completed results, customer testimonials or the actual Seawoods premises. Their records remain `licensed-review-pending` while release/endorsement checks and owner approval are outstanding. Do not promote them to approved production assets without supporting rights evidence.
 
-The previous `public/media/original/*.svg` catalogue is no longer referenced by the runtime media mapping. The Next Image configuration no longer enables SVG rendering. Lucide interface icons remain vector UI icons; they are not used as photography or content images.
+All standalone `.svg` files under `public/` and the retired SVG media generator have been removed from this branch. The Next Image configuration does not enable SVG rendering, and the former embedded SVG grain texture has been replaced with CSS-only texture. Lucide vector paths remain only as interface icons, not as content imagery.
 
 ## Truth and content constraints
 
