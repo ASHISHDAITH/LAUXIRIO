@@ -10,6 +10,7 @@ import VisitFaqPanel from "@/components/VisitFaqPanel";
 import FinalParticles from "@/components/FinalParticles";
 import StudioChair from "@/components/StudioChair";
 import WhatsAppInquiry from "@/components/WhatsAppInquiry";
+import { GalleryExplorer } from "@/components/InteractiveSections";
 import { getSiteContent } from "@/lib/site-content";
 import { whatsappMessages } from "@/lib/whatsapp";
 import { business } from "@/config/business";
@@ -264,6 +265,61 @@ export default async function Home() {
         </div>
         </section>
       </CraftSectionMotion>
+
+      <GalleryExplorer variant="home" items={content.gallery} />
+
+      <section className="vh-artists" aria-labelledby="vh-artists-title">
+        <div className="vh-artists-inner">
+          <div className="vh-artists-heading">
+            <div>
+              <p className="vh-section-label">The people / The craft</p>
+              <h2 id="vh-artists-title">A point of <em>view.</em></h2>
+            </div>
+            <div>
+              <p className="vh-artists-intro">
+                Hair, colour, beauty and grooming are different disciplines.
+                Explore the specialist focus, then speak with the studio about
+                the person best suited to your brief.
+              </p>
+              <Link href="/artists" className="vh-inline-link">
+                Meet the artists <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="vh-artists-grid">
+            {content.artists.slice(0, 3).map((artist, index) => {
+              const imageSrc = /\\.svg(?:$|[?#])/i.test(artist.image.src)
+                ? media.homepageServices[index % media.homepageServices.length].src
+                : artist.image.src;
+              return (
+                <article className="vh-artist-card" key={artist.id}>
+                  <Link href="/artists" aria-label={`Explore ${artist.role} profile`}>
+                    <div className="vh-artist-image">
+                      <Image
+                        src={imageSrc}
+                        alt={artist.image.alt}
+                        fill
+                        sizes="(max-width: 700px) 50vw, 31vw"
+                      />
+                    </div>
+                    <div className="vh-artist-copy">
+                      <p>Specialist profile / 0{index + 1}</p>
+                      <h3>{artist.role}</h3>
+                      <span>{artist.specialties}</span>
+                    </div>
+                  </Link>
+                </article>
+              );
+            })}
+          </div>
+          <p className="vh-artists-disclosure">
+            Illustrative stock photography only. These images do not depict
+            confirmed Velvet Salon and Spa staff; artist identities and
+            biographies are published once verified.
+          </p>
+        </div>
+      </section>
 
       <section className="vh-studio" aria-labelledby="vh-studio-title">
         <StudioImageReveal>
