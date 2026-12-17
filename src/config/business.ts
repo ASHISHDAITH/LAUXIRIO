@@ -2,6 +2,8 @@ export const business = {
   name: "Velvet Salon and Spa",
   audience: "Women",
   category: "Beauty salon",
+  description:
+    "A ladies’ hair and beauty salon in Seawoods, Navi Mumbai, offering haircuts, colour, hair and scalp care, and bridal or occasion styling.",
   openingHoursDisplay: "Daily, 11:30 AM–8:00 PM",
   address: {
     formatted:
