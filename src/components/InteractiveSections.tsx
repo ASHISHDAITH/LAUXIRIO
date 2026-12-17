@@ -13,7 +13,7 @@ type ExplorerVariant = "home" | "page";
 
 function serviceImageFor(service: SiteService): MediaImage {
   // Published salon-managed images take priority over editorial placeholder imagery.
-  if (service.image.id.startsWith("supabase-service-") && !/\\.svg(?:$|[?#])/i.test(service.image.src)) return service.image;
+  if (service.image.id.startsWith("supabase-service-") && !/\.svg(?:$|[?#])/i.test(service.image.src)) return service.image;
 
   const key = [service.id, service.title, service.category].join(" ").toLowerCase();
   if (/signature.?cut|hair.?cut|cutting/.test(key)) return media.homepageServices[0];
@@ -22,7 +22,7 @@ function serviceImageFor(service: SiteService): MediaImage {
   if (/groom|barber|beard/.test(key)) return media.homepageServices[3];
 
   // Never render uploaded SVG artwork in the photographic catalogue.
-  if (/\\.svg(?:$|[?#])/i.test(service.image.src)) return media.homepageServices[0];
+  if (/\.svg(?:$|[?#])/i.test(service.image.src)) return media.homepageServices[0];
   return service.image;
 }
 
@@ -216,7 +216,7 @@ export function GalleryExplorer({
   const touchStartX = useRef<number | null>(null);
   const allItems = galleryItems.map((item, index) => ({
     ...item,
-    image: /\\.svg(?:$|[?#])/i.test(item.image.src)
+    image: /\.svg(?:$|[?#])/i.test(item.image.src)
       ? media.gallery[index % media.gallery.length].image
       : item.image,
   }));
