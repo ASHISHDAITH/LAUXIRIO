@@ -42,7 +42,6 @@ export const serviceFilters = [
   "Colour",
   "Texture",
   "Treatments",
-  "Grooming",
   "Bridal",
 ] as const;
 
@@ -79,16 +78,6 @@ export const services = [
     description:
       "A focused hair and scalp care appointment, with the service plan agreed in consultation.",
     image: media.services.hairScalpRitual,
-  },
-  {
-    id: "grooming-ritual",
-    number: "04",
-    title: "Grooming ritual",
-    category: "Grooming",
-    filters: ["Grooming", "Haircuts"],
-    description:
-      "A considered grooming appointment with the requested shape and finish discussed first.",
-    image: media.services.grooming,
   },
   {
     id: "bridal-beauty",
@@ -138,7 +127,7 @@ export const artistProfiles = [
   {
     id: "beauty-artist",
     role: "Beauty artist",
-    specialties: "Bridal · Occasion · Grooming",
+    specialties: "Bridal · Occasion styling",
     image: media.artists[2].image,
   },
 ] as const;
