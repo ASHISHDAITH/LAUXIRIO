@@ -194,12 +194,12 @@ The homepage now uses six Pexels CDN photographs as **temporary editorial stock 
 
 | Placement | Pexels photo ID | Creator shown by source | Source image |
 |---|---:|---|---|
-| Homepage hero portrait | 29991415 | Toni | [Pexels CDN image](https://images.pexels.com/photos/29991415/pexels-photo-29991415.jpeg?cs=srgb&dl=pexels-toni-29991415.jpg&fm=jpg) |
-| Studio atmosphere panel | 31323301 | Harsh Vardhan | [Pexels CDN image](https://images.pexels.com/photos/31323301/pexels-photo-31323301.png?cs=srgb&dl=pexels-hvfilmz-31323301.jpg&fm=jpg) |
-| Signature cut card | 9992816 | Alex Urezkov | [Pexels CDN image](https://images.pexels.com/photos/9992816/pexels-photo-9992816.jpeg?cs=srgb&dl=pexels-instasky-9992816.jpg&fm=jpg) |
+| Homepage hero portrait | 29991415 | Antonio Friedemann | [Pexels CDN image](https://images.pexels.com/photos/29991415/pexels-photo-29991415.jpeg?cs=srgb&dl=pexels-toni-29991415.jpg&fm=jpg) |
+| Studio atmosphere reference | 7750130 | Max Vakhtbovych | [Pexels CDN image](https://images.pexels.com/photos/7750130/pexels-photo-7750130.jpeg?auto=compress&cs=tinysrgb&w=1800) |
+| Women's haircut process | 19239103 | Farhad Ibrahimzade | [Pexels CDN image](https://images.pexels.com/photos/19239103/pexels-photo-19239103.jpeg?auto=compress&cs=tinysrgb&w=1600) |
 | Dimensional colour card | 29189919 | SIE7E | [Pexels CDN image](https://images.pexels.com/photos/29189919/pexels-photo-29189919.jpeg?cs=srgb&dl=pexels-sie7e-29189919.jpg&fm=jpg) |
 | Hair and scalp care card | 2504952 | Rene Terp | [Pexels CDN image](https://images.pexels.com/photos/2504952/pexels-photo-2504952.jpeg?cs=srgb&dl=pexels-reneterp-2504952.jpg&fm=jpg) |
-| Grooming card | 10024237 | Alex Urezkov | [Pexels CDN image](https://images.pexels.com/photos/10024237/pexels-photo-10024237.jpeg?cs=srgb&dl=pexels-instasky-10024237.jpg&fm=jpg) |
+| Bridal and occasion card | 37472879 | Alexander Mass | [Pexels CDN image](https://images.pexels.com/photos/37472879/pexels-photo-37472879.jpeg?auto=compress&cs=tinysrgb&w=1600) |
 
 License reference: [Pexels License](https://www.pexels.com/license/). Pexels permits free use under its license, subject to restrictions including misleading endorsement. A free-use label is not proof that separate model/property releases have been reviewed for this specific commercial presentation.
 
@@ -208,7 +208,7 @@ The page displays a visible stock-image disclosure in the hero, service cards an
 
 ## Phase 33.2 — service-menu image reuse and studio concept (2026-12-16)
 
-The Services page now reuses four already-registered Pexels references for matching service categories: signature cutting, dimensional colour, hair/scalp care and grooming. Their existing `licensed-review-pending` status is unchanged. They remain illustrative stock photographs and must not be presented as Velvet staff, clients, completed work or endorsements. Their original creator, source page, platform license reference and release caveat remain recorded in `src/config/media.ts`.
+The current public Services page uses four women-focused Pexels references for signature cutting, dimensional colour, hair/scalp care and bridal/occasion styling. Their existing `licensed-review-pending` status is unchanged. They remain illustrative stock photographs and must not be presented as Velvet staff, clients, completed work or endorsements. Their original creator, source page, platform license reference and release caveat remain recorded in `src/config/media.ts`.
 
 The former homepage studio atmosphere image (Pexels photo `31323301`) has been removed from current public usage because its visible third-party salon identity could create a misleading association. It is retained in the Phase 31 historical record above only.
 
@@ -220,4 +220,4 @@ A new concept image is registered:
 
 This concept is an unbranded visual reference only. It does not depict the actual Seawoods premises, verified facilities, staff or clients. It must be replaced with owner-approved premises photography before the website presents an actual record of the salon interior.
 
-The service menu continues to prefer owner-managed published Supabase service images when present. Otherwise it uses the existing registered illustrative photographs for matching cut, colour, care and grooming services, and retains original project artwork for categories without a suitable photograph. The visible media disclosure explains those distinctions.
+The service menu continues to prefer owner-managed published Supabase service images when present. Otherwise it uses the existing registered illustrative photographs for matching cut, colour, care and bridal/occasion services; all remaining active image placements use the registered raster photo references. The visible media disclosure explains those distinctions.
