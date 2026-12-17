@@ -300,7 +300,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
         : media.studio.detail;
   const heroDisclosure =
     slug === "experience"
-      ? "AI-generated interior concept · not the actual Seawoods premises"
+      ? "Illustrative salon-interior stock photograph · not the actual Seawoods premises"
       : "Illustrative editorial photography · not the actual Velvet premises or staff";
 
   return (
@@ -332,7 +332,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
                 sizes="(max-width: 700px) 90vw, 45vw"
               />
               <span className="image-disclosure">
-                {slug === "about" ? "AI-generated interior concept" : "Illustrative editorial image"}
+                {slug === "about" ? "Illustrative salon-interior stock photograph" : "Illustrative editorial photograph"}
               </span>
             </div>
           </div>
