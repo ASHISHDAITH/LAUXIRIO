@@ -23,49 +23,91 @@ function slugify(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
 
-type PhotoKey = "cut" | "colour" | "care" | "grooming" | "portrait" | "studio";
+type PhotoKey = "cut" | "colour" | "care" | "grooming" | "portrait" | "studio" | "bridal" | "texture" | "styling" | "colourDetail" | "groomingDetail";
 
 const PHOTO_REFERENCES: Record<PhotoKey, {
   src: string;
   creator: string;
   sourceUrl: string;
   alt: string;
+  acquiredAt: string;
 }> = {
   cut: {
     src: "https://images.pexels.com/photos/9992816/pexels-photo-9992816.jpeg?cs=srgb&dl=pexels-instasky-9992816.jpg&fm=jpg",
     creator: "Alex Urezkov (Pexels contributor)",
     sourceUrl: "https://www.pexels.com/photo/a-man-having-a-haircut-9992816/",
     alt: "Illustrative stock photograph of a barber cutting a client's hair with scissors and comb.",
+    acquiredAt: "2026-12-14",
   },
   colour: {
     src: "https://images.pexels.com/photos/29189919/pexels-photo-29189919.jpeg?cs=srgb&dl=pexels-sie7e-29189919.jpg&fm=jpg",
     creator: "SIE7E (Pexels contributor)",
     sourceUrl: "https://www.pexels.com/photo/professional-hair-styling-session-in-salon-29189919/",
     alt: "Illustrative stock photograph of a professional hair-colour application in a salon.",
+    acquiredAt: "2026-12-14",
   },
   care: {
     src: "https://images.pexels.com/photos/2504952/pexels-photo-2504952.jpeg?cs=srgb&dl=pexels-reneterp-2504952.jpg&fm=jpg",
     creator: "Rene Terp (Pexels contributor)",
     sourceUrl: "https://www.pexels.com/photo/woman-styling-hair-of-customer-2504952/",
     alt: "Illustrative stock photograph of a stylist arranging a client's hair during a finishing session.",
+    acquiredAt: "2026-12-14",
   },
   grooming: {
     src: "https://images.pexels.com/photos/10024237/pexels-photo-10024237.jpeg?cs=srgb&dl=pexels-instasky-10024237.jpg&fm=jpg",
     creator: "Alex Urezkov (Pexels contributor)",
     sourceUrl: "https://www.pexels.com/photo/a-barber-drying-the-hair-of-a-customer-using-blow-dryer-10024237/",
     alt: "Illustrative stock photograph of a barber finishing a client's haircut.",
+    acquiredAt: "2026-12-14",
   },
   portrait: {
     src: "https://images.pexels.com/photos/29991415/pexels-photo-29991415.jpeg?cs=srgb&dl=pexels-toni-29991415.jpg&fm=jpg",
     creator: "Toni (Pexels contributor)",
     sourceUrl: "https://www.pexels.com/photo/29991415/",
     alt: "Illustrative editorial portrait of a woman with long dark hair; not a Velvet stylist, customer or client result.",
+    acquiredAt: "2026-12-14",
   },
   studio: {
     src: "https://images.pexels.com/photos/7750130/pexels-photo-7750130.jpeg?auto=compress&cs=tinysrgb&w=1800",
     creator: "Max Vakhtbovych (Pexels contributor)",
     sourceUrl: "https://www.pexels.com/photo/wide-shot-of-a-hair-salon-7750130/",
     alt: "Illustrative stock photograph of a contemporary salon interior with leather seating and decorative lighting; not the Velvet Seawoods premises.",
+    acquiredAt: "2026-12-17",
+  },
+  bridal: {
+    src: "https://images.pexels.com/photos/37472879/pexels-photo-37472879.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    creator: "Alexander Mass (Pexels contributor)",
+    sourceUrl: "https://www.pexels.com/photo/bride-getting-ready-with-elegant-hairdo-37472879/",
+    alt: "Illustrative stock photograph of a bride's elegant updo in a salon setting; not Velvet client work.",
+    acquiredAt: "2026-12-17",
+  },
+  texture: {
+    src: "https://images.pexels.com/photos/7128583/pexels-photo-7128583.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    creator: "cottonbro studio (Pexels contributor)",
+    sourceUrl: "https://www.pexels.com/photo/close-up-photo-of-hair-styling-7128583/",
+    alt: "Illustrative stock photograph showing curly hair being styled from above; not a Velvet client result.",
+    acquiredAt: "2026-12-17",
+  },
+  styling: {
+    src: "https://images.pexels.com/photos/32894759/pexels-photo-32894759.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    creator: "Ayumi Photo (Pexels contributor)",
+    sourceUrl: "https://www.pexels.com/photo/elegant-hairstyle-preparation-in-a-salon-setting-32894759/",
+    alt: "Illustrative stock photograph of a stylist finishing a sleek updo; not a Velvet client result.",
+    acquiredAt: "2026-12-17",
+  },
+  colourDetail: {
+    src: "https://images.pexels.com/photos/29546551/pexels-photo-29546551.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    creator: "Doğan Alpaslan Demir (Pexels contributor)",
+    sourceUrl: "https://www.pexels.com/photo/close-up-of-hair-coloring-process-in-salon-29546551/",
+    alt: "Illustrative stock photograph of close-up hair colour application with foils; not a Velvet service result.",
+    acquiredAt: "2026-12-17",
+  },
+  groomingDetail: {
+    src: "https://images.pexels.com/photos/4625645/pexels-photo-4625645.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    creator: "Antoni Shkraba (Pexels contributor)",
+    sourceUrl: "https://www.pexels.com/photo/a-man-doing-a-haircut-on-his-client-4625645/",
+    alt: "Illustrative stock photograph of a barber trimming a client's beard in a barbershop; not a Velvet client result.",
+    acquiredAt: "2026-12-17",
   },
 };
 
@@ -82,13 +124,15 @@ function artworkPhotoKey(artwork: string, placement: string): PhotoKey {
     "service-detail": "cut",
     "gallery-editorial": "cut",
     "gallery-colour": "colour",
-    "gallery-texture": "care",
+    "gallery-colour-study": "colourDetail",
+    "gallery-texture": "texture",
     "gallery-grooming": "grooming",
-    "gallery-bridal": "portrait",
-    "gallery-styling": "care",
+    "gallery-bridal": "bridal",
+    "gallery-styling": "styling",
     "gallery-portrait": "portrait",
     "gallery-colour-study": "colour",
     "studio-detail": "studio",
+    "gallery-grooming": "groomingDetail",
     "studio-interior": "studio",
   };
   return map[artwork] ?? "portrait";
@@ -120,7 +164,7 @@ function stockPhotoForPlacement(
       "Pexels source page identifies the image as free to use under the platform license.",
       "Separate model/property releases and endorsement review remain pending; the image is illustrative only.",
     ],
-    acquisitionDate: "2026-12-14",
+    acquisitionDate: photo.acquiredAt,
     intendedPlacement,
     status: "licensed-review-pending",
   };
@@ -153,7 +197,7 @@ function pexelsArtwork(
       "Pexels source page identifies the image as Free to use.",
       "Separate model/property release and endorsement review remain pending; use only as illustrative stock imagery.",
     ],
-    acquisitionDate: artworkPhotoKey(artwork, intendedPlacement[0] ?? "") === "studio" ? "2026-12-17" : "2026-12-14",
+    acquisitionDate: "2026-12-14",
     intendedPlacement,
     status: "licensed-review-pending",
   };
