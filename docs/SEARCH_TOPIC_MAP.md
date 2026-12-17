@@ -9,7 +9,6 @@ This is an initial intent map derived from the current verified website configur
 | Hair colour | Dimensional colour consultation in Seawoods | `/services` | `dimensional-colour` | Configured service; price and availability unconfirmed |
 | Hair/scalp care | Hair and scalp care appointment | `/services` | `hair-scalp-ritual` | Configured service; scope to confirm |
 | Bridal/occasion | Bridal and occasion hair styling for women in Seawoods | `/services` | `bridal-beauty` | Configured service; availability to confirm |
-| Bridal/occasion | Bridal and occasion styling consultation | `/services` | `bridal-beauty` | Configured service; availability to confirm |
 | Personal consultation | Discuss hair goals before a service | `/services`, `/contact` | `consultation` | Configured service; duration to confirm |
 | Salon visit enquiry | Ask about a salon visit, service scope or timing | `/contact` | WhatsApp click-to-chat enquiry; the retired `/booking` path redirects to `/contact` | Availability and any applicable price are confirmed by the studio on WhatsApp |
 | Work inspiration | Hair, colour and texture references | `/gallery` | Lookbook | Illustrative-stock disclosure must remain visible |
