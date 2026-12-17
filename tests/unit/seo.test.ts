@@ -102,6 +102,22 @@ describe("createBusinessStructuredData", () => {
     expect(graph[0]["@id"]).toBe(
       "https://velvet-salon-spa.noa660219.workers.dev/#business",
     );
+    expect(graph[0].description).toContain("ladies’ hair and beauty salon");
+    expect(graph[0].hasMap).toBe("https://share.google/KMmaQpsQDrFtdXTSc");
+    expect(graph[0].openingHoursSpecification).toEqual({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "https://schema.org/Monday",
+        "https://schema.org/Tuesday",
+        "https://schema.org/Wednesday",
+        "https://schema.org/Thursday",
+        "https://schema.org/Friday",
+        "https://schema.org/Saturday",
+        "https://schema.org/Sunday",
+      ],
+      opens: "11:30",
+      closes: "20:00",
+    });
     expect(graph[1]["@type"]).toBe("WebSite");
     expect(graph[1].publisher).toEqual({
       "@id": "https://velvet-salon-spa.noa660219.workers.dev/#business",
