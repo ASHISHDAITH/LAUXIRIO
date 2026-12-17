@@ -326,7 +326,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
             </div>
             <div className="studio-editorial-image">
               <Image
-                src={slug === "about" ? media.studio.campaignInterior.src : "/media/services/consultation-colour-swatches.webp"}
+                src={slug === "about" ? media.studio.campaignInterior.src : media.studio.detail.src}
                 alt={slug === "about" ? media.studio.campaignInterior.alt : media.studio.detail.alt}
                 fill
                 sizes="(max-width: 700px) 90vw, 45vw"
