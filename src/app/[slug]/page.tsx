@@ -348,11 +348,11 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
               href={business.googleMapsUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label={`Get directions to ${business.name}; opens a Google Maps address search`}
+              aria-label={`View ${business.name} on Google Maps`}
             >
-              Get Directions <ArrowRight size={14} />
+              View on Google Maps <ArrowRight size={14} />
             </a>
-            <p className="business-location-note">Opens a Google Maps search for this address.</p>
+            <p className="business-location-note">Opens the Google Maps business listing.</p>
           </div>
         )}
         {slug === "experience" && (
@@ -413,7 +413,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
               <article>
                 <h3>Opening hours</h3>
                 <p>
-                  Confirmed public opening hours have not been supplied for this website. Please request confirmation before planning a visit.
+                  ${business.openingHoursDisplay} as listed on Google Maps. Please check the listing before travelling.
                 </p>
               </article>
               <article>
