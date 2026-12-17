@@ -28,21 +28,21 @@ export default async function Home() {
       label: "Cut & styling",
       title: "A shape that feels like you.",
       description: "A considered cut and finish shaped around your preferences and everyday routine.",
-      image: media.homepageServices[0],
+      image: media.gallery[0].image,
     },
     {
       number: "02",
       label: "Dimensional colour",
       title: "Colour with dimension.",
       description: "Explore tone and placement with the salon before settling on a colour plan.",
-      image: media.homepageServices[1],
+      image: media.gallery[6].image,
     },
     {
       number: "03",
       label: "Hair & scalp care",
       title: "Care from the roots.",
       description: "Discuss hair and scalp needs, product choices and a routine that suits you.",
-      image: media.homepageServices[2],
+      image: media.gallery[3].image,
     },
   ] as const;
 
