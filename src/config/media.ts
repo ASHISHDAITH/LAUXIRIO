@@ -19,8 +19,6 @@ export type MediaImage = {
   status: MediaStatus;
 };
 
-const REPOSITORY = "https://github.com/ASHISHDAITH/LAUXIRIO";
-
 function slugify(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
@@ -129,11 +127,6 @@ function stockPhotoForPlacement(
 }
 
 /**
- * AI-generated editorial concepts are usable for design review, but are not
- * verified salon photography. Keep them unverified until the owner approves
- * their role and real business assets replace any factual premises/work claims.
- */
-/**
  * Pexels stock images are temporary editorial placeholders. The Pexels page
  * labels them free to use, but separate model/property release evidence has not
  * been independently verified. Never describe them as Velvet staff, clients,
@@ -160,7 +153,7 @@ function pexelsArtwork(
       "Pexels source page identifies the image as Free to use.",
       "Separate model/property release and endorsement review remain pending; use only as illustrative stock imagery.",
     ],
-    acquisitionDate: "2026-12-14",
+    acquisitionDate: artworkPhotoKey(artwork, intendedPlacement[0] ?? "") === "studio" ? "2026-12-17" : "2026-12-14",
     intendedPlacement,
     status: "licensed-review-pending",
   };
