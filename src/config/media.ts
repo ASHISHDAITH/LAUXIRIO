@@ -19,23 +19,12 @@ export type MediaImage = {
   status: MediaStatus;
 };
 
-const ACQUISITION_DATE = "2026-12-13";
-// There is no third-party source or license for this artwork: it is authored in
-// this repository. `scripts/audit-media.mjs` requires an approved asset to
-// record a source page and a license/ownership record, so both point at the
-// project's own first-party files rather than any external rights holder.
 const REPOSITORY = "https://github.com/ASHISHDAITH/LAUXIRIO";
-const OWNERSHIP_RECORD_URL = `${REPOSITORY}/blob/main/ASSET_REGISTER.md`;
 
 function slugify(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
 
-/**
- * Registers one of the project's own generated SVG artworks as approved media.
- * These are first-party files under public/media/original/ with no third-party
- * rights holder.
- */
 type PhotoKey = "cut" | "colour" | "care" | "grooming" | "portrait";
 
 const PHOTO_REFERENCES: Record<PhotoKey, {
@@ -167,8 +156,8 @@ function pexelsArtwork(
     id: `pexels-${artwork}`,
     src,
     alt,
-    width: null,
-    height: null,
+    width: 1600,
+    height: 1100,
     creator,
     sourceUrl,
     licenseUrl: "https://www.pexels.com/license/",
@@ -319,9 +308,9 @@ export const media = {
     },
     {
       id: "occasion-beauty",
-      title: "Occasion beauty",
-      label: "Bridal",
-      categories: ["Bridal", "Styling", "Editorial"],
+      title: "Occasion styling reference",
+      label: "Styling",
+      categories: ["Styling", "Editorial"],
       orientation: "portrait",
       image: originalArtwork(
         "gallery-bridal",
