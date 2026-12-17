@@ -50,7 +50,7 @@ A luxury unisex salon and spa marketing website built with Next.js 16, React 19,
 ## Key Features
 
 - **Customer experience:** Editorial homepage, filterable unisex service menu (`/services`), lookbook with keyboard/touch lightbox (`/gallery`), artist profiles (`/artists`), studio ritual (`/experience`), journal previews (`/journal`), and direct WhatsApp enquiry (`/contact`).
-- **Frontend & UI:** Next.js 16 App Router, Tailwind CSS 4 semantic tokens (`src/app/globals.css`), Lenis smooth scrolling, GSAP/Framer Motion choreography, and a viewport-aware procedural 3D WebGL scene with reduced-motion and static fallback support.
+- **Frontend & UI:** Next.js 16 App Router, Tailwind CSS 4 semantic tokens (`src/app/globals.css`), Lenis smooth scrolling synced with GSAP `ScrollTrigger`, `vhVideoPan` cinematic transitions, and viewport-aware procedural 3D WebGL scenes (`SalonHeroScene.tsx`, `HeroStrands.tsx`, `StudioChairCanvas.tsx`, `FinalParticles.tsx`) with `SalonModelLoader.tsx` `.glb` + procedural placeholder support.
 - **Content management:** Client-owned Supabase tables edited directly in the Supabase dashboard, overlaid at request time with zero-empty-section local fallback in `src/config/content.ts` and `src/config/media.ts`.
 - **Accessibility:** Semantic headings, visible focus rings, `aria-live` filter status announcements, keyboard-navigable lightbox, and automated axe-core WCAG 2.2 AA checks.
 - **Security:** Response hardening headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, `Content-Security-Policy-Report-Only`), zero browser-exposed secrets, and `select`-only RLS policies.
@@ -102,7 +102,7 @@ LAUXIRIO/
 ├── .agents/                  # Agent skills and UI/SEO review instructions
 ├── .github/
 │   ├── skills/               # Pinned discoverability & search cluster skills
-│   └── workflows/            # GitHub Actions (free-ci.yml, seo-check.yml, bundle-analysis.yml)
+│   └── workflows/            # GitHub Actions (free-ci.yml, seo-check.yml, search-visibility-daily.yml, bundle-analysis.yml)
 ├── docs/                     # Architecture, design system, media/SEO audits, phase notes
 ├── production/               # Historical phase reports and MASTER_TEST_MANIFEST.json
 ├── public/media/original/    # First-party SVG studio artwork
