@@ -11,7 +11,7 @@ export const publicSeoRoutes = routeManifest.routes as readonly RouteDefinition[
 
 const pageCopy: Record<string, Pick<PageMetadataInput, "title" | "description" | "type">> = {
   "/": {
-    title: "Women’s Hair & Beauty Salon in Seawoods | Velvet Salon and Spa",
+    title: "Ladies Salon & Spa in Seawoods | Velvet Salon and Spa",
     description:
       "Women’s haircuts, colour, hair and scalp care, and occasion styling at Velvet Salon and Spa, a beauty salon in Seawoods, Navi Mumbai. Enquire to confirm service details.",
     type: "website",
@@ -19,11 +19,11 @@ const pageCopy: Record<string, Pick<PageMetadataInput, "title" | "description" |
   "/about": {
     title: "About Velvet Salon and Spa | Seawoods",
     description:
-      "Learn about Velvet Salon and Spa's consultation-led approach to hair and personal style in Seawoods, Navi Mumbai.",
+      "Learn about Velvet Salon and Spa's consultation-led approach to women's hair and beauty in Seawoods, Navi Mumbai.",
     type: "website",
   },
   "/services": {
-    title: "Women’s Hair & Beauty Services in Seawoods | Velvet Salon and Spa",
+    title: "Ladies Hair & Beauty Services in Seawoods | Velvet Salon and Spa",
     description:
       "Explore haircuts, dimensional colour, hair and scalp care, and bridal or occasion styling at Velvet Salon and Spa in Seawoods, Navi Mumbai. Enquire to confirm suitability, scope, timing and price.",
     type: "website",
