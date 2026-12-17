@@ -28,18 +28,16 @@ The runtime media catalogue no longer maps public pages to `public/media/origina
 
 ---
 
----
+## Historical Phase 30 homepage concept assets — 2026-12-14 (superseded on this branch)
 
-## Phase 30 homepage concept assets — 2026-12-14
-
-The dark-luxury homepage branch adds two locally stored AI-generated concept assets under `public/media/campaign/`:
+The earlier dark-luxury homepage branch added two locally stored AI-generated concept assets under `public/media/campaign/`. These were replaced in the frontend-redesign branch by raster stock-photo references, and are no longer part of the runtime media catalogue.
 
 | File | Use | Provenance | Status |
 |---|---|---|---|
 | `hero-model.webp` | Homepage portrait arch | Generated with OpenAI ImageGen and cropped for the page mockup | `unverified-placeholder` |
 | `interior-concept.webp` | Homepage studio concept panel | Generated with OpenAI ImageGen for visual direction | `unverified-placeholder` |
 
-These are temporary editorial concepts only. They do not depict a verified Velvet Salon and Spa employee, client, completed service result or actual premises. Visible captions remain in the homepage. Both records are intentionally marked `unverified-placeholder` in `src/config/media.ts`; do not change them to an approved status without owner review and the applicable evidence. The next `npm run audit:media` run will report two unverified placeholders and the media release will remain NOT READY until the owner supplies or approves replacement assets.
+These are temporary editorial concepts only. They do not depict a verified Velvet Salon and Spa employee, client, completed service result or actual premises. Visible captions remain in the homepage. In the historical implementation, both records were marked `unverified-placeholder` in `src/config/media.ts`; that mapping has since been replaced; do not change them to an approved status without owner review and the applicable evidence. The next `npm run audit:media` run will report two unverified placeholders and the media release will remain NOT READY until the owner supplies or approves replacement assets.
 
 
 ## Historical baseline (2026-12-13; superseded by later phase records)
