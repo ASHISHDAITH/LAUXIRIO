@@ -289,16 +289,16 @@ export default async function Home() {
 
           <div className="vh-artists-grid">
             {content.artists.slice(0, 3).map((artist, index) => {
-              const imageSrc = /\.svg(?:$|[?#])/i.test(artist.image.src)
-                ? media.homepageServices[index % media.homepageServices.length].src
-                : artist.image.src;
+              const artistImage = /\.svg(?:$|[?#])/i.test(artist.image.src)
+                ? media.homepageServices[index % media.homepageServices.length]
+                : artist.image;
               return (
                 <article className="vh-artist-card" key={artist.id}>
                   <Link href="/artists" aria-label={`Explore ${artist.role} profile`}>
                     <div className="vh-artist-image">
                       <Image
-                        src={imageSrc}
-                        alt={artist.image.alt}
+                        src={artistImage.src}
+                        alt={artistImage.alt}
                         fill
                         sizes="(max-width: 700px) 50vw, 31vw"
                       />
