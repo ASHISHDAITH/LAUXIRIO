@@ -25,7 +25,7 @@ function slugify(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
 
-type PhotoKey = "cut" | "colour" | "care" | "grooming" | "portrait";
+type PhotoKey = "cut" | "colour" | "care" | "grooming" | "portrait" | "studio";
 
 const PHOTO_REFERENCES: Record<PhotoKey, {
   src: string;
@@ -60,8 +60,14 @@ const PHOTO_REFERENCES: Record<PhotoKey, {
   portrait: {
     src: "https://images.pexels.com/photos/29991415/pexels-photo-29991415.jpeg?cs=srgb&dl=pexels-toni-29991415.jpg&fm=jpg",
     creator: "Toni (Pexels contributor)",
-    sourceUrl: "https://images.pexels.com/photos/29991415/pexels-photo-29991415.jpeg?cs=srgb&dl=pexels-toni-29991415.jpg&fm=jpg",
+    sourceUrl: "https://www.pexels.com/photo/29991415/",
     alt: "Illustrative editorial portrait of a woman with long dark hair; not a Velvet stylist, customer or client result.",
+  },
+  studio: {
+    src: "https://images.pexels.com/photos/7750130/pexels-photo-7750130.jpeg?auto=compress&cs=tinysrgb&w=1800",
+    creator: "Max Vakhtbovych (Pexels contributor)",
+    sourceUrl: "https://www.pexels.com/photo/wide-shot-of-a-hair-salon-7750130/",
+    alt: "Illustrative stock photograph of a contemporary salon interior with leather seating and decorative lighting; not the Velvet Seawoods premises.",
   },
 };
 
@@ -84,17 +90,16 @@ function artworkPhotoKey(artwork: string, placement: string): PhotoKey {
     "gallery-styling": "care",
     "gallery-portrait": "portrait",
     "gallery-colour-study": "colour",
-    "studio-detail": "care",
+    "studio-detail": "studio",
+    "studio-interior": "studio",
   };
   return map[artwork] ?? "portrait";
 }
 
 /**
- * Uses the project's existing photographic campaign references instead of
- * generated SVG line-art. These are illustrative stock photographs, not Velvet
- * staff, clients, verified service results or images of the actual premises.
- * They remain in rights-review-pending status until separate release checks
- * and owner approval are recorded.
+ * Uses licensed-platform stock photographs as replaceable editorial references.
+ * They are not Velvet staff, clients, verified service results or the actual
+ * Seawoods premises. All remain pending separate rights checks and owner review.
  */
 function originalArtwork(
   artwork: string,
@@ -103,16 +108,6 @@ function originalArtwork(
   _alt: string,
   intendedPlacement: string[],
 ): MediaImage {
-  if (artwork === "studio-interior") {
-    return generatedConceptArtwork(
-      "studio-interior-concept",
-      width,
-      height,
-      "AI-generated salon interior concept; not the actual Velvet Salon and Spa premises.",
-      intendedPlacement,
-    );
-  }
-
   const photo = PHOTO_REFERENCES[artworkPhotoKey(artwork, intendedPlacement[0] ?? "")];
   return {
     id: `stock-${artwork}-${slugify(intendedPlacement[0] ?? artwork)}`,
@@ -168,36 +163,6 @@ function pexelsArtwork(
     acquisitionDate: "2026-12-14",
     intendedPlacement,
     status: "licensed-review-pending",
-  };
-}
-
-/**
- * Registers an AI-generated visual concept. It is a replaceable art-direction
- * reference, not documentary photography of the salon or its premises.
- */
-function generatedConceptArtwork(
-  artwork: string,
-  width: number,
-  height: number,
-  alt: string,
-  intendedPlacement: string[],
-): MediaImage {
-  return {
-    id: `ai-concept-${slugify(artwork)}`,
-    src: `/media/campaign/${artwork}.jpg`,
-    alt,
-    width,
-    height,
-    creator: "OpenAI ImageGen",
-    sourceUrl: `${REPOSITORY}/blob/feat/frontend-experience-refinement/public/media/campaign/${artwork}.webp`,
-    licenseUrl: null,
-    thirdPartyRightsEvidence: [
-      "Generated specifically for this project; no competitor photograph or third-party image was used as a visual reference.",
-      "AI-generated concept only; it does not depict the actual Velvet Salon and Spa premises.",
-    ],
-    acquisitionDate: "2026-12-16",
-    intendedPlacement,
-    status: "unverified-placeholder",
   };
 }
 
