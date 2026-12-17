@@ -13,7 +13,7 @@ const pageCopy: Record<string, Pick<PageMetadataInput, "title" | "description" |
   "/": {
     title: "Ladies Salon & Spa in Seawoods | Velvet Salon and Spa",
     description:
-      "Women’s haircuts, colour, hair and scalp care, and occasion styling at Velvet Salon and Spa, a beauty salon in Seawoods, Navi Mumbai. Enquire to confirm service details.",
+      "Ladies’ haircuts, colour, hair and scalp care and occasion styling at Velvet Salon and Spa in Seawoods, Navi Mumbai.",
     type: "website",
   },
   "/about": {
@@ -23,15 +23,15 @@ const pageCopy: Record<string, Pick<PageMetadataInput, "title" | "description" |
     type: "website",
   },
   "/services": {
-    title: "Ladies Hair & Beauty Services in Seawoods | Velvet Salon and Spa",
+    title: "Ladies Salon Services in Seawoods | Velvet Salon and Spa",
     description:
-      "Explore haircuts, dimensional colour, hair and scalp care, and bridal or occasion styling at Velvet Salon and Spa in Seawoods, Navi Mumbai. Enquire to confirm suitability, scope, timing and price.",
+      "Explore haircuts, colour, hair and scalp care, bridal styling and consultations at Velvet Salon and Spa in Seawoods. Enquire directly.",
     type: "website",
   },
   "/gallery": {
     title: "Salon Lookbook | Velvet Salon and Spa",
     description:
-      "Browse illustrative hair, colour and styling references. Images are original studio artwork, not photographs or verified client results.",
+      "Browse illustrative stock references for women’s hair, colour and occasion styling. Images are not verified Velvet client results.",
     type: "website",
   },
   "/artists": {
@@ -55,7 +55,7 @@ const pageCopy: Record<string, Pick<PageMetadataInput, "title" | "description" |
   "/contact": {
     title: "Contact Velvet Salon and Spa | Seawoods, Navi Mumbai",
     description:
-      "Find Velvet Salon and Spa, a ladies’ hair and beauty salon in Seawoods West. The Google Maps listing shows daily hours of 11:30 AM–8:00 PM; enquiries are handled on WhatsApp.",
+      "Ladies’ salon in Seawoods, Navi Mumbai. Google Maps lists daily hours 11:30 AM–8:00 PM. Enquire on WhatsApp.",
     type: "website",
   },
   "/privacy": {
