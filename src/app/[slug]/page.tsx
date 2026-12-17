@@ -198,7 +198,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
           </p>
           <div className="artist-focus-grid">
             {site.services.map((service, index) => {
-              const serviceImage = media.homepageServices[index % media.homepageServices.length];
+              const serviceImage = media.homepageServices[index] ?? media.gallery[index % media.gallery.length].image;
               return (
                 <article className="artist-focus-card" key={service.id}>
                   <div className="artist-focus-image">
