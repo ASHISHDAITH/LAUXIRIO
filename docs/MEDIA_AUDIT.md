@@ -4,7 +4,7 @@
 **Branch:** `frontend/premium-editorial-redesign`  
 **Status:** NOT READY FOR COMMERCIAL MEDIA RELEASE
 
-This is a branch-level summary of the current photo catalogue. Regenerate the detailed placement report by running `npm run audit:media` before merge/release.
+This is a branch-level summary of the current photo catalogue. Regenerate the detailed placement report by running `npm run audit:media` before merge/release. The audit allows HTTPS sources for `licensed-review-pending` draft photography, but it still exits with NOT READY while those assets await rights review. Approved media must be stored locally under `public/media/`.
 
 ## Distinct photographic sources
 
