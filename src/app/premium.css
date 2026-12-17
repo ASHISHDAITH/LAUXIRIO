@@ -917,3 +917,138 @@ footer { background:#0b0b0a; color:var(--porcelain); padding-inline:var(--conten
   }
   .vh-service-card-sheen { display:none !important; }
 }
+
+
+/* Release refinement: service craft cards and confirmed visit information. */
+.vh-craft-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.7vw, 24px);
+}
+.vh-craft-card { min-width: 0; border-bottom: 1px solid rgba(28,23,19,.24); }
+.vh-craft-card-link { display: block; color: inherit; }
+.vh-craft-image {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #d6c8b6;
+}
+.vh-craft-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.84);
+  transition: transform 750ms var(--editorial-ease), filter 400ms ease;
+}
+.vh-craft-card-link:hover .vh-craft-image img,
+.vh-craft-card-link:focus-visible .vh-craft-image img {
+  transform: scale(1.035);
+  filter: saturate(1);
+}
+.vh-craft-image-index {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1;
+  color: #f4f0e8;
+  font-size: 10px;
+  letter-spacing: .14em;
+}
+.vh-craft-copy { padding: 18px 0 22px; }
+.vh-craft-copy > p {
+  margin: 0 0 7px;
+  color: #80664a;
+  font-size: 9px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.vh-craft-copy h3 {
+  margin: 0;
+  color: var(--espresso);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(25px, 2.2vw, 32px);
+  font-weight: 500;
+  line-height: 1.05;
+}
+.vh-craft-copy > span {
+  display: block;
+  margin-top: 9px;
+  color: rgba(28,23,19,.66);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.vh-visit-hours {
+  display: grid;
+  grid-template-columns: minmax(110px, .55fr) 1fr;
+  gap: 14px;
+  max-width: 430px;
+  margin: 0 0 20px;
+  padding: 15px 0;
+  border-top: 1px solid rgba(28,23,19,.16);
+  border-bottom: 1px solid rgba(28,23,19,.16);
+  color: var(--espresso);
+}
+.vh-visit-hours span {
+  color: rgba(28,23,19,.55);
+  font-size: 10px;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.vh-visit-hours strong {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.artist-focus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  margin-top: 42px;
+}
+.artist-focus-card {
+  min-width: 0;
+  border-bottom: 1px solid rgba(28,23,19,.2);
+}
+.artist-focus-image {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #ded4c6;
+}
+.artist-focus-image img { width: 100%; height: 100%; object-fit: cover; }
+.artist-focus-copy { padding: 19px 0 24px; }
+.artist-focus-copy > p {
+  margin: 0 0 9px;
+  color: #80664a;
+  font-size: 9px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.artist-focus-copy h2 {
+  margin: 0;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(27px, 2.6vw, 36px);
+  font-weight: 500;
+  line-height: 1.05;
+}
+.artist-focus-copy > span {
+  display: block;
+  margin: 12px 0 18px;
+  color: rgba(28,23,19,.68);
+  font-size: 13px;
+  line-height: 1.7;
+}
+@media (max-width: 980px) {
+  .artist-focus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .vh-craft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .vh-craft-copy h3 { font-size: 25px; }
+  .vh-visit-hours { grid-template-columns: 1fr; gap: 5px; }
+}
+@media (max-width: 420px) {
+  .vh-craft-grid, .artist-focus-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vh-craft-image img { transition: none !important; transform: none !important; }
+}
