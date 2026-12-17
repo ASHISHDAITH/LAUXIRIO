@@ -156,12 +156,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
   }
 
   if (slug === "gallery") {
-    const galleryHeroImage = {
-      ...media.gallery[0].image,
-      src: "/media/gallery/editorial-cut-process.webp",
-      width: 1600,
-      height: 1100,
-    };
+    const galleryHeroImage = media.gallery[0].image;
     return (
       <main id="main" tabIndex={-1} className="inner-page">
         <InnerHero
@@ -178,7 +173,10 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
   }
 
   if (slug === "artists") {
-    const artistsHeroImage = site.artists[0]?.image ?? media.hero.campaignPortrait;
+    const candidateArtistsHero = site.artists[0]?.image ?? media.hero.campaignPortrait;
+    const artistsHeroImage = /\.svg(?:$|[?#])/i.test(candidateArtistsHero.src)
+      ? media.hero.campaignPortrait
+      : candidateArtistsHero;
     return (
       <main id="main" tabIndex={-1} className="inner-page">
         <InnerHero
@@ -201,7 +199,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
               <article className="artist-card" key={artist.id}>
                 <div className="artist-image">
                   <Image
-                    src={/\\.svg(?:$|[?#])/i.test(artist.image.src)
+                    src={/\.svg(?:$|[?#])/i.test(artist.image.src)
                       ? media.homepageServices[index % media.homepageServices.length].src
                       : artist.image.src}
                     alt={artist.image.alt}
@@ -234,12 +232,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
 
   if (slug === "journal") {
     const [featuredArticle, ...articles] = journalArticles;
-    const journalHeroImage = {
-      ...media.studio.detail,
-      src: "/media/gallery/colour-process-reference.webp",
-      width: 1600,
-      height: 1100,
-    };
+    const journalHeroImage = media.studio.detail;
     return (
       <main id="main" tabIndex={-1} className="inner-page">
         <InnerHero
@@ -257,7 +250,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
           <article className="journal-featured">
             <Link className="journal-featured-image" href={`/journal/${featuredArticle.slug}`} aria-label={`Read preview: ${featuredArticle.title} — Illustrative editorial image`}>
               <Image
-                src={/\\.svg(?:$|[?#])/i.test(featuredArticle.image.src) ? media.homepageServices[1].src : featuredArticle.image.src}
+                src={/\.svg(?:$|[?#])/i.test(featuredArticle.image.src) ? media.homepageServices[1].src : featuredArticle.image.src}
                 alt={featuredArticle.image.alt}
                 fill
                 sizes="(max-width: 800px) 90vw, 55vw"
@@ -277,7 +270,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
               <article className="journal-card" key={article.slug}>
                 <Link className="journal-card-image" href={`/journal/${article.slug}`} aria-label={`Read preview: ${article.title} — Illustrative editorial image`}>
                   <Image
-                    src={/\\.svg(?:$|[?#])/i.test(article.image.src) ? media.homepageServices[index % media.homepageServices.length].src : article.image.src}
+                    src={/\.svg(?:$|[?#])/i.test(article.image.src) ? media.homepageServices[index % media.homepageServices.length].src : article.image.src}
                     alt={article.image.alt}
                     fill
                     sizes="(max-width: 700px) 90vw, 33vw"
@@ -301,20 +294,10 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
   if (!content) notFound();
   const heroImage =
     slug === "about"
-      ? {
-          ...media.story,
-          src: "/media/hero/hero-stylist-detail.webp",
-          width: 1600,
-          height: 1100,
-        }
+      ? media.story
       : slug === "experience"
         ? media.studio.campaignInterior
-        : {
-            ...media.studio.detail,
-            src: "/media/services/consultation-colour-swatches.webp",
-            width: 1600,
-            height: 1100,
-          };
+        : media.studio.detail;
   const heroDisclosure =
     slug === "experience"
       ? "AI-generated interior concept · not the actual Seawoods premises"
