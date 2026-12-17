@@ -23,7 +23,7 @@ function slugify(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
 
-type PhotoKey = "cut" | "colour" | "care" | "grooming" | "portrait" | "studio" | "bridal" | "texture" | "styling" | "colourDetail" | "groomingDetail";
+type PhotoKey = "cut" | "colour" | "care" | "grooming" | "portrait" | "studio" | "bridal" | "texture" | "styling" | "colourDetail" | "groomingDetail" | "cutDetail";
 
 const PHOTO_REFERENCES: Record<PhotoKey, {
   src: string;
@@ -40,11 +40,11 @@ const PHOTO_REFERENCES: Record<PhotoKey, {
     acquiredAt: "2026-12-14",
   },
   colour: {
-    src: "https://images.pexels.com/photos/29189919/pexels-photo-29189919.jpeg?cs=srgb&dl=pexels-sie7e-29189919.jpg&fm=jpg",
-    creator: "SIE7E (Pexels contributor)",
-    sourceUrl: "https://www.pexels.com/photo/professional-hair-styling-session-in-salon-29189919/",
-    alt: "Illustrative stock photograph of a professional hair-colour application in a salon.",
-    acquiredAt: "2026-12-14",
+    src: "https://images.pexels.com/photos/29555677/pexels-photo-29555677.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    creator: "Doğan Alpaslan Demir (Pexels contributor)",
+    sourceUrl: "https://www.pexels.com/photo/professional-hair-coloring-session-in-salon-29555677/",
+    alt: "Illustrative stock photograph of a hairdresser applying colour with foils in a salon; not a Velvet service result.",
+    acquiredAt: "2026-12-17",
   },
   care: {
     src: "https://images.pexels.com/photos/2504952/pexels-photo-2504952.jpeg?cs=srgb&dl=pexels-reneterp-2504952.jpg&fm=jpg",
@@ -109,6 +109,13 @@ const PHOTO_REFERENCES: Record<PhotoKey, {
     alt: "Illustrative stock photograph of a barber trimming a client's beard in a barbershop; not a Velvet client result.",
     acquiredAt: "2026-12-17",
   },
+  cutDetail: {
+    src: "https://images.pexels.com/photos/9992818/pexels-photo-9992818.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    creator: "Alex Urezkov (Pexels contributor)",
+    sourceUrl: "https://www.pexels.com/photo/a-man-having-a-haircut-in-a-barber-shop-9992818/",
+    alt: "Illustrative stock photograph of a barber carefully trimming a client's hair in a modern salon.",
+    acquiredAt: "2026-12-17",
+  },
 };
 
 function artworkPhotoKey(artwork: string, placement: string): PhotoKey {
@@ -122,7 +129,7 @@ function artworkPhotoKey(artwork: string, placement: string): PhotoKey {
     "hero-poster": "portrait",
     "hero-inset": "care",
     "service-detail": "cut",
-    "gallery-editorial": "cut",
+    "gallery-editorial": "cutDetail",
     "gallery-colour": "colour",
     "gallery-colour-study": "colourDetail",
     "gallery-texture": "texture",
