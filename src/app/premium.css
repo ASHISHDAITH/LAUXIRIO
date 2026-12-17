@@ -792,13 +792,13 @@ footer { background:#0b0b0a; color:var(--porcelain); padding-inline:var(--conten
   .nav-links {
     position:fixed;
     z-index:79;
-    inset:76px 0 0;
+    inset:0;
     display:none;
     align-items:stretch;
     justify-content:center;
     flex-direction:column;
     gap:0;
-    padding:28px var(--content-gutter) 48px;
+    padding:104px var(--content-gutter) 48px;
     background:rgba(11,11,10,.985);
     color:var(--porcelain);
     overflow-y:auto;
