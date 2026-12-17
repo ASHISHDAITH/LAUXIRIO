@@ -4,8 +4,6 @@ import { getSiteOrigin } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteOrigin = getSiteOrigin();
-  if (!siteOrigin) return [];
-
   const staticRoutes = publicSeoRoutes.filter((route) => route.indexable);
   const articleRoutes = getIndexableJournalArticles().map((article) => ({
     path: `/journal/${article.slug}`,

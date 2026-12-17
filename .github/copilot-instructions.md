@@ -1,5 +1,12 @@
 # Velvet Salon and Spa repository guidance
 
+## Current hosting and deployment target (Phase 36, 16 December 2026)
+
+- Production hosting is Cloudflare Workers via OpenNext. Use `wrangler.jsonc` and the `preview`, `deploy` and `upload` scripts in `package.json`; do not add Vercel build settings, Vercel deployment workflows or Vercel project files.
+- The owner has deleted the Vercel project. Keep Cloudflare as the deployment target. The GitHub Vercel App connection is managed in GitHub account/repository integrations, not by source-code changes; do not claim it is disconnected unless GitHub confirms it.
+- The owner-confirmed public Worker URL for live monitoring is `https://velvet-salon-spa.noa660219.workers.dev`. Use it for read-only SEO/AEO/GEO crawls. This is the current `workers.dev` hostname, not a custom domain. Do not assume absolute canonicals, social URLs or sitemap entries are correct until they are observed in live HTML and sitemap output; those depend on the build-time `NEXT_PUBLIC_SITE_URL`.
+- References to Vercel in installed third-party skill metadata or historical reports are source attribution/history; do not remove or rewrite them as if they were active hosting configuration.
+
 - Keep the existing Next.js App Router, React, TypeScript, Tailwind CSS and server/client boundaries. Read the installed Next.js documentation in `node_modules/next/dist/docs/` before framework changes.
 - The public business name is `Velvet Salon and Spa`. Use the owner-confirmed address in `src/config/business.ts`; its Google Maps URL is an address search, not a verified place pin. Do not invent phone, email, hours, staff, prices, availability, client work or actual premises.
 - Preserve the GitHub repository name, technical identifiers, existing routes and service IDs (the current model has no booking APIs).
@@ -45,7 +52,7 @@
 - Run `npm run search:cluster` to generate the internal status report; `npm run search:cluster:strict` fails on concrete technical FAIL states.
 - Do not mark external citations, rankings, reviews, backlinks, Google Business Profile or Search Console results PASS without evidence.
 - Never automatically run `ai-visibility-tracking/scripts/test_prompts.py`; it can call paid provider APIs if keys are present. Keep it out of CI and obtain explicit cost approval before any use.
-- Do not run external crawler/URL-probing scripts automatically. Local source checks are the default.
+- Do not run ad hoc external crawler/URL-probing scripts automatically. The only scheduled public crawl is the documented, read-only `.github/workflows/search-visibility-daily.yml` using the pinned GEO CLI. On-demand crawls require an explicit user request.
 - Preserve the confirmed business facts, the WhatsApp inquiry channel, 3D concept disclosures, media rights states and “Made with care by AESTHENIXtech” footer.
 
 - Keep the root `aeo-foundation.md` current whenever verified business facts, offering, audience hypotheses, positioning, prompt evidence or technical context changes. Reference `docs/BRAND_ENTITY_FACTS.md` and `src/config/business.ts`; never invent missing brand details.
@@ -92,7 +99,7 @@
 ## Final launch readiness, owner approval & private staging (Phase 20)
 
 - **Release status: NOT READY — OWNER DEPENDENCIES OPEN.** All code checks pass, but media rights, genuine booking activation, manual accessibility sign-off, field Core Web Vitals and production hosting/domain remain open. Do **not** raise the status just because tests are green; the evidence supports **READY FOR AUTHORIZED PRIVATE STAGING** only after the owner authorizes staging and supplies the staging environment (`production/PHASE20_STAGING_ENVIRONMENT_MATRIX.md`).
-- The single authoritative gate is still **`npm run quality`** (`scripts/quality-gate.mjs`). It now tags each suite **PASS / FAIL / INFRA / BLOCKED / SKIP**, streams full non-suppressed output, writes an explicit `exitCode` + `summary` to `production/PHASE18_TEST_MANIFEST.json`, and applies `failed>0?1 : infra>0?2 : 0`. The enclosing TRAE sandbox shell may still return non-zero when it blocks headless-Chrome font reads — that is an environment restriction **outside** the repo; the gate's own exit code is authoritative. Never add `|| true`, never suppress output, never relax an assertion.
+- The single authoritative gate is still **`npm run quality`** (`scripts/quality-gate.mjs`). It now tags each suite **PASS / FAIL / INFRA / BLOCKED / SKIP**, streams full non-suppressed output, writes an explicit `exitCode` + `summary` to `production/PHASE18_TEST_MANIFEST.json`, and applies `failed>0?1 : infra>0?2 : 0`. The enclosing command shell may return non-zero when its environment blocks headless-Chrome font reads; report this wrapper restriction separately, and use the quality gate's own exit code as the application result. Never add `|| true`, never suppress output, never relax an assertion.
 - Keep the Phase 20 accessibility fixes: the skip link (`<a class="skip-link" href="#main">`) plus `id="main" tabIndex={-1}` on **every** `<main>` (including the generic `[slug]` content page), and the `.sr-only` utility (its absence had made the hero 3D description render visibly). Per-field error ↔ control association (`aria-invalid`/`aria-describedby`) is a documented non-blocking enhancement — do not claim it exists.
 - Automated axe is **not** a screen-reader pass. Manual NVDA/VoiceOver acceptance is **NOT RUN**; keep `production/PHASE20_SCREEN_READER_ACCEPTANCE.md` and `production/PHASE20_MANUAL_ACCESSIBILITY_SIGNOFF.md` accurate (no claimed pass).
 - Media stays **BLOCKED**: 0/22 approved (14 `PENDING_OWNER_APPROVAL`, 8 `PLACEHOLDER`). Never promote an asset to APPROVED without documentary evidence; keep the visible non-endorsement disclosures; `npm run audit:media` correctly exits 1.
@@ -103,7 +110,7 @@
 ## Owner dependency closure & authorized private staging (Phase 21)
 
 - **Release decision (unchanged): NOT READY — OWNER DEPENDENCIES OPEN.** Engineering is green, but owner dependencies are open and **AUTHORIZE PRIVATE STAGING was never issued**. Do **not** mark private staging ready while unresolved media is still presented without explicit private-preview permission. A successful build, available credentials, a preview config, an existing host connection or a prior phase completion is **never** deployment authorization. Prepare locally and stop before deployment.
-- Release-candidate gate (`npm run quality`, 2026-12-13): lint 0/0 · typecheck 0 · vitest **74/74** · `next build` **24/24** static · headers **12/12** · SEO strict 0/0 · Playwright **44/44**; `passed=7 failed=0 infra=0 blocked=0 skipped=0`; exit **0**; `npm audit` **0 vulnerabilities**. The TRAE sandbox font-access issue did **not** mask anything this run (`infra=0`, no font/`EACCES` signatures) — a genuine block surfaces as `exit 2`, never a pass.
+- Release-candidate gate (`npm run quality`, 2026-12-13): lint 0/0 · typecheck 0 · vitest **74/74** · `next build` **24/24** static · headers **12/12** · SEO strict 0/0 · Playwright **44/44**; `passed=7 failed=0 infra=0 blocked=0 skipped=0`; exit **0**; `npm audit` **0 vulnerabilities**. The earlier sandbox font-access restriction did **not** mask anything in this run (`infra=0`, no font/`EACCES` signatures) — a genuine infrastructure block surfaces as `exit 2`, never a pass.
 - New booking config checker: **`npm run verify:booking`** (`scripts/verify-booking-config.mjs`) — prints **variable names and reasons only, never values**; exits 1 while booking is unconfigured. Run it before any booking test; never print or request a secret.
 - Media stays **BLOCKED**: reconciled 22 placements, **0 approved** (14 stock `licensed-review-pending` with no model/property release; 8 `unverified-placeholder` with no source/licence). Keep `production/PHASE21_MEDIA_APPROVAL_CLOSURE.md` + `PHASE21_MEDIA_REPLACEMENT_PLAN.md` accurate; never delete assets; never remove the visible disclosures; `npm run audit:media` correctly exits 1.
 - Booking stays **BLOCKED**: honest **503** / admin **401**; success path (V1–V14 in `production/PHASE21_BOOKING_STAGING_VALIDATION.md`) is **NOT PERFORMED** (no authorised env). Duplicate protection and rate limiting are real; the limiter is **process-local** — never call it global protection.
@@ -158,3 +165,28 @@
 - **Accessibility:** automated axe WCAG 2.2 AA PASS (17/17); manual screen-reader acceptance **NOT PERFORMED** — not claimed. **Field metrics** remain **NOT MEASURED** (retention OPEN). `production/PHASE24_SCREEN_READER_SIGNOFF.md`, `PHASE24_ACCESSIBILITY_RELEASE_STATUS.md`, `PHASE24_FIELD_METRICS_ACTIVATION.md`.
 - **Hosting:** recommendation only (self-managed small VPS running `docker-compose.staging.yml` is the low-cost fit); **no account, plan or domain was purchased or created**. Private staging is prepared and loopback-only, **not deployed**. A deployment requires a **separate explicit owner instruction containing `AUTHORIZE PRIVATE STAGING`** naming the target. Consolidated owner actions: `production/PHASE24_OWNER_ACTION_REGISTER.md`.
 - Constraint honoured: **no stage, commit, push, merge, rebase or deploy**; no secret printed, requested or uploaded.
+
+
+## Daily AEO/GEO/SEO monitoring
+
+- The daily live audit is `.github/workflows/search-visibility-daily.yml`. It installs the pinned MIT `seomator-geo-audit==1.2.1` CLI, crawls the owner-confirmed Cloudflare Worker URL at a maximum of one request per second, checks live `robots.txt`, page citability, structured data and `llms.txt`, and uploads JSON/Markdown evidence.
+- Use `.agents/skills/geo-search-audit/SKILL.md` and `.agents/agents/daily-search-visibility-auditor.md` to interpret the report. The upstream source/commit is documented in `.github/skills/geo-search-audit/UPSTREAM.md`.
+- Daily monitoring is read-only. It must not deploy, change robots.txt, rewrite pages, publish journal drafts, add external profiles, or trigger any paid AI/search API.
+- Never run the upstream `--assistants` feature or `ai-visibility-tracking/scripts/test_prompts.py` in scheduled CI. Actual AI answers/citations require separate dated observations and must not be inferred from crawler scores.
+- Keep training-crawler policy distinct from search-crawler access. Do not unblock training bots merely to increase an audit score.
+- `public/llms.txt` is a concise, curated context/navigation file. It is optional and is not a Google ranking requirement; keep it aligned with verified facts only.
+
+
+## Search visibility production-origin rule
+
+- The production origin fallback is defined in `src/lib/seo.ts` as the owner-confirmed Cloudflare Worker URL. `NEXT_PUBLIC_SITE_URL` is an optional build-time override for a verified custom domain or preview origin; do not leave the production build without an origin.
+- Every post-deploy AEO/GEO/SEO report must show the live `/llms.txt` status, `robots.txt` sitemap references, absolute canonicals and JSON-LD types. The GEO composite alone does not prove these individual outputs are correct.
+- The daily report consumes all three envelopes: `geo-audit.json`, `llms-txt.json` and `schema-validation.json`. Preserve all three in the workflow artifact.
+
+
+## Final AEO/GEO/SEO publishing rules
+
+- The only indexable routes are the explicit `indexable: true` entries in `src/config/seo-routes.json`. Keep draft journal pages, illustrative lookbook/staff artwork, unverified experience facilities and legal support pages out of the sitemap with `noindex,follow` until they are genuinely search-ready.
+- Maintain homepage FAQ copy in `src/config/homepage-faq.ts`; render that exact data to visitors and use it for FAQPage JSON-LD. Never add hidden questions or answers only for schema scoring.
+- Business identity is one linked Organization/LocalBusiness/BeautySalon node. The WebSite publisher must reference the same `@id`. Do not invent `logo`, `sameAs`, telephone, opening hours, geo coordinates, prices, ratings, reviews or staff identity.
+- Do not create FAQ schema to promise Google FAQ rich results or add `llms.txt` to chase Google rankings. Follow current official guidance: helpful people-first content, clear site structure, accurate local details, valid technical SEO and Search Console measurement.

@@ -6,7 +6,7 @@ SXO connects the search promise to the real experience after a visitor lands.
 - Match each target query to the page that actually answers it.
 - Service-intent searches should reach verified service information.
 - Location-intent searches should expose the confirmed address and directions link.
-- Appointment-intent searches should reach the existing booking request path.
+- Appointment-intent searches should reach the existing `/contact` and WhatsApp enquiry path; the website does not offer online booking.
 - Do not send every intent to the homepage or create duplicate thin pages.
 
 ## Mobile speed and stability
@@ -17,14 +17,14 @@ SXO connects the search promise to the real experience after a visitor lands.
 - Keep the local 3D model progressive, retain poster fallback, reduced-motion support and responsive DPR.
 
 ## Conversion
-- Verify CTA targets, visible booking entry, validation, error states and confirmation language.
-- A submitted request is not a confirmed appointment.
-- Preserve booking API and database logic unless separately requested.
+- Verify enquiry CTA targets, the WhatsApp configured/unconfigured states, accessible labels and truthful next-step language.
+- A WhatsApp link opening is not evidence that the customer sent a message or has an appointment.
+- Do not add a booking API, schedule or appointment database; the current site is a WhatsApp enquiry website with read-only content.
 - Report database-dependent behavior separately when configuration is absent.
 
 ## Scannability and proof
 - Prefer descriptive headings, short sections, useful lists and natural copy.
-- Place only verified facts near booking CTAs.
+- Place only verified facts near enquiry CTAs.
 - Never present stock imagery as client work or staff identity.
 - Reviews, credentials, prices and service outcomes must be real and documented.
 

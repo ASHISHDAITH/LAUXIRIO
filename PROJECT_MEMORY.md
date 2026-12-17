@@ -42,3 +42,45 @@
 - Added `docs/REFERENCE_DESIGN_ANALYSIS.md`, `docs/COMPLETE_EXPERIENCE_UPGRADE.md` and `production/PHASE32_COMPLETE_EXPERIENCE_QA.md`.
 - No backend, Supabase, database, API, auth, payment, CRM, booking, environment or deployment changes. No dependencies added.
 - Browser QA, lint, typecheck, tests and build remain to be run in a local/CI environment before merge. Do not claim production-ready until verified.
+
+
+## Repository tooling layout (16 December 2026)
+
+- Keep repository-wide framework and project guidance in `AGENTS.md`.
+- Keep shared specialist playbooks and task skills in `.agents/agents/` and `.agents/skills/`.
+- Keep GitHub Copilot-specific instructions, specialist agents, task skills and CI in `.github/copilot-instructions.md`, `.github/agents/`, `.github/skills/` and `.github/workflows/` respectively.
+- The 16 December 2026 repository audit found no Kiro `.kiro/`, Trae `.trae/`, Cursor `.cursor/`, Windsurf, VS Code `.vscode/` or JetBrains `.idea/` project configuration. No files were moved or deleted because no such editor-specific files existed. Do not create duplicate editor-owned copies of the shared guidance.
+
+
+## Phase 38 — live service discovery and component ownership
+
+- The live Services page is rendered by `ServiceExplorer` exported from `src/components/InteractiveSections.tsx`, imported by `src/app/[slug]/page.tsx`. Keep service-filter UX work in this implementation. The old `ServiceExplorer.tsx`, `ServiceExplorerClient.tsx` and `ServiceExplorerLoading.tsx` files were unreferenced and removed.
+- The shared header is `src/components/SiteChrome.tsx`; do not create or reuse the retired `SiteHeader.tsx`. The active hero sculpture is `src/components/SalonHeroScene.tsx`; the unused `BeautyScene.tsx` was removed.
+- Service category controls expose accessible names including result counts; only the concise result count is a live status region. The service list itself must not be a live region. A reset action appears for active filters, and no-result states remain available.
+- The service enquiry fallback is `/contact`; when a verified number is configured, WhatsApp click-to-chat remains customer-initiated. Do not imply that the website schedules or confirms appointments.
+
+
+## Phase 39 — shared navigation interaction contract
+
+- `SiteChrome.tsx` marks a parent navigation route active when the current path is nested beneath it (for example, Journal on a journal detail page).
+- At mobile/tablet widths, opening the navigation locks background page scrolling. Closing via Escape restores the previous overflow style and returns focus to the menu button. Desktop navigation does not lock scrolling.
+- Regression coverage: `tests/unit/site-chrome.test.tsx` verifies nested active state, mobile scroll lock, Escape/focus restoration, and desktop non-locking.
+
+
+## Search visibility production fix (17 December 2026)
+
+- Owner-confirmed public Worker origin: `https://velvet-salon-spa.noa660219.workers.dev`. This is the default in `src/lib/seo.ts`; verified custom domains may override it with build-time `NEXT_PUBLIC_SITE_URL`.
+- One Organization/BeautySalon identity node and a linked WebSite node form the homepage JSON-LD graph. No unverified logo, sameAs profile, phone, hours, price, duration, review or coordinate fields are fabricated.
+- `robots.txt` always advertises the absolute `/sitemap.xml` URL; sitemap route URLs use the same origin helper.
+- Daily GEO reports include the independent llms.txt HTTP result and schema-validation verdict/types next to the composite score.
+- Production verification is incomplete until an authenticated Cloudflare Worker deployment ships these source changes and a new live audit confirms canonical, sitemap, JSON-LD and `/llms.txt` responses.
+
+
+## AEO/GEO/SEO final polish (17 December 2026)
+
+- Only `/`, `/about`, `/services` and `/contact` are intended indexable routes. `/gallery`, `/artists`, `/experience`, `/journal` and `/privacy` remain accessible but are `noindex,follow` and excluded from the XML sitemap until factual content is ready.
+- The Services page describes the Seawoods unisex menu and gives visitors a practical consultation-preparation guide.
+- `src/config/homepage-faq.ts` is the single source for visible homepage Q&A and homepage FAQPage JSON-LD.
+- The global business graph declares Organization, LocalBusiness and BeautySalon as one entity; WebSite publisher references the same stable business `@id`.
+- SEO audit checks the linked entity graph and FAQ schema. No unverified logo, social profile, hours, phone, geo, price, rating or review fields are added.
+- GSC/Bing Webmaster verification and profile ownership remain owner-side tasks; automated GEO scores are not rankings or AI citations.

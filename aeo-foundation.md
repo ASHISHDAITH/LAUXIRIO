@@ -1,6 +1,6 @@
 # AEO foundation — Velvet Salon and Spa
 
-_Last updated: 2026-11-29_
+_Last updated: 2026-12-17_
 
 > Sources: owner-confirmed business details in `src/config/business.ts`; configured service list in `src/config/content.ts`; local SEO facts in `docs/BRAND_ENTITY_FACTS.md`; seed prompts in `docs/AI_VISIBILITY_PROMPTS.csv`. This file is an AEO context summary, not an independent claim of ranking, reputation or customer research.
 
@@ -15,7 +15,7 @@ Velvet Salon and Spa is a unisex salon in Seawoods, Navi Mumbai, with a configur
 - **Address:** Shop No. 4, Krishna Changa Naik Marg, Seawoods West, Sector 44A, Seawoods, Navi Mumbai, Maharashtra 400706, India (owner confirmed).
 - **Maps:** The configured URL is an address-search URL. It is not a verified Maps place pin or Place ID.
 - **Founded / owner / key people:** Not supplied or verified.
-- **Canonical website origin:** Not confirmed/configured. Do not infer the production website domain from the repository or a preview deployment.
+- **Current public website origin:** https://velvet-salon-spa.noa660219.workers.dev (owner-confirmed Cloudflare Worker URL and default in `src/lib/seo.ts`). A verified custom domain can override it with build-time `NEXT_PUBLIC_SITE_URL`. Check live canonical, social and sitemap output after every Worker deployment.
 - **Canonical social/review profiles:** None supplied or verified.
 
 ## Offering
@@ -29,7 +29,7 @@ The site's current service configuration contains:
 - Bridal & occasion beauty (`bridal-beauty`).
 - Personal consultation (`consultation`).
 
-Descriptions, scope and service IDs are in `src/config/content.ts` and the booking configuration. Public pricing, durations, availability, product brands and detailed inclusions are not confirmed. An appointment request remains pending until the salon confirms it.
+Descriptions, scope and service IDs are in `src/config/content.ts`; the retired booking configuration is not used by the site. Public pricing, durations, availability, product brands and detailed inclusions are not confirmed. Customers can start a WhatsApp enquiry, but the website does not schedule or confirm appointments.
 
 ## Audience & personas
 
@@ -47,7 +47,7 @@ Actual segment sizes, age groups, gender mix, booking frequency and customer lan
 
 `docs/AI_VISIBILITY_PROMPTS.csv` contains 18 initial prompts across awareness, consideration and decision stages. They are labelled as hypotheses, not observed customer questions or live search demand. Replace/prioritize them only when customer conversations, Search Console or live search evidence is collected.
 
-Examples include finding a unisex salon in Seawoods, checking the confirmed address, preparing for a haircut or colour consultation, and understanding how an appointment request is confirmed.
+Examples include finding a unisex salon in Seawoods, checking the confirmed address, preparing for a haircut or colour consultation, and understanding how to start an enquiry with the salon.
 
 ## Competitor / alternative set
 
@@ -72,7 +72,7 @@ Examples include finding a unisex salon in Seawoods, checking the confirmed addr
 
 ## Current AI-visibility baseline
 
-**Not measured as of 2026-11-29.** No verified ChatGPT, Perplexity, Gemini, Claude or Google AI Overviews response/citation baseline is recorded. Do not infer presence or absence from the installed skills. Capture dated responses and source URLs in `docs/AI_VISIBILITY_TRACKER.csv`.
+**Actual answer-engine citations are not measured as of 2026-12-17.** The first live GEO readiness audit on 2026-12-16 scored 59/100 (fair) across 4/4 successfully crawled pages. That is a third-party technical/content-readiness assessment; it does not record whether ChatGPT, Perplexity, Gemini, Claude or Google AI Overviews actually cited or recommended the salon. Do not infer citation presence or absence from the GEO score. Record dated engine/product mode, exact prompt, location context, answer and cited URLs in `docs/AI_VISIBILITY_TRACKER.csv`.
 
 ## Voice & boundaries
 
@@ -81,16 +81,17 @@ Examples include finding a unisex salon in Seawoods, checking the confirmed addr
 - Do not invent phone/email, hours, prices, durations, staff, qualifications, reviews, ratings, awards, customer numbers, outcomes or product partnerships.
 - Do not make medical, dermatological or therapeutic claims about scalp/hair treatments.
 - Do not describe stock images or the 3D concept as actual customer results, employees or premises.
-- Never state an appointment is booked/confirmed unless the existing booking backend confirms it.
+- Never state that an appointment is booked or confirmed: the website has no booking backend, booking form or scheduling API.
 
 ## Technical context
 
 - **Platform:** Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4.
-- **Rendering:** Server Components by default; client components for navigation, booking, filters and WebGL scene.
+- **Rendering:** Server Components by default; client components for navigation, WhatsApp enquiry composer, service/gallery filters and WebGL scene.
 - **CMS:** No external CMS configured; page/service content is maintained in repository configuration.
 - **Crawler policy:** `src/app/robots.ts` permits general root crawling and disallows internal `/api/` paths. Actual CDN/WAF behavior and verified AI-crawler fetch access are unknown.
-- **Structured data:** `BeautySalon` JSON-LD is generated from `src/config/business.ts`; only confirmed facts should be included.
-- **Search audit:** `npm run seo:audit`, `npm run seo:check`, `npm run search:cluster` and `npm run search:cluster:strict` provide local checks.
+- **Structured data:** one linked `Organization` / `LocalBusiness` / `BeautySalon` entity and a `WebSite` node are generated from `src/config/business.ts`. The homepage FAQ schema is generated from the same content as its visible Q&A. Only confirmed facts and visible page content belong in JSON-LD.
+- **Search audit:** `npm run seo:audit`, `npm run seo:check`, `npm run search:cluster` and `npm run search:cluster:strict` provide local checks. The daily GitHub Actions live audit uses the pinned `seomator-geo-audit==1.2.1` CLI and checks the Cloudflare Worker without calling paid AI APIs.
+- **AI context file:** `public/llms.txt` lists only the four search-ready pages and confirmed business/service facts. It is optional context, not a Google ranking factor or guarantee.
 - **External analytics:** Search Console, Bing Webmaster Tools and AI referral analytics are not connected.
 
 ## Assumptions to verify
@@ -98,4 +99,13 @@ Examples include finding a unisex salon in Seawoods, checking the confirmed addr
 - (assumption) Local customers search using “salon in Seawoods” and service-specific phrasing. Validate with Search Console/customer questions.
 - (assumption) The salon serves customers across nearby Navi Mumbai localities. Do not name specific service areas until the owner confirms them.
 - (assumption) Consultation-led language reflects actual salon operations. Confirm the staff process before making stronger claims.
-- The exact Google Maps place pin, website production origin, official social accounts, phone/email, hours, prices, service durations, staff, reviews and competitor set remain unverified.
+- The exact Google Maps place pin, any custom domain, official social accounts, phone/email, hours, prices, service durations, staff, reviews and competitor set remain unverified.
+
+
+## Final search-readiness policy (17 December 2026)
+
+- **Indexable routes:** Home, About, Services and Contact are the only intended indexable landing pages. Gallery, Artists, Experience, Journal and Privacy remain available to visitors but are marked `noindex,follow` and excluded from the XML sitemap while they contain illustrative concepts, unverified staff/facility information, draft articles or legal support content.
+- **AEO content:** The homepage's five visible visitor questions and answers are sourced from `src/config/homepage-faq.ts`; the server-rendered FAQPage JSON-LD uses the same data. The Services page explains what a visitor should share during a consultation and which operational details must be confirmed directly.
+- **Local entity:** JSON-LD declares a single entity with Organization, LocalBusiness and BeautySalon types, plus a WebSite publisher reference. No logo, `sameAs`, phone, opening hours, coordinates, reviews or ratings are included without evidence.
+- **Google guidance:** Do not add schema, `llms.txt`, word counts or keyword variants merely to chase an AI score. Keep markup aligned with visible content and prioritize helpful, factual pages. Google Search Console and Bing Webmaster Tools are not yet connected.
+- **Monitoring:** Treat GEO score as a third-party technical/content-readiness indicator, not rank, traffic or AI citation measurement. Keep manual dated answer-engine observations separate.

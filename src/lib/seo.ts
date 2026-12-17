@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { business } from "@/config/business";
+import { homepageFaqItems } from "@/config/homepage-faq";
 
+const DEFAULT_SITE_ORIGIN = "https://velvet-salon-spa.noa660219.workers.dev";
 const socialImagePath = "/og-image.png";
 const socialImageAlt =
   "Velvet Salon and Spa, a considered hair and beauty experience in Seawoods, Navi Mumbai.";
@@ -13,9 +15,11 @@ export type PageMetadataInput = {
   indexable: boolean;
 };
 
-export function getSiteOrigin(): string | undefined {
-  const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (!configuredOrigin) return undefined;
+export function getSiteOrigin(): string {
+  // Use the owner-confirmed Cloudflare Worker URL when a build environment does
+  // not provide an explicit public origin. A verified custom domain can still
+  // override this with NEXT_PUBLIC_SITE_URL at build time.
+  const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL?.trim() || DEFAULT_SITE_ORIGIN;
 
   let parsed: URL;
   try {
@@ -44,43 +48,45 @@ export function getSiteOrigin(): string | undefined {
 
 export function buildPageMetadata(input: PageMetadataInput): Metadata {
   const origin = getSiteOrigin();
-  const pageUrl = origin ? new URL(input.path, `${origin}/`).toString() : undefined;
-  const imageUrl = origin ? new URL(socialImagePath, `${origin}/`).toString() : undefined;
-  const socialImage = imageUrl
-    ? [{ url: imageUrl, width: 1200, height: 630, alt: socialImageAlt }]
-    : undefined;
+  const pageUrl = new URL(input.path, `${origin}/`).toString();
+  const imageUrl = new URL(socialImagePath, `${origin}/`).toString();
+  const socialImage = [{ url: imageUrl, width: 1200, height: 630, alt: socialImageAlt }];
 
   return {
-    ...(origin ? { metadataBase: new URL(origin) } : {}),
+    metadataBase: new URL(origin),
     title: input.title,
     description: input.description,
-    alternates: input.indexable && pageUrl ? { canonical: pageUrl } : {},
+    alternates: input.indexable ? { canonical: pageUrl } : {},
     robots: { index: input.indexable, follow: true },
     openGraph: {
       title: input.title,
       description: input.description,
       siteName: business.name,
       type: input.type,
-      ...(pageUrl ? { url: pageUrl } : {}),
-      ...(socialImage ? { images: socialImage } : {}),
+      url: pageUrl,
+      images: socialImage,
     },
     twitter: {
       card: "summary_large_image",
       title: input.title,
       description: input.description,
-      ...(imageUrl ? { images: [imageUrl] } : {}),
+      images: [imageUrl],
     },
   };
 }
 
 export function createBusinessStructuredData(): Record<string, unknown> {
   const origin = getSiteOrigin();
-  const businessId = origin ? new URL("/#business", origin).toString() : undefined;
-  const siteUrl = origin ? new URL("/", origin).toString() : undefined;
+  const businessId = new URL("/#business", origin).toString();
+  const siteUrl = new URL("/", origin).toString();
   const localBusiness: Record<string, unknown> = {
-    "@type": "BeautySalon",
+    // One entity with both generic and salon-specific types. Do not create a
+    // second Organization with duplicate identity data.
+    "@type": ["Organization", "LocalBusiness", "BeautySalon"],
+    "@id": businessId,
     name: business.name,
     description: `${business.name} in ${business.address.addressLocality}, ${business.address.addressRegion}.`,
+    url: siteUrl,
     address: {
       "@type": "PostalAddress",
       streetAddress: business.address.streetAddress,
@@ -90,13 +96,7 @@ export function createBusinessStructuredData(): Record<string, unknown> {
       addressCountry: business.address.addressCountry,
     },
     hasMap: business.googleMapsUrl,
-    ...(businessId ? { "@id": businessId } : {}),
-    ...(siteUrl ? { url: siteUrl } : {}),
   };
-
-  if (!origin || !businessId || !siteUrl) {
-    return { "@context": "https://schema.org", ...localBusiness };
-  }
 
   return {
     "@context": "https://schema.org",
@@ -107,6 +107,7 @@ export function createBusinessStructuredData(): Record<string, unknown> {
         "@id": new URL("/#website", origin).toString(),
         name: business.name,
         url: siteUrl,
+        inLanguage: "en",
         publisher: { "@id": businessId },
       },
     ],
@@ -115,4 +116,26 @@ export function createBusinessStructuredData(): Record<string, unknown> {
 
 export function serializeJsonLd(value: Record<string, unknown>): string {
   return JSON.stringify(value).replace(/</g, "\\u003c");
+}
+
+
+/**
+ * A page-specific FAQ graph generated from the same Q&A rendered on the
+ * homepage. This is descriptive markup, not a promise of a Google rich result.
+ */
+export function createHomepageFaqStructuredData(): Record<string, unknown> {
+  const origin = getSiteOrigin();
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": new URL("/#homepage-faq", origin).toString(),
+    mainEntity: homepageFaqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
 }

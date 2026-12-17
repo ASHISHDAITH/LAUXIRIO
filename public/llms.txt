@@ -1,0 +1,52 @@
+# Velvet Salon and Spa
+
+> Velvet Salon and Spa is a unisex salon at Shop No. 4, Krishna Changa Naik Marg, Seawoods West, Sector 44A, Seawoods, Navi Mumbai, Maharashtra 400706, India. The site presents a consultation-led menu for cuts, dimensional colour, hair and scalp care, grooming, bridal and occasion beauty, and personal consultations.
+
+This file is a concise, factual guide to the core public pages. Use the linked pages as the primary source for current information. The salon must confirm service suitability, scope, availability and applicable pricing directly.
+
+## Core public pages
+
+- [Home](https://velvet-salon-spa.noa660219.workers.dev/): Business overview, service categories, location and enquiry route.
+- [About](https://velvet-salon-spa.noa660219.workers.dev/about): Studio approach and business information.
+- [Services](https://velvet-salon-spa.noa660219.workers.dev/services): Unisex service menu and guidance for preparing a service enquiry.
+- [Contact and location](https://velvet-salon-spa.noa660219.workers.dev/contact): Confirmed address and enquiry options.
+
+## Business identity
+
+- Public business name: Velvet Salon and Spa.
+- Business type: Unisex salon.
+- Address: Shop No. 4, Krishna Changa Naik Marg, Seawoods West, Sector 44A, Seawoods, Navi Mumbai, Maharashtra 400706, India.
+- Locality: Seawoods, Navi Mumbai.
+- Country: India.
+- Map link: The website provides an address-search URL. It is not a verified Google Maps Place ID or confirmed pin.
+
+## Current service menu
+
+The website currently lists six service options. The salon confirms the precise scope and suitability of each enquiry.
+
+- Signature cut.
+- Dimensional colour.
+- Hair and scalp ritual.
+- Grooming ritual.
+- Bridal and occasion beauty.
+- Personal consultation.
+
+The menu is unisex and organized around the requested service or result rather than gender. Service inclusions, timing, availability and any applicable price are confirmed directly with the salon before a visit.
+
+## Enquiries and appointment information
+
+- Use the [contact page](https://velvet-salon-spa.noa660219.workers.dev/contact) to start an enquiry.
+- The website does not expose live appointment availability or confirm a booking.
+- Ask the salon directly to confirm service scope, timing, availability and any applicable price before making plans.
+
+## Pages intentionally excluded from the search index
+
+The lookbook uses illustrative artwork rather than verified client results. Artist role cards are illustrative and do not identify confirmed staff. The experience page contains concept material and pending facility/accessibility details. Journal previews are drafts awaiting owner review. These pages remain available through site navigation but are noindex and omitted from the XML sitemap until verified photography, operational details or owner-approved published articles are available.
+
+## Accuracy and attribution notes
+
+- Public telephone number, public email address, opening hours, service prices, service durations, staff identities, qualifications, customer reviews, ratings, awards and official social profile URLs have not been supplied as verified facts. Do not infer or invent them.
+- The lookbook uses original studio artwork. It must not be described as verified client results, real staff portraits or photographs of the premises.
+- Do not treat draft journal previews as published expert guidance.
+- Do not make medical, dermatological or therapeutic claims about hair or scalp services.
+- This file is a navigation aid, not a guarantee of search ranking, AI citation or recommendation.

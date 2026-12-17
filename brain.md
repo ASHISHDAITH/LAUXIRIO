@@ -896,3 +896,62 @@ decisions. It references, and does not replace, `docs/DESIGN_SYSTEM.md`,
 - Reference synthesis is recorded in `docs/REFERENCE_DESIGN_ANALYSIS.md`; implementation scope in `docs/COMPLETE_EXPERIENCE_UPGRADE.md`; release checklist in `production/PHASE32_COMPLETE_EXPERIENCE_QA.md`.
 - Preserve all established facts and integration boundaries. No backend/Supabase/database/API/auth/payment/CRM/booking/env/deployment changes and no new dependencies.
 - Do not mark this phase production-ready until local lint, typecheck, tests, build, responsive browser QA and Vercel preview inspection are complete.
+
+
+## Phase 36 — Cloudflare-only hosting and Vercel cleanup (16 December 2026)
+
+- Owner confirmed that the live website is deployed on Cloudflare and that the Vercel project was deleted.
+- Cloudflare Workers via OpenNext is the repository's only deployment target. `wrangler.jsonc` is the deployment configuration; `npm run preview`, `npm run deploy` and `npm run upload` are the supported Wrangler scripts.
+- Removed the unused Vercel starter asset at `public/vercel.svg` and the obsolete `.vercel` ignore entry. No Vercel-specific config, deployment workflow or Vercel package dependency was used by the app.
+- Kept third-party skill attribution and historic phase reports intact; those references document upstream sources and prior decisions, not an active hosting integration.
+- GitHub's Vercel App installation and the repository Website/Homepage metadata are account/repository settings, not tracked source files. They must be checked separately. The production Cloudflare hostname is not present in the repository and must not be guessed for canonical metadata.
+- No app code, Cloudflare configuration, environment values, secrets, Supabase settings, routes, SEO configuration or production deployment settings were changed.
+
+
+## Phase 37 — editor-specific repository hygiene audit (16 December 2026)
+
+- Audited the complete recursive `main` tree for Kiro, Trae, Cursor, Windsurf, VS Code and JetBrains project configuration and file/folder names. No `.kiro/`, `.trae/`, `.cursor/`, Windsurf, `.vscode/` or `.idea/` files/folders were present.
+- No Kiro/Trae/Cursor files required deletion or path migration. The current reusable content is already in `AGENTS.md`, `.agents/agents/`, `.agents/skills/`, `.github/copilot-instructions.md`, `.github/agents/` and `.github/skills/`.
+- Documented these canonical paths in `.agents/skills/README.md` and `PROJECT_MEMORY.md`; removed editor-specific TRAE shell wording from current Copilot guidance while preserving the underlying quality-gate warning.
+- Updated the current release gate wording to refer to Cloudflare preview checks rather than a Vercel preview. Historic production reports retain tool names as audit context.
+- No application source, dependencies, build config, workflows, assets, Cloudflare config or production settings changed.
+
+
+## Phase 38 — live service discovery and legacy component cleanup (16 December 2026)
+
+- The live Services route imports `ServiceExplorer` from `src/components/InteractiveSections.tsx`. The duplicate `ServiceExplorer.tsx`, `ServiceExplorerClient.tsx` and `ServiceExplorerLoading.tsx` files were unreferenced and removed.
+- Service category buttons expose category and result counts in their accessible names. The concise result count is a single atomic status region; the full service list is not a live region. A visible, keyboard-operable `Show all services` reset appears for active filters.
+- Added `tests/unit/service-explorer.test.tsx` for category labels/counts, filter results, reset behaviour, status announcements and the unconfigured `/contact` fallback for each service enquiry.
+- Removed duplicate legacy `SiteHeader.tsx` (active header: `SiteChrome.tsx`) and `BeautyScene.tsx` (active hero scene: `SalonHeroScene.tsx`), plus the now-unused `.scene-fallback` CSS. The active `.salon-scene-fallback` remains.
+- Added ignore rules for private `*.key`, `*.secret` and `*.bak` files. Wrangler rules remain unchanged and no Vercel artefacts were reintroduced.
+- Updated current agent/design/search guidance to describe WhatsApp click-to-chat and `/contact` fallback; there is no website booking form or schedule.
+- No dependencies, APIs, database/Supabase policies, auth, payment, CRM, Cloudflare configuration, environment secrets or production deployment changed.
+
+
+## Phase 39 — navigation refinement follow-up (16 December 2026)
+
+- Improved current-route recognition in `SiteChrome.tsx` so nested article pages keep their parent navigation item active.
+- Mobile/tablet menu opening now locks background scrolling and releases the previous body overflow value on close; Escape returns focus to the menu trigger.
+- Desktop menu state does not lock document scrolling. Regression tests are in `tests/unit/site-chrome.test.tsx`.
+
+
+## Phase 39 — production origin, entity schema and daily report correction (17 December 2026)
+
+- The first live Cloudflare GEO audit on 16 December 2026 crawled 4/4 pages (59/100 fair) but exposed a build-time origin omission: live canonical was null, `robots.txt` advertised no sitemap, and JSON-LD contained only BeautySalon/PostalAddress without a WebSite node. The public `/llms.txt` returned 404 because the Worker had not yet been redeployed with the merged file.
+- `src/lib/seo.ts` now uses the owner-confirmed Worker origin as a safe production fallback. An explicitly supplied, validated `NEXT_PUBLIC_SITE_URL` remains the override for a verified custom domain or preview deployment.
+- The business JSON-LD uses one linked entity node with both Organization and BeautySalon types plus a WebSite node. It deliberately omits unverified logo, social profiles, telephone, opening hours, prices, reviews and coordinates.
+- `robots.ts` always publishes the absolute sitemap URL; `sitemap.ts` emits absolute URLs using the same origin.
+- Daily Markdown reporting now surfaces the separate `llms-txt.json` response and schema-validation verdict/types so 404s and schema results cannot be hidden inside raw artifacts.
+- Added unit coverage for fallback canonicals, entity graph identity, report contents and missing evidence.
+- Source change only: no Cloudflare deployment was performed by the repository editor. The fixes become live after an authenticated Worker deployment and must then be confirmed by a fresh live audit.
+
+
+## Phase 40 — AEO/GEO/SEO final polish (17 December 2026)
+
+- Updated indexation policy: only Home, About, Services and Contact are indexable. Gallery, Artists, Experience, Journal and Privacy remain reachable but use `noindex,follow` and are excluded from the sitemap while they are illustrative, incomplete, draft or support-only.
+- Services metadata now explicitly describes the unisex salon service intent in Seawoods, Navi Mumbai. The Services page includes a short consultation guide: share desired result, current routine and confirm scope/inclusions/timing/availability/price directly.
+- Homepage FAQ data is centralized in `src/config/homepage-faq.ts`; the same five questions/answers render as visible details and as server-rendered FAQPage JSON-LD. The FAQ markup is descriptive only and makes no promise of Google FAQ rich results.
+- Business JSON-LD now declares one linked node as Organization + LocalBusiness + BeautySalon, plus a WebSite node pointing to the same business entity. No fabricated logo, sameAs, telephone, opening hours, coordinates, service prices, reviews or ratings.
+- SEO audit checks the explicit entity types, stable business @id, WebSite publisher reference and completeness of the visible FAQ structured data.
+- `public/llms.txt` now prioritizes the four search-ready pages and clearly identifies draft/illustrative pages as excluded from the index.
+- Google Search Console and Bing Webmaster Tools are still owner-side setup tasks. Do not infer actual rankings, impressions or AI citations from the GEO score.

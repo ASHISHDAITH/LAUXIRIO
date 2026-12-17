@@ -2,6 +2,24 @@
 
 Curated, attribution-preserving agent guidance for the Velvet Salon & Spa frontend.
 
+## Repository instruction and tooling layout
+
+This project keeps agent guidance in shared, repository-owned locations rather than storing editor-specific copies:
+
+| Path | Purpose | Keep / update when |
+|---|---|---|
+| `AGENTS.md` | Root project guidance and generated Next.js agent rules | Framework-wide or repository-wide conventions change |
+| `.agents/agents/` | Provider-neutral specialist playbooks | A reusable project role or review procedure changes |
+| `.agents/skills/` | Provider-neutral task skills used during implementation | A reusable design, engineering or SEO skill changes |
+| `.github/copilot-instructions.md` | GitHub Copilot repository instructions | GitHub Copilot needs current repository-specific constraints |
+| `.github/agents/` | GitHub Copilot specialist agents | A Copilot agent role changes |
+| `.github/skills/` | GitHub Copilot task skills, references and provenance | A Copilot skill or its upstream provenance changes |
+| `.github/workflows/` | GitHub Actions quality checks | CI verification changes |
+
+Do not create parallel copies under editor-specific paths. No Kiro `.kiro/`, Trae `.trae/`, Cursor `.cursor/`, Windsurf, VS Code `.vscode/` or JetBrains `.idea/` project configuration was present in the audited `main` tree on 16 December 2026. No useful file needed to be moved. If an editor-specific folder is introduced later, review each file individually: migrate generally useful guidance into the paths above, update every reference, then remove only the redundant editor-specific copy.
+
+Historical production reports may name the tool or shell that was used at that time. Keep those records for audit traceability; do not treat them as active editor integrations.
+
 ## Included skill families
 
 | Skill | Purpose | Upstream |
@@ -55,3 +73,15 @@ Use each `SKILL.md` as task-specific guidance. Consult reference files when need
 - `vendor/haar-ui-reference/ADAPTATION.md` — project-specific notes for using HAAR's arch and editorial UI ideas without importing its backend or booking dependencies.
 
 This is a UI-only reference import, not a full HAAR template clone.
+
+
+## Search visibility
+
+| Skill | Purpose | Upstream |
+|---|---|---|
+| geo-search-audit | Deterministic live crawl, AEO/GEO readiness, crawler-policy interpretation and historical comparison | https://github.com/seo-skills/geo-audit-skill (MIT CLI, v1.2.1 pinned) |
+
+- Local operating instructions: `geo-search-audit/SKILL.md`.
+- Daily specialist agent: `../agents/daily-search-visibility-auditor.md`.
+- Daily GitHub Actions evidence: `reports/search-visibility/` artifact, produced by `.github/workflows/search-visibility-daily.yml`.
+- The scheduled workflow uses no AI-provider keys and never calls paid assistant APIs.

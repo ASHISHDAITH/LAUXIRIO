@@ -3,7 +3,7 @@ name: modern-search-cluster
 description: >-
   Orchestrates the five-system, 31-component Modern Search Cluster for Velvet Salon and Spa:
   SEO, AEO, GEO, AIO and SXO. Load whenever Copilot changes public content, routes, business facts,
-  metadata, schema, crawlability, images, internal links, booking UX, performance, or when the user
+  metadata, schema, crawlability, images, internal links, WhatsApp enquiry UX, performance, or when the user
   requests a search/AI visibility audit. Coordinates discoverability and selected AEO Toolkit skills.
 ---
 
@@ -37,7 +37,7 @@ Do not run unrelated work on all 31 components for a small edit. Use impact-base
 - Do not run online crawler/URL-fetch helper scripts automatically in CI. Use local/offline modes for routine checks; external probing requires an explicit request and scope.
 - Search Console, Bing Webmaster Tools, Google Business Profile, external citation data and field Core Web Vitals require real account/data access. Mark them OWNER ACTION or NOT MEASURED until evidence is supplied.
 - Keep the stylized GLB clearly identified as a concept, not actual salon staff, clients or premises.
-- Preserve all booking, service, media-rights and AESTHENIXtech footer behavior.
+- Preserve the WhatsApp-only enquiry flow, service content, media-rights disclosures and AESTHENIXtech footer behavior.
 
 ## Status rules
 

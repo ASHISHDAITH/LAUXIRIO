@@ -40,4 +40,14 @@ The website currently contains the owner-confirmed business name and address. Th
 
 ## Required owner inputs
 
-The website currently lacks a verified production domain, public telephone, public email, opening hours, exact Maps place pin, confirmed public social profiles and review-platform records.
+The site currently uses the owner-confirmed Cloudflare Worker origin; a custom domain has not been verified. Public telephone, public email, opening hours, exact Maps place pin/Place ID, confirmed public social profiles and review-platform records remain outstanding.
+
+
+## Search Console and AI-search measurement
+
+- [ ] Verify the production Worker origin in Google Search Console (or verify the custom domain after one is confirmed).
+- [ ] Submit `https://velvet-salon-spa.noa660219.workers.dev/sitemap.xml` after the current Worker build is deployed.
+- [ ] Review Page Indexing and URL Inspection for the four intended indexable routes.
+- [ ] Check the Google Search Console performance reports, including any available generative-AI reporting for the property; do not infer impressions or citations from the GEO CLI score.
+- [ ] Verify the site in Bing Webmaster Tools and submit the same sitemap.
+- [ ] Confirm that the CDN/WAF serves the site to the published search crawler IP ranges. A permissive robots.txt alone does not prove fetch access.

@@ -68,7 +68,7 @@ readable solid surface once it detaches from the hero; communicates "you have
 left the cover."
 
 ### 5 — Accent action hover
-`.primary-button` / `.nav-book` invert from an `--accent` fill to transparent,
+`.primary-button` / `.nav-inquiry` invert from an `--accent` fill to transparent,
 swap label to `--text-inverse`, and lift by `translateY(-2px)` over .25–.3s.
 **Purpose:** confirm the primary action is interactive; the lift is the press
 affordance.

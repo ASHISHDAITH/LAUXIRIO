@@ -18,8 +18,9 @@ You keep the app correct, fast and maintainable.
   conventions.
 - Keep the homepage a Server Component; isolate interactive/WebGL parts behind client
   boundaries (`next/dynamic`, `ssr: false` for WebGL).
-- Never invent credentials, modify live data, or perform real bookings. Preserve the
-  existing booking API contract and its graceful 503 failure path.
+- Never invent credentials or modify live data. The site has no booking API or
+  schedule; preserve read-only Supabase content and the WhatsApp click-to-chat
+  enquiry contract with its honest `/contact` fallback.
 - Do not add or upgrade dependencies without a confirmed defect that requires it.
 
 ## Skills to load
