@@ -4,9 +4,9 @@
 **Branch:** `frontend/premium-editorial-redesign`  
 **Status:** NOT READY FOR COMMERCIAL MEDIA RELEASE
 
-This is a branch-level summary of the photographic catalogue. Regenerate the detailed file by running `npm run audit:media` in the repository before merge/release.
+This is a branch-level summary of the current photo catalogue. Regenerate the detailed placement report by running `npm run audit:media` before merge/release.
 
-## Current photo sources
+## Distinct photographic sources
 
 | Asset | Creator | Source page | Platform license | Current status |
 |---|---|---|---|---|
@@ -16,21 +16,26 @@ This is a branch-level summary of the photographic catalogue. Regenerate the det
 | Pexels 2504952 | Rene Terp | [Pexels](https://www.pexels.com/photo/woman-styling-hair-of-customer-2504952/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
 | Pexels 10024237 | Alex Urezkov | [Pexels](https://www.pexels.com/photo/a-barber-drying-the-hair-of-a-customer-using-blow-dryer-10024237/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
 | Pexels 7750130 | Max Vakhtbovych | [Pexels](https://www.pexels.com/photo/wide-shot-of-a-hair-salon-7750130/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
+| Pexels 37472879 | Alexander Mass | [Pexels](https://www.pexels.com/photo/bride-getting-ready-with-elegant-hairdo-37472879/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
+| Pexels 7128583 | cottonbro studio | [Pexels](https://www.pexels.com/photo/close-up-photo-of-hair-styling-7128583/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
+| Pexels 32894759 | Ayumi Photo | [Pexels](https://www.pexels.com/photo/elegant-hairstyle-preparation-in-a-salon-setting-32894759/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
+| Pexels 29546551 | Doğan Alpaslan Demir | [Pexels](https://www.pexels.com/photo/close-up-of-hair-coloring-process-in-salon-29546551/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
+| Pexels 4625645 | Antoni Shkraba | [Pexels](https://www.pexels.com/photo/a-man-doing-a-haircut-on-his-client-4625645/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
 
 ## Required disclosures
 
 - Stock portraits do not depict confirmed Velvet Salon and Spa employees, customers or endorsers.
 - Stock service/process photography does not show verified Velvet client work or finished client results.
 - The stock interior image is not the actual Seawoods premises.
-- Artist roles are placeholders until real staff identities, biographies and consent are supplied.
+- Artist role labels are not staff profiles; publish named profiles only after identities, biographies and consent are supplied.
 
 ## Pending before commercial release
 
 1. Verify the applicable model/property releases and context-specific permissions.
 2. Obtain owner approval for the final image selection and placements.
-3. Replace stock artist and team images with approved real staff portraits.
+3. Replace stock artist/team images with approved real staff portraits.
 4. Replace the interior reference with owner-approved photographs of the actual premises.
-5. Replace service/lookbook reference images with actual salon work only when the salon holds the required client consent and image rights.
-6. Run `npm run audit:media` and retain the generated report.
+5. Replace service/lookbook references with real salon work only when the required client consent and image rights are held.
+6. Run `npm run audit:media` and retain the generated detailed report.
 
-The previous generated report that listed 22 SVG assets as approved-owned is historical and does not describe this branch's current photographic media mapping.
+The former generated report that listed 22 SVG assets as approved-owned is historical and does not describe this branch's current photographic media mapping.
