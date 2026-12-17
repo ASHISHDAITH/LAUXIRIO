@@ -951,7 +951,7 @@ decisions. It references, and does not replace, `docs/DESIGN_SYSTEM.md`,
 ## Phase 40 — AEO/GEO/SEO final polish (17 December 2026)
 
 - Updated indexation policy: only Home, About, Services and Contact are indexable. Gallery, Artists, Experience, Journal and Privacy remain reachable but use `noindex,follow` and are excluded from the sitemap while they are illustrative, incomplete, draft or support-only.
-- Services metadata now explicitly describes the unisex salon service intent in Seawoods, Navi Mumbai. The Services page includes a short consultation guide: share desired result, current routine and confirm scope/inclusions/timing/availability/price directly.
+- Phase 40 originally described unisex service intent; that audience statement is superseded by Phase 41’s owner correction to a ladies’ salon. The consultation guidance remains valid.
 - Homepage FAQ data is centralized in `src/config/homepage-faq.ts`; the same five questions/answers render as visible details and as server-rendered FAQPage JSON-LD. The FAQ markup is descriptive only and makes no promise of Google FAQ rich results.
 - Business JSON-LD now declares one linked node as Organization + LocalBusiness + BeautySalon, plus a WebSite node pointing to the same business entity. No fabricated logo, sameAs, telephone, opening hours, coordinates, service prices, reviews or ratings.
 - SEO audit checks the explicit entity types, stable business @id, WebSite publisher reference and completeness of the visible FAQ structured data.
