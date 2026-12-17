@@ -188,7 +188,7 @@ Defined in [`.env.example`](./.env.example). Both Supabase and WhatsApp can rema
 | `/about` | SSG | Brand philosophy and promise |
 | `/journal` | SSG | Editorial journal index |
 | `/journal/[slug]` | SSG | Editorial preview detail with related stories (`noindex` while draft) |
-| `/contact` | SSG | Owner-confirmed Seawoods address, Google Maps search link, and WhatsApp CTA |
+| `/contact` | SSG | Owner-confirmed Seawoods address, Google Maps business listing and WhatsApp CTA |
 | `/privacy` | SSG | Zero-storage WhatsApp enquiry privacy summary |
 | `/booking` | Redirect | **Retired** — permanent redirect to `/contact` |
 | `/api/health` | Dynamic | Coarse health probe (`status`, `content`, `whatsapp`); never leaks credentials |
@@ -297,7 +297,7 @@ flowchart LR
 - **Verified engineering results:** `npm run lint` (0 errors), `npm run typecheck` (0 errors), `npm run test` (28/28 passed), and `npm run build` (19 static pages) pass cleanly.
 - **Known technical issues:** `tests/e2e/webgl.spec.ts` fails in headless Chromium on Windows (`8 failed, 2 passed`), and `npm run audit:media` reports 15 pre-existing structural errors on Pexels placeholder entries in `src/config/media.ts`.
 - **Owner configuration pending:** Verified WhatsApp number, client Supabase project URL & publishable key, confirmed `NEXT_PUBLIC_SITE_URL`, and CSP enforcement decision (`Report-Only` vs. enforced).
-- **Media & business details pending:** Owner-approved photography (with rights/consent evidence), telephone, email, opening hours, staff identities, and service prices/durations.
+- **Media & business details pending:** Owner-approved photography (with rights/consent evidence), telephone, email, staff identities, and service prices/durations. Listed hours are daily 11:30 AM–8:00 PM.
 
 ---
 
