@@ -58,7 +58,7 @@ const pageContent: Record<string, {
   contact: {
     eyebrow: "Contact",
     title: "Start a conversation.",
-    copy: "Visit Velvet Salon and Spa at the owner-confirmed Seawoods address below. Enquiries are handled directly on WhatsApp; telephone, email and opening details have not been provided.",
+    copy: "Visit Velvet Salon and Spa at the Seawoods address below. The Google Maps listing shows daily opening hours of 11:30 AM–8:00 PM. Enquiries are handled directly on WhatsApp; a public telephone number and email have not been provided.",
     sections: [
       ["Enquiries", "Send a short message on WhatsApp and the studio replies from its own WhatsApp. Nothing is stored on this website."],
     ],
