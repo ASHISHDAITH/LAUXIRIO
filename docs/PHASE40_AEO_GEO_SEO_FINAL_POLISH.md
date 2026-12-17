@@ -1,5 +1,8 @@
 # Phase 40 — AEO/GEO/SEO final polish
 
+> **Historical brief notice (17 December 2026):** This document records an earlier planning brief that described Velvet Salon and Spa as unisex. The owner has since clarified that the business is a ladies’ / women-focused hair and beauty salon, not a unisex salon. Current requirements are in `docs/BRAND_ENTITY_FACTS.md`, `src/config/business.ts` and `PROJECT_MEMORY.md`.
+
+
 **Date:** 17 December 2026  
 **Repository base:** `3d6f349a4ac450724905678cca99837fb3e1ae3a`  
 **Production origin:** `https://velvet-salon-spa.noa660219.workers.dev`
