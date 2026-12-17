@@ -427,11 +427,11 @@ export const media = {
       ["Homepage service card: signature cut; illustrative stock only", "Services menu: signature cut; illustrative stock only"],
     ),
     pexelsArtwork(
-      "dimensional-colour-29189919",
-      "https://images.pexels.com/photos/29189919/pexels-photo-29189919.jpeg?cs=srgb&dl=pexels-sie7e-29189919.jpg&fm=jpg",
-      "SIE7E (Pexels contributor)",
-      "https://www.pexels.com/photo/professional-hair-styling-session-in-salon-29189919/",
-      "Professional applying hair colour during a salon styling session. Pexels stock image; not a Velvet client or completed service result.",
+      "dimensional-colour-29555677",
+      "https://images.pexels.com/photos/29555677/pexels-photo-29555677.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "Doğan Alpaslan Demir (Pexels contributor)",
+      "https://www.pexels.com/photo/professional-hair-coloring-session-in-salon-29555677/",
+      "Illustrative stock photograph of a hairdresser applying colour with foils in a salon; not a Velvet client or completed service result.",
       ["Homepage service card: dimensional colour; illustrative stock only", "Services menu: dimensional colour; illustrative stock only"],
     ),
     pexelsArtwork(
