@@ -143,7 +143,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
           <div className="footer-column">
             <p>Hours</p>
             {openingHours || business.openingHoursDisplay ? (
-              <span>{openingHours || business.openingHoursDisplay}</span>
+              <span>{business.openingHoursDisplay || openingHours}</span>
             ) : (
               <span>Schedule details will be published after verification.</span>
             )}
