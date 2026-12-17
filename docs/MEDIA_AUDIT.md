@@ -11,18 +11,15 @@ This is a branch-level summary of the current photo catalogue. Regenerate the de
 | Asset | Creator | Source page | Platform license | Current status |
 |---|---|---|---|---|
 | Pexels 29991415 | Antonio Friedemann | [Pexels](https://www.pexels.com/photo/elegant-portrait-of-a-woman-with-long-dark-hair-29991415/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
-| Pexels 9992816 | Alex Urezkov | [Pexels](https://www.pexels.com/photo/a-man-having-a-haircut-9992816/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
-| Pexels 9992818 | Alex Urezkov | [Pexels](https://www.pexels.com/photo/a-man-having-a-haircut-in-a-barber-shop-9992818/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
-| Pexels 29555677 | Doğan Alpaslan Demir | [Pexels](https://www.pexels.com/photo/professional-hair-coloring-session-in-salon-29555677/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
+| Pexels 17784000 | Alex Ozerov-Meyer | [Pexels](https://www.pexels.com/photo/woman-holding-comb-and-scissors-17784000/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
 | Pexels 29189919 | SIE7E | [Pexels](https://www.pexels.com/photo/professional-hair-styling-session-in-salon-29189919/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
 | Pexels 2504952 | Rene Terp | [Pexels](https://www.pexels.com/photo/woman-styling-hair-of-customer-2504952/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
-| Pexels 10024237 | Alex Urezkov | [Pexels](https://www.pexels.com/photo/a-barber-drying-the-hair-of-a-customer-using-blow-dryer-10024237/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
 | Pexels 7750130 | Max Vakhtbovych | [Pexels](https://www.pexels.com/photo/wide-shot-of-a-hair-salon-7750130/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
 | Pexels 37472879 | Alexander Mass | [Pexels](https://www.pexels.com/photo/bride-getting-ready-with-elegant-hairdo-37472879/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
 | Pexels 7128583 | cottonbro studio | [Pexels](https://www.pexels.com/photo/close-up-photo-of-hair-styling-7128583/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
 | Pexels 32894759 | Ayumi Photo | [Pexels](https://www.pexels.com/photo/elegant-hairstyle-preparation-in-a-salon-setting-32894759/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
 | Pexels 29546551 | Doğan Alpaslan Demir | [Pexels](https://www.pexels.com/photo/close-up-of-hair-coloring-process-in-salon-29546551/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
-| Pexels 4625645 | Antoni Shkraba | [Pexels](https://www.pexels.com/photo/a-man-doing-a-haircut-on-his-client-4625645/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
+| Pexels 19239103 | Farhad Ibrahimzade | [Pexels](https://www.pexels.com/photo/young-beautiful-woman-having-her-hair-cut-at-the-hairdresser-scissors-cut-the-girls-hair-19239103/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
 
 ## Required disclosures
 
