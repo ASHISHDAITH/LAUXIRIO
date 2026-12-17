@@ -413,13 +413,13 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
               <article>
                 <h3>Opening hours</h3>
                 <p>
-                  ${business.openingHoursDisplay} as listed on Google Maps. Please check the listing before travelling.
+                  {business.openingHoursDisplay} as listed on Google Maps. Please check the listing before travelling.
                 </p>
               </article>
               <article>
                 <h3>Studio address</h3>
                 <p>
-                  Velvet Salon and Spa is at the owner-confirmed Seawoods West address shown above. Use the directions link to open it in Google Maps.
+                  Velvet Salon and Spa is at the owner-confirmed Seawoods West address shown above. Use the listing link above to open Velvet Salon and Spa on Google Maps.
                 </p>
               </article>
             </div>
