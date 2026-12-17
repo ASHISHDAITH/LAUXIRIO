@@ -98,10 +98,10 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
     return (
       <main id="main" tabIndex={-1} className="inner-page">
         <InnerHero
-          eyebrow="The menu · Unisex hair, beauty & grooming"
+          eyebrow="The menu · Women’s hair & beauty"
           image={media.hero.campaignPortrait}
           className="service-page-hero"
-          description="Explore cuts, colour, texture, care, grooming and occasion styling. We confirm the right service, scope, timing and pricing with you before your visit."
+          description="Explore haircuts, colour, hair and scalp care, and bridal or occasion styling. We confirm service suitability, scope, timing and pricing with you before your visit."
           disclosure="Illustrative Pexels stock portrait · not a Velvet client or team member"
           actions={
             <Link className="inner-hero-action" href="#service-menu">
@@ -116,9 +116,9 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
           <p className="eyebrow">Before you enquire</p>
           <h2 id="service-consultation-title">Make the consultation useful.</h2>
           <p className="lead">
-            The menu is unisex and organised around the result you have in mind. A clear
-            starting point helps the salon discuss a suitable service and confirm its
-            practical details with you.
+            Velvet is a women’s hair and beauty salon. A clear starting point helps
+            the team understand your preferred style, hair routine and product needs
+            before confirming the service details with you.
           </p>
           <div className="story-content-grid">
             <article>
@@ -133,8 +133,8 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
               <h2>2. Explain your current routine.</h2>
               <p>
                 Share how you currently wear and maintain your hair, what you would like
-                to keep, and what you want to change. This gives the salon context for
-                discussing cut, colour, care or styling options.
+                to keep, and what you want to change. Mention sensitivities or product
+                preferences so the salon can discuss suitable options with you.
               </p>
             </article>
             <article>
