@@ -173,6 +173,7 @@ function pexelsArtwork(
   sourceUrl: string,
   alt: string,
   intendedPlacement: string[],
+  acquisitionDate = "2026-12-14",
 ): MediaImage {
   return {
     id: `pexels-${artwork}`,
@@ -187,7 +188,7 @@ function pexelsArtwork(
       "Pexels source page identifies the image as Free to use.",
       "Separate model/property release and endorsement review remain pending; use only as illustrative stock imagery.",
     ],
-    acquisitionDate: "2026-12-14",
+    acquisitionDate,
     intendedPlacement,
     status: "licensed-review-pending",
   };
@@ -431,8 +432,9 @@ export const media = {
       "https://images.pexels.com/photos/29555677/pexels-photo-29555677.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "Doğan Alpaslan Demir (Pexels contributor)",
       "https://www.pexels.com/photo/professional-hair-coloring-session-in-salon-29555677/",
-      "Illustrative stock photograph of a hairdresser applying colour with foils in a salon; not a Velvet client or completed service result.",
+      "Illustrative stock photograph of a hairdresser applying colour with foils in a salon; not a Velvet service result.",
       ["Homepage service card: dimensional colour; illustrative stock only", "Services menu: dimensional colour; illustrative stock only"],
+      "2026-12-17",
     ),
     pexelsArtwork(
       "hair-care-2504952",
