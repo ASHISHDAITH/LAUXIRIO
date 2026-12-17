@@ -84,3 +84,13 @@
 - The global business graph declares Organization, LocalBusiness and BeautySalon as one entity; WebSite publisher references the same stable business `@id`.
 - SEO audit checks the linked entity graph and FAQ schema. No unverified logo, social profile, hours, phone, geo, price, rating or review fields are added.
 - GSC/Bing Webmaster verification and profile ownership remain owner-side tasks; automated GEO scores are not rankings or AI citations.
+
+## Business identity correction — 17 December 2026
+
+The owner clarified that Velvet Salon and Spa is a **ladies’ / women-focused hair and beauty salon**, not a unisex salon. This correction supersedes earlier unisex language in historic plans and project notes.
+
+- Use `src/config/business.ts` as the canonical business source: audience Women, Beauty salon category, Seawoods address, daily listed hours 11:30 AM–8:00 PM and owner-provided Google Maps share link `https://share.google/KMmaQpsQDrFtdXTSc`.
+- Current public service menu is Signature cut, Dimensional colour, Hair & scalp ritual, Bridal & occasion beauty and Personal consultation. Do not restore the older grooming/barber service.
+- Frontend Supabase content mapping excludes unisex, men’s, male, gents, barbering, beard and grooming-only content. Preserve the corrected word-boundary regex.
+- Keep page copy, SEO metadata, structured-data description, footer, `llms.txt`, AEO context and image direction consistent with the ladies salon identity.
+- Do not invent public phone/email, staff identities, customer ratings/reviews, prices or service durations.
