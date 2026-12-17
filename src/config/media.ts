@@ -62,8 +62,8 @@ const PHOTO_REFERENCES: Record<PhotoKey, {
   },
   portrait: {
     src: "https://images.pexels.com/photos/29991415/pexels-photo-29991415.jpeg?cs=srgb&dl=pexels-toni-29991415.jpg&fm=jpg",
-    creator: "Toni (Pexels contributor)",
-    sourceUrl: "https://www.pexels.com/photo/29991415/",
+    creator: "Antonio Friedemann (Pexels contributor)",
+    sourceUrl: "https://www.pexels.com/photo/elegant-portrait-of-a-woman-with-long-dark-hair-29991415/",
     alt: "Illustrative editorial portrait of a woman with long dark hair; not a Velvet stylist, customer or client result.",
     acquiredAt: "2026-12-14",
   },
@@ -138,7 +138,7 @@ function artworkPhotoKey(artwork: string, placement: string): PhotoKey {
     "gallery-styling": "styling",
     "gallery-portrait": "portrait",
     "gallery-colour-study": "colour",
-    "studio-detail": "studio",
+    "studio-detail": "styling",
     "gallery-grooming": "groomingDetail",
     "studio-interior": "studio",
   };
