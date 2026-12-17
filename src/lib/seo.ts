@@ -96,6 +96,14 @@ export function createBusinessStructuredData(): Record<string, unknown> {
       addressCountry: business.address.addressCountry,
     },
     hasMap: business.googleMapsUrl,
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: business.openingHoursSpecification.dayOfWeek.map(
+        (day) => `https://schema.org/${day}`,
+      ),
+      opens: business.openingHoursSpecification.opens,
+      closes: business.openingHoursSpecification.closes,
+    },
   };
 
   return {
