@@ -19,7 +19,6 @@ function serviceImageFor(service: SiteService): MediaImage {
   if (/signature.?cut|hair.?cut|cutting/.test(key)) return media.homepageServices[0];
   if (/colour|color|balayage|highlight/.test(key)) return media.homepageServices[1];
   if (/scalp|treatment|texture|hair.?care/.test(key)) return media.homepageServices[2];
-  if (/groom|barber|beard/.test(key)) return media.homepageServices[3];
 
   // Never render uploaded SVG artwork in the photographic catalogue.
   if (/\.svg(?:$|[?#])/i.test(service.image.src)) return media.homepageServices[0];
