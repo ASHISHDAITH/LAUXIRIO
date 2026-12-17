@@ -45,7 +45,7 @@ The frontend now maps the media catalogue to raster Pexels photographs rather th
 | Colour application | [Pexels photo 29189919](https://www.pexels.com/photo/professional-hair-styling-session-in-salon-29189919/) |
 | Hair finishing / care | [Pexels photo 2504952](https://www.pexels.com/photo/woman-styling-hair-of-customer-2504952/) |
 | Barber finishing | [Pexels photo 10024237](https://www.pexels.com/photo/a-barber-drying-the-hair-of-a-customer-using-blow-dryer-10024237/) |
-| Salon interior reference | [Pexels photo 7750130](https://www.pexels.com/photo/wide-shot-of-a-hair-salon-7750130/) |
+| Salon interior reference | [Pexels photo 7750130](https://www.pexels.com/photo/wide-shot-of-a-hair-salon-7750130/) |\n| Bridal / occasion styling | [Pexels photo 37472879](https://www.pexels.com/photo/bride-getting-ready-with-elegant-hairdo-37472879/) |\n| Curl / texture styling | [Pexels photo 7128583](https://www.pexels.com/photo/close-up-photo-of-hair-styling-7128583/) |\n| Finished updo / styling | [Pexels photo 32894759](https://www.pexels.com/photo/elegant-hairstyle-preparation-in-a-salon-setting-32894759/) |\n| Close-up colour process | [Pexels photo 29546551](https://www.pexels.com/photo/close-up-of-hair-coloring-process-in-salon-29546551/) |\n| Beard / barbering detail | [Pexels photo 4625645](https://www.pexels.com/photo/a-man-doing-a-haircut-on-his-client-4625645/) |
 
 These are illustrative stock photographs. They are not Velvet staff, client work, completed results, customer testimonials or the actual Seawoods premises. Their records remain `licensed-review-pending` while release/endorsement checks and owner approval are outstanding. Do not promote them to approved production assets without supporting rights evidence.
 
