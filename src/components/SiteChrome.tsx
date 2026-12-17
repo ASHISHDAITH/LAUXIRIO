@@ -122,7 +122,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
               href={business.googleMapsUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label={`Get directions to ${business.name}; opens a Google Maps address search`}
+              aria-label={`View ${business.name} on Google Maps`}
             >
               Get Directions
             </a>
