@@ -1,5 +1,8 @@
 # Reference design analysis — Velvet Salon and Spa
 
+> **Historical brief notice (17 December 2026):** This document records an earlier planning brief that described Velvet Salon and Spa as unisex. The owner has since clarified that the business is a ladies’ / women-focused hair and beauty salon, not a unisex salon. Current requirements are in `docs/BRAND_ENTITY_FACTS.md`, `src/config/business.ts` and `PROJECT_MEMORY.md`.
+
+
 ## Source basis
 
 This document synthesizes the supplied *World-Class Luxury Unisex Salon Website* master prompt, *Dark Luxury / Immersive 3D Salon* brief, and *Global Top 50 Luxury Salon Website Benchmark*, alongside the repository's Phase 30 and Phase 31 decisions.
