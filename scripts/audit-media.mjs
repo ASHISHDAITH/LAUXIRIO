@@ -14,7 +14,9 @@ const acceptedStatuses = new Set([
 ]);
 const approvedStatuses = new Set(["approved-owned", "approved-licensed"]);
 const rightsReviewPendingStatuses = new Set(["licensed-review-pending"]);
-const localMediaStatuses = new Set([...approvedStatuses, ...rightsReviewPendingStatuses]);
+// Approved assets must be hosted locally. Rights-review-pending stock may
+// remain on its HTTPS source during design review, but it is never production-ready.
+const localMediaStatuses = approvedStatuses;
 const requiredMetadata = [
   ["creator", "creator"],
   ["sourceUrl", "source page"],
@@ -234,7 +236,7 @@ async function inspectAssets() {
         errors.push(`${assetId}: external media must use HTTPS.`);
       }
       if (localMediaStatuses.has(asset.status)) {
-        errors.push(`${assetId}: licensed or approved media must use a local /media/ path.`);
+        errors.push(`${assetId}: approved media must use a local /media/ path.`);
       }
       if (source) {
         recordSourceReference(duplicateSources, `${source.host}${source.pathname}`, location, assetId);
