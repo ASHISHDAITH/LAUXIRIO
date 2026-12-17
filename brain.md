@@ -7,10 +7,12 @@ decisions. It references, and does not replace, `docs/DESIGN_SYSTEM.md`,
 ## Brand facts (do not invent beyond these)
 
 - Public name: **Velvet Salon and Spa** (`src/config/business.ts`).
+- Audience: **Women**. Velvet is a ladies’ hair and beauty salon and spa, not a unisex salon.
 - Address: Shop No. 4, Krishna Changa Naik Marg, Seawoods West, Sector 44A,
-  Seawoods, Navi Mumbai, Maharashtra 400706, India. The Maps link is an **address
-  search**, not a verified place pin.
-- No phone, email, opening hours, staff identities, prices or ratings are asserted.
+  Seawoods, Navi Mumbai, Maharashtra 400706, India.
+- Google Maps listing: owner-provided share link in `src/config/business.ts`; it matches the business name and address.
+- Listed opening hours: Daily, 11:30 AM–8:00 PM.
+- No public phone, email, named staff, prices or ratings are approved for site copy.
 
 ## Design language
 
@@ -955,3 +957,14 @@ decisions. It references, and does not replace, `docs/DESIGN_SYSTEM.md`,
 - SEO audit checks the explicit entity types, stable business @id, WebSite publisher reference and completeness of the visible FAQ structured data.
 - `public/llms.txt` now prioritizes the four search-ready pages and clearly identifies draft/illustrative pages as excluded from the index.
 - Google Search Console and Bing Webmaster Tools are still owner-side setup tasks. Do not infer actual rankings, impressions or AI citations from the GEO score.
+
+## Phase 41 — Ladies salon identity correction (17 December 2026)
+
+- Owner correction: Velvet Salon and Spa is a **ladies’ / women-focused hair and beauty salon**, not a unisex salon. This overrides earlier unisex positioning in historic design briefs, page copy, AEO notes and README text.
+- Source of business details: owner-provided Google Maps share link `https://share.google/KMmaQpsQDrFtdXTSc`. The public listing matches the configured business name/address and displays daily opening hours of 11:30 AM–8:00 PM.
+- Canonical facts live in `src/config/business.ts`: `audience: "Women"`, category `Beauty salon`, description, Seawoods address, daily hours and the supplied Maps URL.
+- Current public menu: Signature cut, Dimensional colour, Hair & scalp ritual, Bridal & occasion beauty, Personal consultation. The former grooming/barber service is not part of the women's salon menu.
+- `src/lib/site-content.ts` filters legacy Supabase rows containing unisex, men’s, male, gents, barbering, beard or grooming-only terms. Its word-boundary matcher must remain correctly escaped; do not allow legacy published rows to restore men’s-grooming copy.
+- Keep current UI language consistent: ladies’ / women’s hair and beauty, never “unisex”, “men’s hairstyles” or men’s grooming.
+- Keep the owner-provided Maps link and listed hours consistent across contact/footer, metadata and public AI context. Do not invent phone, email, staff names, ratings, review counts, pricing or service durations.
+- This is a frontend/content/metadata correction only. Supabase database/API, WhatsApp integration, SEO route indexation policy and Cloudflare deployment configuration remain unchanged.
