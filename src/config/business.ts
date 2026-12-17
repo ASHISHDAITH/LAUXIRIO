@@ -5,6 +5,19 @@ export const business = {
   description:
     "A ladies’ hair and beauty salon in Seawoods, Navi Mumbai, offering haircuts, colour, hair and scalp care, and bridal or occasion styling.",
   openingHoursDisplay: "Daily, 11:30 AM–8:00 PM",
+  openingHoursSpecification: {
+    dayOfWeek: [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday",
+    ],
+    opens: "11:30",
+    closes: "20:00",
+  },
   address: {
     formatted:
       "Shop No. 4, Krishna Changa Naik Marg, Seawoods West, Sector 44A, Seawoods, Navi Mumbai, Maharashtra 400706, India",
