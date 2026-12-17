@@ -10,7 +10,7 @@ This is a branch-level summary of the current photo catalogue. Regenerate the de
 
 | Asset | Creator | Source page | Platform license | Current status |
 |---|---|---|---|---|
-| Pexels 29991415 | Toni | [Pexels](https://www.pexels.com/photo/29991415/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
+| Pexels 29991415 | Antonio Friedemann | [Pexels](https://www.pexels.com/photo/elegant-portrait-of-a-woman-with-long-dark-hair-29991415/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
 | Pexels 9992816 | Alex Urezkov | [Pexels](https://www.pexels.com/photo/a-man-having-a-haircut-9992816/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
 | Pexels 9992818 | Alex Urezkov | [Pexels](https://www.pexels.com/photo/a-man-having-a-haircut-in-a-barber-shop-9992818/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
 | Pexels 29555677 | Doğan Alpaslan Demir | [Pexels](https://www.pexels.com/photo/professional-hair-coloring-session-in-salon-29555677/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
