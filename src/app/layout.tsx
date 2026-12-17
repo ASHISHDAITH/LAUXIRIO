@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
+import "./premium.css";
 import SiteLayoutContent from "@/components/SiteLayoutContent";
 import { getPageMetadata } from "@/config/seo";
 
