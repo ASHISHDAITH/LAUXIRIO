@@ -81,7 +81,7 @@ export const services = [
   },
   {
     id: "bridal-beauty",
-    number: "05",
+    number: "04",
     title: "Bridal & occasion beauty",
     category: "Bridal",
     filters: ["Bridal", "Styling"],
@@ -91,7 +91,7 @@ export const services = [
   },
   {
     id: "consultation",
-    number: "06",
+    number: "05",
     title: "Personal consultation",
     category: "Styling",
     filters: ["Styling", "Colour", "Texture"],
