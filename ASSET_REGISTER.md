@@ -2,12 +2,14 @@
 
 ## Current frontend media set — 2026-12-17
 
-The premium editorial frontend maps visible media placements to raster Pexels photographs. The runtime source of truth is `src/config/media.ts`. The catalogue contains 11 distinct photographic sources:
+The premium editorial frontend maps visible media placements to raster Pexels photographs. The runtime source of truth is `src/config/media.ts`. The catalogue contains 13 distinct photographic sources:
 
 | Photo | Creator | Intended use | Source | Status |
 |---|---|---|---|---|
 | Pexels 29991415 | Toni | Hero / editorial portrait | [Pexels](https://www.pexels.com/photo/29991415/) | `licensed-review-pending` |
 | Pexels 9992816 | Alex Urezkov | Cutting / haircut | [Pexels](https://www.pexels.com/photo/a-man-having-a-haircut-9992816/) | `licensed-review-pending` |
+| Pexels 9992818 | Alex Urezkov | Additional haircut / cutting detail | [Pexels](https://www.pexels.com/photo/a-man-having-a-haircut-in-a-barber-shop-9992818/) | `licensed-review-pending` |
+| Pexels 29555677 | Doğan Alpaslan Demir | Hair colour application | [Pexels](https://www.pexels.com/photo/professional-hair-coloring-session-in-salon-29555677/) | `licensed-review-pending` |
 | Pexels 29189919 | SIE7E | Colour application | [Pexels](https://www.pexels.com/photo/professional-hair-styling-session-in-salon-29189919/) | `licensed-review-pending` |
 | Pexels 2504952 | Rene Terp | Hair finishing / care | [Pexels](https://www.pexels.com/photo/woman-styling-hair-of-customer-2504952/) | `licensed-review-pending` |
 | Pexels 10024237 | Alex Urezkov | Barber finishing | [Pexels](https://www.pexels.com/photo/a-barber-drying-the-hair-of-a-customer-using-blow-dryer-10024237/) | `licensed-review-pending` |
