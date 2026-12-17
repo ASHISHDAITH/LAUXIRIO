@@ -55,7 +55,7 @@ const pageCopy: Record<string, Pick<PageMetadataInput, "title" | "description" |
   "/contact": {
     title: "Contact Velvet Salon and Spa | Seawoods, Navi Mumbai",
     description:
-      "Find the confirmed Seawoods West address for Velvet Salon and Spa and enquire directly on WhatsApp. Telephone, email and opening hours are not available.",
+      "Find Velvet Salon and Spa, a ladies’ hair and beauty salon in Seawoods West. The Google Maps listing shows daily hours of 11:30 AM–8:00 PM; enquiries are handled on WhatsApp.",
     type: "website",
   },
   "/privacy": {
