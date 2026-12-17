@@ -1,5 +1,8 @@
 # Velvet Salon and Spa — Reference Research & Salon-First Creative Direction
 
+> **Historical brief notice (17 December 2026):** This document records an earlier planning brief that described Velvet Salon and Spa as unisex. The owner has since clarified that the business is a ladies’ / women-focused hair and beauty salon, not a unisex salon. Current requirements are in `docs/BRAND_ENTITY_FACTS.md`, `src/config/business.ts` and `PROJECT_MEMORY.md`.
+
+
 ## Brief source
 
 This direction follows the uploaded Master Prompt: World-Class Luxury Unisex Salon Website. Its core requirements are to study international salon references, establish an original identity before coding, make salon services and booking/enquiry journeys clear, use properly licensed or owned media, and verify responsive behaviour and accessibility.
