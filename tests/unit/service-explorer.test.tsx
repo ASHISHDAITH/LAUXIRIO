@@ -28,7 +28,7 @@ describe("Live service discovery", () => {
     const user = userEvent.setup();
     render(<ServiceExplorer variant="page" services={services} />);
 
-    await user.click(screen.getByRole("button", { name: "Haircuts (2 services)" }));
+    await user.click(screen.getByRole("button", { name: "Haircuts (1 service)" }));
     expect(screen.getByRole("status")).toHaveTextContent("Showing 1 of 5 services");
     expect(screen.getByRole("heading", { name: "Signature cut" })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Dimensional colour" })).not.toBeInTheDocument();
