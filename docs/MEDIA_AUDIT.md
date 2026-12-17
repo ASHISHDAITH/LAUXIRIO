@@ -40,4 +40,4 @@ This is a branch-level summary of the current photo catalogue. Regenerate the de
 5. Replace service/lookbook references with real salon work only when the required client consent and image rights are held.
 6. Run `npm run audit:media` and retain the generated detailed report.
 
-The former generated report that listed 22 SVG assets as approved-owned is historical and does not describe this branch's current photographic media mapping.
+The former generated report that listed 22 SVG assets as approved-owned is historical. Those public SVG files and their retired generator have been removed from this branch; the current public media mapping is photographic.
