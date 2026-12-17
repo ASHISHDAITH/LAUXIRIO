@@ -289,7 +289,7 @@ export default async function Home() {
 
           <div className="vh-artists-grid">
             {content.artists.slice(0, 3).map((artist, index) => {
-              const imageSrc = /\\.svg(?:$|[?#])/i.test(artist.image.src)
+              const imageSrc = /\.svg(?:$|[?#])/i.test(artist.image.src)
                 ? media.homepageServices[index % media.homepageServices.length].src
                 : artist.image.src;
               return (
@@ -331,7 +331,7 @@ export default async function Home() {
             sizes="(max-width: 820px) 100vw, 56vw"
           />
           <span className="vh-studio-image-note">
-            AI-generated interior concept · not the actual Seawoods premises
+            Illustrative salon-interior stock photograph · not the actual Seawoods premises
           </span>
         </StudioImageReveal>
         <div className="vh-studio-copy">
