@@ -317,9 +317,9 @@ export const media = {
     },
     {
       id: "occasion-beauty",
-      title: "Occasion styling reference",
-      label: "Styling",
-      categories: ["Styling", "Editorial"],
+      title: "Bridal styling reference",
+      label: "Bridal",
+      categories: ["Bridal", "Styling", "Editorial"],
       orientation: "portrait",
       image: stockPhotoForPlacement(
         "gallery-bridal",
@@ -375,7 +375,7 @@ export const media = {
       id: "beauty-portrait",
       title: "Beauty portrait",
       label: "Editorial",
-      categories: ["Editorial", "Bridal"],
+      categories: ["Editorial", "Styling"],
       orientation: "portrait",
       image: stockPhotoForPlacement(
         "gallery-portrait",
