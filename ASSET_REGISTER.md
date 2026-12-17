@@ -8,7 +8,7 @@ The premium editorial frontend maps visible media placements to raster photograp
 |---|---|---|---|---|
 | Pexels 29991415 | Antonio Friedemann | Hero / women's editorial portrait | [Pexels](https://www.pexels.com/photo/elegant-portrait-of-a-woman-with-long-dark-hair-29991415/) | `licensed-review-pending` |
 | Pexels 17784000 | Alex Ozerov-Meyer | Hairdresser with comb and scissors | [Pexels](https://www.pexels.com/photo/woman-holding-comb-and-scissors-17784000/) | `licensed-review-pending` |
-| Pexels 29189919 | SIE7E | Colour application | [Pexels](https://www.pexels.com/photo/professional-hair-styling-session-in-salon-29189919/) | `licensed-review-pending` |
+| Pexels 29555677 | Doğan Alpaslan Demir | Colour application | [Pexels](https://www.pexels.com/photo/professional-hair-coloring-session-in-salon-29555677/) | `licensed-review-pending` |
 | Pexels 2504952 | Rene Terp | Hair finishing / care | [Pexels](https://www.pexels.com/photo/woman-styling-hair-of-customer-2504952/) | `licensed-review-pending` |
 | Pexels 7750130 | Max Vakhtbovych | Generic salon-interior reference | [Pexels](https://www.pexels.com/photo/wide-shot-of-a-hair-salon-7750130/) | `licensed-review-pending` |
 | Pexels 37472879 | Alexander Mass | Bridal / occasion styling | [Pexels](https://www.pexels.com/photo/bride-getting-ready-with-elegant-hairdo-37472879/) | `licensed-review-pending` |
