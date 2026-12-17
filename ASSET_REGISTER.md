@@ -22,7 +22,7 @@ The premium editorial frontend maps visible media placements to raster Pexels ph
 
 Pexels' platform license/source page is recorded in the media catalogue. This does not establish separate model/property releases, implied endorsement rights or owner approval. All stock images remain illustrative only; they must not be represented as Velvet employees, clients, completed salon work or the actual Seawoods premises. The interior photograph is a generic reference, not a photograph of the business.
 
-The runtime media catalogue no longer maps public pages to `public/media/original/*.svg`, and `next.config.ts` no longer enables SVG image rendering. The old SVG assets and generator are retained as historical repository files only; no public page image placement should reference them.
+All standalone `.svg` files under `public/` and the retired SVG media generator have been removed from this branch. `next.config.ts` does not enable SVG image rendering. Git history retains the older assets, but they are not part of this branch's deployable files or page imagery.
 
 **Release state:** photo-led frontend composition is implemented; rights review and owner-approved team, client-work and actual-premises photography remain outstanding. Regenerate `docs/MEDIA_AUDIT.md` using `npm run audit:media` before commercial media approval.
 
