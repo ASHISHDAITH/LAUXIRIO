@@ -40,7 +40,7 @@ The frontend now maps the media catalogue to raster Pexels photographs rather th
 
 | Use | Source |
 |---|---|
-| Hero portrait | [Pexels photo 29991415](https://www.pexels.com/photo/29991415/) |
+| Hero portrait | [Pexels photo 29991415](https://www.pexels.com/photo/elegant-portrait-of-a-woman-with-long-dark-hair-29991415/) |
 | Haircut detail | [Pexels photo 9992818](https://www.pexels.com/photo/a-man-having-a-haircut-in-a-barber-shop-9992818/) |\n| Colour detail | [Pexels photo 29555677](https://www.pexels.com/photo/professional-hair-coloring-session-in-salon-29555677/) |\n| Cutting / grooming | [Pexels photo 9992816](https://www.pexels.com/photo/a-man-having-a-haircut-9992816/) |
 | Colour application | [Pexels photo 29189919](https://www.pexels.com/photo/professional-hair-styling-session-in-salon-29189919/) |
 | Hair finishing / care | [Pexels photo 2504952](https://www.pexels.com/photo/woman-styling-hair-of-customer-2504952/) |
