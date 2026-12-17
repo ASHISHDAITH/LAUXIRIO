@@ -11,7 +11,7 @@ import type { NextConfig } from "next";
  * is out of scope for this phase. No other broad directive is used: images are
  * rendered through Next Image from same-origin and the narrowly allowlisted
  * Pexels CDN, connections remain same-origin, and frames/objects are blocked.
- * Pexels is restricted to the homepage's review-pending editorial placeholders.
+ * Pexels is allowlisted for disclosed, review-pending editorial photographs across the public pages.
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -79,8 +79,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     qualities: [75, 88, 90],
-    // Client-owned Supabase public media plus the Pexels CDN used only for the
-    // homepage's explicitly disclosed, review-pending stock placeholders.
+    // Client-owned Supabase public media plus the disclosed, review-pending
+    // Pexels editorial photographs used across the public pages.
     remotePatterns: [
       ...supabaseRemotePatterns(),
       { protocol: "https", hostname: "images.pexels.com", pathname: "/photos/**" },
