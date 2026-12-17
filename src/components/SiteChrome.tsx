@@ -124,7 +124,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
               rel="noreferrer"
               aria-label={`View ${business.name} on Google Maps`}
             >
-              Get Directions
+              View on Google Maps
             </a>
           </div>
           <div className="footer-column">
