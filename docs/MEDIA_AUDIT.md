@@ -1,10 +1,10 @@
-# Media audit — frontend redesign branch
+# Media audit — merged frontend redesign
 
 **Snapshot:** 2026-12-17  
-**Branch:** `frontend/premium-editorial-redesign`  
+**Branch:** `main` (PR #49 merged from `frontend/premium-editorial-redesign`)  
 **Status:** NOT READY FOR COMMERCIAL MEDIA RELEASE
 
-This is a branch-level summary of the current photo catalogue. Regenerate the detailed placement report by running `npm run audit:media` before merge/release. The audit allows HTTPS sources for `licensed-review-pending` draft photography, but it still exits with NOT READY while those assets await rights review. Approved media must be stored locally under `public/media/`.
+This is the source and rights-status summary for the photo catalogue merged by PR #49. Regenerate the detailed placement report by running `npm run audit:media` before any commercial media release. The audit allows HTTPS sources for `licensed-review-pending` draft photography, but it still exits with NOT READY while those assets await rights review. Approved media must be stored locally under `public/media/`.
 
 ## Distinct photographic sources
 
@@ -12,7 +12,7 @@ This is a branch-level summary of the current photo catalogue. Regenerate the de
 |---|---|---|---|---|
 | Pexels 29991415 | Antonio Friedemann | [Pexels](https://www.pexels.com/photo/elegant-portrait-of-a-woman-with-long-dark-hair-29991415/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
 | Pexels 17784000 | Alex Ozerov-Meyer | [Pexels](https://www.pexels.com/photo/woman-holding-comb-and-scissors-17784000/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
-| Pexels 29189919 | SIE7E | [Pexels](https://www.pexels.com/photo/professional-hair-styling-session-in-salon-29189919/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
+| Pexels 29555677 | Doğan Alpaslan Demir | [Pexels](https://www.pexels.com/photo/professional-hair-coloring-session-in-salon-29555677/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
 | Pexels 2504952 | Rene Terp | [Pexels](https://www.pexels.com/photo/woman-styling-hair-of-customer-2504952/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
 | Pexels 7750130 | Max Vakhtbovych | [Pexels](https://www.pexels.com/photo/wide-shot-of-a-hair-salon-7750130/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
 | Pexels 37472879 | Alexander Mass | [Pexels](https://www.pexels.com/photo/bride-getting-ready-with-elegant-hairdo-37472879/) | [Pexels License](https://www.pexels.com/license/) | Rights review pending |
