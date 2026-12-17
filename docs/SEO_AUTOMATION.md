@@ -29,7 +29,7 @@ The XML sitemap is intentionally limited to four search-ready routes: `/`, `/abo
 The following supporting routes remain reachable through site navigation but carry `noindex,follow` and are omitted from the sitemap until their content is fit to stand as a search landing page:
 
 - `/gallery`: current images are illustrative studio concepts, not client portfolio results.
-- `/artists`: role labels and artwork are illustrative; verified staff identities and biographies are not yet supplied.
+- `/artists`: currently presented as a service-specialty page; individual staff identities, portraits and biographies are not yet supplied, and all stock images remain illustrative.
 - `/experience`: concept copy is present, but real facilities and accessibility details are unconfirmed.
 - `/journal` and its articles: previews remain drafts until owner review and publication.
 - `/privacy`: legal/support content is available to visitors but is not a search acquisition page.
