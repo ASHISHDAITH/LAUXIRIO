@@ -105,7 +105,7 @@ test.describe("Application shell", () => {
 
   test("home page shows the confirmed daily hours and directions link", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByText("Daily, 11:30 AM–8:00 PM")).toBeVisible();
+    await expect(page.locator(".vh-visit-hours")).toContainText("Daily, 11:30 AM–8:00 PM");
     await expect(page.getByRole("link", { name: /get directions to velvet salon and spa/i }))
       .toHaveAttribute("href", "https://share.google/KMmaQpsQDrFtdXTSc");
   });
