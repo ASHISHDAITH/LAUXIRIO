@@ -35,9 +35,9 @@ const pageCopy: Record<string, Pick<PageMetadataInput, "title" | "description" |
     type: "website",
   },
   "/artists": {
-    title: "Salon Artists | Velvet Salon and Spa",
+    title: "Hair & Beauty Expertise | Velvet Salon and Spa",
     description:
-      "Artist artwork and role labels are illustrative; confirmed names, biographies and availability will be added after approval.",
+      "Explore the service specialties at Velvet Salon and Spa in Seawoods, from haircuts and colour to hair and scalp care and occasion styling. Individual staff profiles await owner approval.",
     type: "website",
   },
   "/experience": {
