@@ -19,11 +19,7 @@ export type MediaImage = {
   status: MediaStatus;
 };
 
-const OWNER = "Velvet Salon and Spa";
 const ACQUISITION_DATE = "2026-12-13";
-const OWNERSHIP_EVIDENCE = [
-  "Original project-owned SVG artwork created in this repository (scripts/generate-original-media.mjs)",
-];
 // There is no third-party source or license for this artwork: it is authored in
 // this repository. `scripts/audit-media.mjs` requires an approved asset to
 // record a source page and a license/ownership record, so both point at the
@@ -40,29 +36,113 @@ function slugify(value: string): string {
  * These are first-party files under public/media/original/ with no third-party
  * rights holder.
  */
+type PhotoKey = "cut" | "colour" | "care" | "grooming" | "portrait";
+
+const PHOTO_REFERENCES: Record<PhotoKey, {
+  src: string;
+  creator: string;
+  sourceUrl: string;
+  alt: string;
+}> = {
+  cut: {
+    src: "https://images.pexels.com/photos/9992816/pexels-photo-9992816.jpeg?cs=srgb&dl=pexels-instasky-9992816.jpg&fm=jpg",
+    creator: "Alex Urezkov (Pexels contributor)",
+    sourceUrl: "https://www.pexels.com/photo/a-man-having-a-haircut-9992816/",
+    alt: "Illustrative stock photograph of a barber cutting a client's hair with scissors and comb.",
+  },
+  colour: {
+    src: "https://images.pexels.com/photos/29189919/pexels-photo-29189919.jpeg?cs=srgb&dl=pexels-sie7e-29189919.jpg&fm=jpg",
+    creator: "SIE7E (Pexels contributor)",
+    sourceUrl: "https://www.pexels.com/photo/professional-hair-styling-session-in-salon-29189919/",
+    alt: "Illustrative stock photograph of a professional hair-colour application in a salon.",
+  },
+  care: {
+    src: "https://images.pexels.com/photos/2504952/pexels-photo-2504952.jpeg?cs=srgb&dl=pexels-reneterp-2504952.jpg&fm=jpg",
+    creator: "Rene Terp (Pexels contributor)",
+    sourceUrl: "https://www.pexels.com/photo/woman-styling-hair-of-customer-2504952/",
+    alt: "Illustrative stock photograph of a stylist arranging a client's hair during a finishing session.",
+  },
+  grooming: {
+    src: "https://images.pexels.com/photos/10024237/pexels-photo-10024237.jpeg?cs=srgb&dl=pexels-instasky-10024237.jpg&fm=jpg",
+    creator: "Alex Urezkov (Pexels contributor)",
+    sourceUrl: "https://www.pexels.com/photo/a-barber-drying-the-hair-of-a-customer-using-blow-dryer-10024237/",
+    alt: "Illustrative stock photograph of a barber finishing a client's haircut.",
+  },
+  portrait: {
+    src: "https://images.pexels.com/photos/29991415/pexels-photo-29991415.jpeg?cs=srgb&dl=pexels-toni-29991415.jpg&fm=jpg",
+    creator: "Toni (Pexels contributor)",
+    sourceUrl: "https://www.pexels.com/photo/29991415/",
+    alt: "Illustrative editorial portrait of a woman with long dark hair; not a Velvet stylist, customer or client result.",
+  },
+};
+
+function artworkPhotoKey(artwork: string, placement: string): PhotoKey {
+  if (artwork === "artist-profile") {
+    const role = placement.toLowerCase();
+    if (role.includes("colour")) return "colour";
+    if (role.includes("beauty") || role.includes("grooming")) return "grooming";
+    return "cut";
+  }
+  const map: Record<string, PhotoKey> = {
+    "hero-poster": "portrait",
+    "hero-inset": "care",
+    "service-detail": "cut",
+    "gallery-editorial": "cut",
+    "gallery-colour": "colour",
+    "gallery-texture": "care",
+    "gallery-grooming": "grooming",
+    "gallery-bridal": "portrait",
+    "gallery-styling": "care",
+    "gallery-portrait": "portrait",
+    "gallery-colour-study": "colour",
+    "studio-detail": "care",
+  };
+  return map[artwork] ?? "portrait";
+}
+
+/**
+ * Uses the project's existing photographic campaign references instead of
+ * generated SVG line-art. These are illustrative stock photographs, not Velvet
+ * staff, clients, verified service results or images of the actual premises.
+ * They remain in rights-review-pending status until separate release checks
+ * and owner approval are recorded.
+ */
 function originalArtwork(
   artwork: string,
   width: number,
   height: number,
-  alt: string,
+  _alt: string,
   intendedPlacement: string[],
 ): MediaImage {
+  if (artwork === "studio-interior") {
+    return generatedConceptArtwork(
+      "studio-interior-concept",
+      width,
+      height,
+      "AI-generated salon interior concept; not the actual Velvet Salon and Spa premises.",
+      intendedPlacement,
+    );
+  }
+
+  const photo = PHOTO_REFERENCES[artworkPhotoKey(artwork, intendedPlacement[0] ?? "")];
   return {
-    id: `original-${artwork}-${slugify(intendedPlacement[0])}`,
-    src: `/media/original/${artwork}.svg`,
-    alt,
+    id: `stock-${artwork}-${slugify(intendedPlacement[0] ?? artwork)}`,
+    src: photo.src,
+    alt: photo.alt,
     width,
     height,
-    creator: OWNER,
-    sourceUrl: `${REPOSITORY}/blob/main/public/media/original/${artwork}.svg`,
-    licenseUrl: OWNERSHIP_RECORD_URL,
-    thirdPartyRightsEvidence: [...OWNERSHIP_EVIDENCE],
-    acquisitionDate: ACQUISITION_DATE,
+    creator: photo.creator,
+    sourceUrl: photo.sourceUrl,
+    licenseUrl: "https://www.pexels.com/license/",
+    thirdPartyRightsEvidence: [
+      "Pexels source page identifies the image as free to use under the platform license.",
+      "Separate model/property releases and endorsement review remain pending; the image is illustrative only.",
+    ],
+    acquisitionDate: "2026-12-14",
     intendedPlacement,
-    status: "approved-owned",
+    status: "licensed-review-pending",
   };
 }
-
 
 /**
  * AI-generated editorial concepts are usable for design review, but are not
