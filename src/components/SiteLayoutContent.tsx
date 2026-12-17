@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import SiteChrome from "@/components/SiteChrome";
+import VelvetMotionProvider from "@/components/VelvetMotionProvider";
 import WebVitals from "@/components/WebVitals";
 import MobileInquiryBar from "@/components/MobileInquiryBar";
 import { InquiryProvider } from "@/components/InquiryProvider";
@@ -25,7 +26,9 @@ export default async function SiteLayoutContent({ children }: { children: ReactN
           instagramUrl: settings.instagramUrl,
         }}
       >
-        <SiteChrome>{children}</SiteChrome>
+        <VelvetMotionProvider>
+          <SiteChrome>{children}</SiteChrome>
+        </VelvetMotionProvider>
         <WebVitals />
         <MobileInquiryBar />
       </InquiryProvider>

@@ -2,6 +2,7 @@
 import { getImageProps } from "next/image";
 import type { ReactNode } from "react";
 import type { MediaImage } from "@/config/media";
+import FinalParticles from "@/components/FinalParticles";
 
 type InnerHeroProps = {
   eyebrow: string;
@@ -48,6 +49,7 @@ export default function InnerHero({
         decoding="async"
         fetchPriority="high"
       />
+      <FinalParticles />
       <div className="inner-hero-copy">
         <p className="eyebrow">{eyebrow}</p>
         <h1>{children}</h1>

@@ -33,9 +33,12 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env & sensitive files (never commit credentials or keys)
 .env*
 !.env.example
+*.key
+*.secret
+*.bak
 
 
 # typescript

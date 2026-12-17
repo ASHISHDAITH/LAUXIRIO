@@ -21,6 +21,8 @@ import {
   Vector2,
   Vector3,
 } from "three";
+import { craftScrollState } from "@/lib/craft-scroll";
+import { SalonCombModel, SalonScissorsModel } from "@/components/SalonModelLoader";
 
 /**
  * Velvet Salon and Spa — hero art direction object.
@@ -193,10 +195,22 @@ function Shell({
   useFrame(({ clock }) => {
     if (!group.current || reducedMotion) return;
     const t = clock.elapsedTime;
-    // Coordinated drift: each shell counter-moves slightly against the
-    // group turntable, so the mass breathes instead of rotating as one solid.
-    group.current.rotation.y = Math.sin(t * 0.28 + phase) * 0.02;
-    group.current.rotation.x = Math.cos(t * 0.22 + phase) * 0.012;
+    const p = craftScrollState.progress;
+    // Straight (0) -> Wavy (0.5) -> Curled (1.0): progressive shell twist + flare
+    const curlFactor = Math.max(0, (p - 0.35) / 0.65);
+    const waveFactor = Math.sin(Math.min(1, p * 1.5) * Math.PI);
+    const shellSpread = 0.84 + p * 0.36;
+
+    group.current.scale.set(
+      shellSpread,
+      1.08 - p * 0.16,
+      shellSpread,
+    );
+    group.current.rotation.y =
+      Math.sin(t * 0.28 + phase) * (0.02 + waveFactor * 0.06) +
+      curlFactor * (0.35 + index * 0.42);
+    group.current.rotation.x =
+      Math.cos(t * 0.22 + phase) * (0.012 + waveFactor * 0.03);
   });
 
   return (
@@ -495,7 +509,8 @@ function Sculpture({
   useFrame(({ clock }) => {
     if (!group.current || reducedMotion) return;
     const elapsed = clock.elapsedTime;
-    group.current.rotation.y = elapsed * 0.1;
+    const scrollRot = craftScrollState.progress * Math.PI * 1.5;
+    group.current.rotation.y = elapsed * 0.1 + scrollRot;
     group.current.rotation.z = Math.sin(elapsed * 0.23) * 0.012;
     group.current.position.y = baseY + Math.sin(elapsed * 0.42) * 0.02;
   });
@@ -504,6 +519,8 @@ function Sculpture({
     <group ref={group} scale={fit} position={[0, baseY, 0]}>
       <Hairfall materials={materials} reducedMotion={reducedMotion} />
       <Basin />
+      <SalonScissorsModel />
+      <SalonCombModel />
     </group>
   );
 }
@@ -639,7 +656,7 @@ export default function SalonHeroScene() {
       {showScene ? (
         <Canvas
           aria-hidden="true"
-          dpr={[1, isSmallScreen ? 1.25 : 1.6]}
+          dpr={[1, isSmallScreen ? 1.25 : 1.5]}
           camera={{
             position: [0, 0.32, 6.4],
             fov: 34,
