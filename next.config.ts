@@ -79,10 +79,6 @@ const nextConfig: NextConfig = {
   },
   images: {
     qualities: [75, 88, 90],
-    // Serve the project's own SVG artwork through next/image. These files are
-    // first-party (public/media/original/) and rendered as downloadable assets.
-    dangerouslyAllowSVG: true,
-    contentDispositionType: "attachment",
     // Client-owned Supabase public media plus the Pexels CDN used only for the
     // homepage's explicitly disclosed, review-pending stock placeholders.
     remotePatterns: [
