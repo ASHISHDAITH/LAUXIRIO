@@ -61,8 +61,15 @@ function toMediaImage(input: {
   };
 }
 
+const excludedWomenSalonCopy = /\b(?:unisex|men(?:'s|s)?|male|gents?|barber(?:ing)?|beard|grooming)\b/i;
+
+function isExcludedServiceCopy(...values: Array<string | null | undefined>): boolean {
+  return excludedWomenSalonCopy.test(values.filter(Boolean).join(" "));
+}
+
 function mapService(row: ServiceRow, index: number): SiteService | null {
   if (!row.slug || !row.name || !row.image_path) return null;
+  if (isExcludedServiceCopy(row.slug, row.name, row.category, row.description)) return null;
   return {
     id: row.slug,
     number: String(index + 1).padStart(2, "0"),
@@ -83,6 +90,7 @@ function mapService(row: ServiceRow, index: number): SiteService | null {
 
 function mapGalleryItem(row: GalleryItemRow): SiteGalleryItem | null {
   if (!row.media_path || !row.title) return null;
+  if (isExcludedServiceCopy(row.title, row.category, row.alt_text)) return null;
   return {
     id: row.id,
     title: row.title,
@@ -100,10 +108,11 @@ function mapGalleryItem(row: GalleryItemRow): SiteGalleryItem | null {
 
 function mapArtist(row: TeamMemberRow): SiteArtist | null {
   if (!row.name || !row.role || !row.image_path) return null;
+  if (isExcludedServiceCopy(row.role, ...(row.specialties ?? []))) return null;
   return {
     id: row.id,
     role: row.role,
-    specialties: (row.specialties ?? []).join(" · "),
+    specialties: (row.specialties ?? []).filter((item) => !isExcludedServiceCopy(item)).join(" · "),
     image: toMediaImage({
       id: `supabase-artist-${row.id}`,
       src: row.image_path,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T00:11:15.173Z",
+  "generatedAt": "2026-12-17",
   "site": "Velvet Salon and Spa",
   "framework": "SEO + AEO + GEO + AIO + SXO",
   "internalChecklistOnly": true,
@@ -70,8 +70,8 @@
       "description": "NAP consistency, local schema, Maps/GBP and local directory accuracy.",
       "automation": "Semi-automated / owner",
       "status": "PARTIAL",
-      "evidence": "Confirmed NAP, BeautySalon schema and Maps address-search link exist; Google Business Profile ownership and exact Place pin are unverified.",
-      "action": "Owner: verify/claim the exact Google Business Profile and reconcile directories."
+      "evidence": "Confirmed NAP, BeautySalon schema and owner-provided Google Maps business listing URL are configured; profile ownership and directory consistency are not independently verified.",
+      "action": "Keep the supplied listing link and reconcile NAP across owner-managed directories; do not claim profile ownership without evidence."
     },
     {
       "id": 7,

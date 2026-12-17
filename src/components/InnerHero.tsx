@@ -20,7 +20,7 @@ export default function InnerHero({
   children,
   className = "",
   description,
-  disclosure = "Original studio artwork · Created for Velvet Salon and Spa",
+  disclosure = "Illustrative editorial photography · not verified client work or actual premises photography",
   actions,
 }: InnerHeroProps) {
   const { props: imageProps } = getImageProps({

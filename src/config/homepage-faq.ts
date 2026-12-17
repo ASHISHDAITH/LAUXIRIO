@@ -10,9 +10,9 @@ export const homepageFaqItems = [
     answer: `Velvet Salon and Spa is at ${business.address.formatted}.`,
   },
   {
-    question: "Is Velvet Salon and Spa a unisex salon?",
+    question: "Who is Velvet Salon and Spa for?",
     answer:
-      "Yes. The service menu is unisex and organised by the result you have in mind rather than by gender.",
+      "Velvet Salon and Spa is a women's hair and beauty salon in Seawoods, Navi Mumbai. The team discusses each guest's preferred style, hair needs and suitable products during consultation.",
   },
   {
     question: "How do I ask about a service?",

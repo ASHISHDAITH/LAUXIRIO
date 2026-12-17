@@ -1,5 +1,8 @@
 # Phase 30 — Homepage rebuild reference decisions
 
+> **Historical brief notice (17 December 2026):** This document records an earlier planning brief that described Velvet Salon and Spa as unisex. The owner has since clarified that the business is a ladies’ / women-focused hair and beauty salon, not a unisex salon. Current requirements are in `docs/BRAND_ENTITY_FACTS.md`, `src/config/business.ts` and `PROJECT_MEMORY.md`.
+
+
 ## Scope
 
 This phase rebuilds the public homepage UI only. It preserves the current Next.js 16 / React 19 architecture, the existing Supabase read-only content reader, the existing public WhatsApp click-to-chat component, SEO metadata/schema and shared navigation/footer. No database, API, auth, payment, CRM, appointment or deployment configuration work is included.

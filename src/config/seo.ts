@@ -11,27 +11,27 @@ export const publicSeoRoutes = routeManifest.routes as readonly RouteDefinition[
 
 const pageCopy: Record<string, Pick<PageMetadataInput, "title" | "description" | "type">> = {
   "/": {
-    title: "Hair, Beauty & Grooming in Seawoods | Velvet Salon and Spa",
+    title: "Ladies Salon & Spa in Seawoods | Velvet Salon and Spa",
     description:
-      "Unisex haircuts, colour, hair and scalp care, grooming and occasion styling at Velvet Salon and Spa in Seawoods, Navi Mumbai. Enquire to confirm service details.",
+      "Ladies’ haircuts, colour, hair and scalp care and occasion styling at Velvet Salon and Spa in Seawoods, Navi Mumbai.",
     type: "website",
   },
   "/about": {
     title: "About Velvet Salon and Spa | Seawoods",
     description:
-      "Learn about Velvet Salon and Spa's consultation-led approach to hair and personal style in Seawoods, Navi Mumbai.",
+      "Learn about Velvet Salon and Spa's consultation-led approach to women's hair and beauty in Seawoods, Navi Mumbai.",
     type: "website",
   },
   "/services": {
-    title: "Unisex Salon Services in Seawoods | Velvet Salon and Spa",
+    title: "Ladies Salon Services in Seawoods | Velvet Salon and Spa",
     description:
-      "Explore signature cuts, dimensional colour, hair and scalp care, grooming and occasion styling at Velvet Salon and Spa in Seawoods, Navi Mumbai. Enquire to confirm suitability, scope, timing and price.",
+      "Explore haircuts, colour, hair and scalp care, bridal styling and consultations at Velvet Salon and Spa in Seawoods. Enquire directly.",
     type: "website",
   },
   "/gallery": {
     title: "Salon Lookbook | Velvet Salon and Spa",
     description:
-      "Browse illustrative hair, colour and styling references. Images are original studio artwork, not photographs or verified client results.",
+      "Browse illustrative stock references for women’s hair, colour and occasion styling. Images are not verified Velvet client results.",
     type: "website",
   },
   "/artists": {
@@ -55,7 +55,7 @@ const pageCopy: Record<string, Pick<PageMetadataInput, "title" | "description" |
   "/contact": {
     title: "Contact Velvet Salon and Spa | Seawoods, Navi Mumbai",
     description:
-      "Find the confirmed Seawoods West address for Velvet Salon and Spa and enquire directly on WhatsApp. Telephone, email and opening hours are not available.",
+      "Ladies’ salon in Seawoods, Navi Mumbai. Google Maps lists daily hours 11:30 AM–8:00 PM. Enquire on WhatsApp.",
     type: "website",
   },
   "/privacy": {

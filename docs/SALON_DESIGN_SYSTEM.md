@@ -1,11 +1,19 @@
 # Salon design system
 
-Source of truth: the token layers in `src/app/globals.css`. Two `:root` blocks
-exist — a **palette** block (raw colours) and a **semantic** block (roles). New
-work should reference roles, not raw hex, so a palette change propagates.
+Source of truth: the base token layers in `src/app/globals.css`, with the current
+premium editorial presentation overrides in `src/app/premium.css`. The base
+stylesheet owns the semantic palette; the final layer establishes the active
+page composition, shared spacing and responsive layout. New work should reuse
+the existing semantic roles rather than adding unrelated per-component colours.
 
 Related: `docs/DESIGN_SYSTEM.md` (direction note), `docs/SALON_MOTION_SYSTEM.md`
 (motion), `docs/HERO_MEDIA.md` (hero media), `ASSET_REGISTER.md` (media rights).
+
+## Current active frontend layer
+
+- `src/app/premium.css` is imported after `globals.css` and establishes the current shared premium editorial layout, navigation, service cards, lookbook, artist preview, studio feature, footer and responsive breakpoints.
+- The runtime photo registry is `src/config/media.ts`; it maps service, gallery, artist and studio roles to raster Pexels references. These images remain rights-review-pending and visibly disclosed.
+- No public page image placement should use `public/media/original/*.svg`. Next Image SVG serving is disabled in `next.config.ts`.
 
 ## 1. Direction
 

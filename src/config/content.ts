@@ -42,7 +42,6 @@ export const serviceFilters = [
   "Colour",
   "Texture",
   "Treatments",
-  "Grooming",
   "Bridal",
 ] as const;
 
@@ -81,18 +80,8 @@ export const services = [
     image: media.services.hairScalpRitual,
   },
   {
-    id: "grooming-ritual",
-    number: "04",
-    title: "Grooming ritual",
-    category: "Grooming",
-    filters: ["Grooming", "Haircuts"],
-    description:
-      "A considered grooming appointment with the requested shape and finish discussed first.",
-    image: media.services.grooming,
-  },
-  {
     id: "bridal-beauty",
-    number: "05",
+    number: "04",
     title: "Bridal & occasion beauty",
     category: "Bridal",
     filters: ["Bridal", "Styling"],
@@ -102,7 +91,7 @@ export const services = [
   },
   {
     id: "consultation",
-    number: "06",
+    number: "05",
     title: "Personal consultation",
     category: "Styling",
     filters: ["Styling", "Colour", "Texture"],
@@ -138,7 +127,7 @@ export const artistProfiles = [
   {
     id: "beauty-artist",
     role: "Beauty artist",
-    specialties: "Bridal · Occasion · Grooming",
+    specialties: "Bridal · Occasion styling",
     image: media.artists[2].image,
   },
 ] as const;

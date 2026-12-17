@@ -5,7 +5,7 @@ import { homepageFaqItems } from "@/config/homepage-faq";
 const DEFAULT_SITE_ORIGIN = "https://velvet-salon-spa.noa660219.workers.dev";
 const socialImagePath = "/og-image.png";
 const socialImageAlt =
-  "Velvet Salon and Spa, a considered hair and beauty experience in Seawoods, Navi Mumbai.";
+  "Velvet Salon and Spa, a ladies’ hair and beauty salon in Seawoods, Navi Mumbai.";
 
 export type PageMetadataInput = {
   path: string;
@@ -85,7 +85,7 @@ export function createBusinessStructuredData(): Record<string, unknown> {
     "@type": ["Organization", "LocalBusiness", "BeautySalon"],
     "@id": businessId,
     name: business.name,
-    description: `${business.name} in ${business.address.addressLocality}, ${business.address.addressRegion}.`,
+    description: business.description,
     url: siteUrl,
     address: {
       "@type": "PostalAddress",
@@ -96,6 +96,14 @@ export function createBusinessStructuredData(): Record<string, unknown> {
       addressCountry: business.address.addressCountry,
     },
     hasMap: business.googleMapsUrl,
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: business.openingHoursSpecification.dayOfWeek.map(
+        (day) => `https://schema.org/${day}`,
+      ),
+      opens: business.openingHoursSpecification.opens,
+      closes: business.openingHoursSpecification.closes,
+    },
   };
 
   return {

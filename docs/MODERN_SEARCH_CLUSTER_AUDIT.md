@@ -1,6 +1,6 @@
 # Modern Search Cluster audit
 
-Generated: 2026-12-14T00:11:15.173Z
+Updated: 2026-12-17 (owner-provided salon identity and Google Maps listing correction)
 Scope: repository-level implementation and local evidence only. This is an internal readiness checklist, not a search-engine score.
 
 ## Summary
@@ -23,7 +23,7 @@ Scope: repository-level implementation and local evidence only. This is an inter
 | 3 | SEO | Topic coverage | **PARTIAL** | Semi-automated | Topic map exists; search-demand volumes still require real data. | Validate topic priorities with Search Console and customer questions; avoid thin location pages. |
 | 4 | SEO | Clear brand facts | **PASS** | Automated | A business name and formatted address are configured in src/config/business.ts. | Keep one source of truth and never invent phone, hours, prices or coordinates. |
 | 5 | SEO | Backlinks & mentions | **OWNER ACTION** | External evidence / owner | No independently verified backlink/mention dataset is connected. | Earn relevant local/industry mentions; record each published URL and date. Do not buy links. |
-| 6 | SEO | Local SEO | **PARTIAL** | Semi-automated / owner | Confirmed NAP, BeautySalon schema and Maps address-search link exist; Google Business Profile ownership and exact Place pin are unverified. | Owner: verify/claim the exact Google Business Profile and reconcile directories. |
+| 6 | SEO | Local SEO | **PARTIAL** | Semi-automated / owner | Confirmed NAP, BeautySalon schema and owner-provided Google Maps business listing URL are configured; profile ownership and directory consistency are not independently verified. | Keep the supplied listing link and reconcile NAP across owner-managed directories; do not claim profile ownership without evidence. |
 | 7 | AEO | Featured snippets | **PARTIAL** | Semi-automated | Answer-engineering guidance is installed; no live featured-snippet appearance has been observed. | Structure useful answers and measure actual snippet appearances separately. |
 | 8 | AEO | Answer-first pages | **PARTIAL** | Semi-automated | Answer-engineering skill and structured service/article content are present; every answer still needs factual/editorial review. | Use concise direct answers for real customer questions and retain owner approval. |
 | 9 | AEO | Questions by persona and stage | **PARTIAL** | Semi-automated | 18 seed prompt rows and the AEO foundation context exist; these are research hypotheses, not observed query demand. | Validate personas and decision stages against customer questions and Search Console. |

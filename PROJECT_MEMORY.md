@@ -2,7 +2,7 @@
 
 - The public business name is Velvet Salon and Spa. Preserve the existing repository identity and Next.js 16 App Router; do not replace the project with a starter template.
 - Use server components by default; isolate only the WebGL scene, the inquiry composer, nav, gallery and filters as client UI (there is no booking form).
-- The owner-confirmed address is centralized in `src/config/business.ts`; its Google Maps URL is an address search, not a verified place pin. Never invent phone, email, opening hours, staff, prices, domain or live slots.
+- The owner-confirmed address, audience, Google Maps business listing and listed daily hours are centralized in `src/config/business.ts`. The listing is the owner's supplied `https://share.google/KMmaQpsQDrFtdXTSc` link. Never invent phone, email, staff, prices, domain or live appointment slots.
 - There is no booking workflow (retired in Phase 25). The only conversion path is a WhatsApp click-to-chat inquiry; the verified number resolves from Supabase `site_settings.whatsapp_number` to the server-only `WHATSAPP_NUMBER` and then to none, and is never invented. Approved content is read from a client-owned, public-read-only Supabase project (RLS, select-only policies).
 - There is no `/admin` console, no appointment API and no email/SMS notification system; do not reintroduce one. `GET /api/health` is the only route handler.
 - All 22 public placements are original, project-owned SVG artwork under `public/media/original/` (authored by `scripts/generate-original-media.mjs`); the earlier Pexels and Unsplash references are `REMOVED_FROM_PUBLIC_USAGE` and archived in `ASSET_REGISTER.md` (nothing was deleted). Never describe the artwork as real photography, staff, clients, results, campaign work or actual premises.
@@ -79,8 +79,18 @@
 ## AEO/GEO/SEO final polish (17 December 2026)
 
 - Only `/`, `/about`, `/services` and `/contact` are intended indexable routes. `/gallery`, `/artists`, `/experience`, `/journal` and `/privacy` remain accessible but are `noindex,follow` and excluded from the XML sitemap until factual content is ready.
-- The Services page describes the Seawoods unisex menu and gives visitors a practical consultation-preparation guide.
+- Earlier Phase 40 notes described a unisex menu; this audience statement is superseded by the owner's 17 December correction to a ladies’ salon.
 - `src/config/homepage-faq.ts` is the single source for visible homepage Q&A and homepage FAQPage JSON-LD.
 - The global business graph declares Organization, LocalBusiness and BeautySalon as one entity; WebSite publisher references the same stable business `@id`.
 - SEO audit checks the linked entity graph and FAQ schema. No unverified logo, social profile, hours, phone, geo, price, rating or review fields are added.
 - GSC/Bing Webmaster verification and profile ownership remain owner-side tasks; automated GEO scores are not rankings or AI citations.
+
+## Business identity correction — 17 December 2026
+
+The owner clarified that Velvet Salon and Spa is a **ladies’ / women-focused hair and beauty salon**, not a unisex salon. This correction supersedes earlier unisex language in historic plans and project notes.
+
+- Use `src/config/business.ts` as the canonical business source: audience Women, Beauty salon category, Seawoods address, daily listed hours 11:30 AM–8:00 PM and owner-provided Google Maps share link `https://share.google/KMmaQpsQDrFtdXTSc`.
+- Current public service menu is Signature cut, Dimensional colour, Hair & scalp ritual, Bridal & occasion beauty and Personal consultation. Do not restore the older grooming/barber service.
+- Frontend Supabase content mapping excludes unisex, men’s, male, gents, barbering, beard and grooming-only content. Preserve the corrected word-boundary regex.
+- Keep page copy, SEO metadata, structured-data description, footer, `llms.txt`, AEO context and image direction consistent with the ladies salon identity.
+- Do not invent public phone/email, staff identities, customer ratings/reviews, prices or service durations.

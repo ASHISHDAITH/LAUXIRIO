@@ -13,15 +13,15 @@ type ExplorerVariant = "home" | "page";
 
 function serviceImageFor(service: SiteService): MediaImage {
   // Published salon-managed images take priority over editorial placeholder imagery.
-  if (service.image.id.startsWith("supabase-service-")) return service.image;
+  if (service.image.id.startsWith("supabase-service-") && !/\.svg(?:$|[?#])/i.test(service.image.src)) return service.image;
 
   const key = [service.id, service.title, service.category].join(" ").toLowerCase();
   if (/signature.?cut|hair.?cut|cutting/.test(key)) return media.homepageServices[0];
   if (/colour|color|balayage|highlight/.test(key)) return media.homepageServices[1];
   if (/scalp|treatment|texture|hair.?care/.test(key)) return media.homepageServices[2];
-  if (/groom|barber|beard/.test(key)) return media.homepageServices[3];
 
-  // Keep first-party concept artwork for services without a suitable registered photograph.
+  // Never render uploaded SVG artwork in the photographic catalogue.
+  if (/\.svg(?:$|[?#])/i.test(service.image.src)) return media.homepageServices[0];
   return service.image;
 }
 
@@ -43,9 +43,6 @@ export function ServiceExplorer({
   }));
   const hasIllustrativeStock = services.some(
     (service) => serviceImageFor(service).status === "licensed-review-pending",
-  );
-  const hasOriginalArtwork = services.some(
-    (service) => serviceImageFor(service).src.startsWith("/media/original/"),
   );
 
   return (
@@ -145,9 +142,6 @@ export function ServiceExplorer({
               {image.status === "licensed-review-pending" && (
                 <span className="service-image-label">Illustrative stock</span>
               )}
-              {image.src.startsWith("/media/original/") && (
-                <span className="service-image-label">Original artwork</span>
-              )}
             </div>
 
             <div className="service-card-content">
@@ -191,10 +185,9 @@ export function ServiceExplorer({
         )}
       </div>
 
-      {(hasIllustrativeStock || hasOriginalArtwork) && (
+      {hasIllustrativeStock && (
         <p className="media-disclosure service-media-disclosure">
           {hasIllustrativeStock && "Some photographs are illustrative Pexels stock and do not show Velvet staff, clients or completed work. "}
-          {hasOriginalArtwork && "Original artwork is used where a suitable service photograph is not available. "}
           Service descriptions are informational; the salon confirms the appropriate service, scope, timing and price before your visit.
         </p>
       )}
@@ -213,7 +206,12 @@ export function GalleryExplorer({
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const triggerButtonRef = useRef<HTMLButtonElement | null>(null);
   const touchStartX = useRef<number | null>(null);
-  const allItems = galleryItems;
+  const allItems = galleryItems.map((item, index) => ({
+    ...item,
+    image: /\.svg(?:$|[?#])/i.test(item.image.src)
+      ? media.gallery[index % media.gallery.length].image
+      : item.image,
+  }));
   const filteredItems =
     filter === "All"
       ? allItems
@@ -309,7 +307,7 @@ export function GalleryExplorer({
           </div>
         </div>
         <p className="media-disclosure">
-          Gallery imagery is original studio artwork created for Velvet Salon and Spa — not verified client results. No people, staff or clients are depicted.
+          Gallery imagery is illustrative stock photography and editorial references. It is not verified Velvet Salon and Spa client work, staff photography or endorsement.
         </p>
         <WhatsAppInquiry
           className="gallery-inquiry"
@@ -330,7 +328,7 @@ export function GalleryExplorer({
                 triggerButtonRef.current = event.currentTarget;
                 setSelectedId(item.id);
               }}
-              aria-label={`Open ${item.label} · Concept — ${item.title}, illustrative image`}
+              aria-label={`Open ${item.label} · Editorial reference — ${item.title}, illustrative image`}
             >
               <Image
                 src={item.image.src}
@@ -342,7 +340,7 @@ export function GalleryExplorer({
                     : "(max-width: 700px) 50vw, 33vw"
                 }
               />
-              <span>{item.label} · Concept</span>
+              <span>{item.label} · Editorial reference</span>
             </button>
           ))}
         </div>
@@ -395,7 +393,7 @@ export function GalleryExplorer({
               sizes="90vw"
             />
             <p className="lightbox-caption">
-              {selectedItem.title} · {selectedIndex + 1} / {visibleItems.length} · Original artwork
+              {selectedItem.title} · {selectedIndex + 1} / {visibleItems.length} · Illustrative photography
             </p>
           </div>
           <button

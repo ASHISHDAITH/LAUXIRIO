@@ -6,26 +6,26 @@ _Last updated: 2026-12-17_
 
 ## One-liner
 
-Velvet Salon and Spa is a unisex salon in Seawoods, Navi Mumbai, with a configured menu covering haircuts, styling, colour, hair and scalp care, grooming, and bridal/occasion beauty.
+Velvet Salon and Spa is a ladies’ hair and beauty salon in Seawoods, Navi Mumbai. It serves women with haircuts, styling, colour, hair and scalp care, bridal/occasion beauty and personal consultations.
 
 ## Brand entity
 
 - **Official name:** Velvet Salon and Spa (owner confirmed).
-- **Category:** Unisex salon and beauty/grooming business, based on the current website and service configuration.
+- **Category:** Ladies’ hair and beauty salon and spa; not a unisex salon.
+- **Audience:** Women.
 - **Address:** Shop No. 4, Krishna Changa Naik Marg, Seawoods West, Sector 44A, Seawoods, Navi Mumbai, Maharashtra 400706, India (owner confirmed).
-- **Maps:** The configured URL is an address-search URL. It is not a verified Maps place pin or Place ID.
+- **Google Maps listing:** Owner-provided share link in `src/config/business.ts`: https://share.google/KMmaQpsQDrFtdXTSc. The public listing matches the configured Seawoods address and displays daily opening hours of 11:30 AM–8:00 PM.
 - **Founded / owner / key people:** Not supplied or verified.
 - **Current public website origin:** https://velvet-salon-spa.noa660219.workers.dev (owner-confirmed Cloudflare Worker URL and default in `src/lib/seo.ts`). A verified custom domain can override it with build-time `NEXT_PUBLIC_SITE_URL`. Check live canonical, social and sitemap output after every Worker deployment.
 - **Canonical social/review profiles:** None supplied or verified.
 
 ## Offering
 
-The site's current service configuration contains:
+The site's current women’s service configuration contains:
 
 - Signature cut (`signature-cut`).
 - Dimensional colour (`dimensional-colour`).
 - Hair & scalp ritual (`hair-scalp-ritual`).
-- Grooming ritual (`grooming-ritual`).
 - Bridal & occasion beauty (`bridal-beauty`).
 - Personal consultation (`consultation`).
 
@@ -38,7 +38,7 @@ The following are **(assumption)** hypotheses based on configured services and l
 - Local residents/visitors comparing salons in Seawoods and nearby Navi Mumbai.
 - Customers planning a haircut or styling consultation.
 - Customers considering colour and asking about maintenance.
-- Customers interested in hair/scalp care or grooming.
+- Women interested in hair and scalp care or occasion styling.
 - Bridal/occasion customers planning a consultation.
 
 Actual segment sizes, age groups, gender mix, booking frequency and customer language are unknown. Do not state demographic or customer research claims without evidence.
@@ -47,7 +47,7 @@ Actual segment sizes, age groups, gender mix, booking frequency and customer lan
 
 `docs/AI_VISIBILITY_PROMPTS.csv` contains 18 initial prompts across awareness, consideration and decision stages. They are labelled as hypotheses, not observed customer questions or live search demand. Replace/prioritize them only when customer conversations, Search Console or live search evidence is collected.
 
-Examples include finding a unisex salon in Seawoods, checking the confirmed address, preparing for a haircut or colour consultation, and understanding how to start an enquiry with the salon.
+Examples include finding a ladies’ salon in Seawoods, checking the confirmed address and opening hours, preparing for a haircut or colour consultation, and understanding how to start an enquiry with the salon.
 
 ## Competitor / alternative set
 
@@ -99,7 +99,7 @@ Examples include finding a unisex salon in Seawoods, checking the confirmed addr
 - (assumption) Local customers search using “salon in Seawoods” and service-specific phrasing. Validate with Search Console/customer questions.
 - (assumption) The salon serves customers across nearby Navi Mumbai localities. Do not name specific service areas until the owner confirms them.
 - (assumption) Consultation-led language reflects actual salon operations. Confirm the staff process before making stronger claims.
-- The exact Google Maps place pin, any custom domain, official social accounts, phone/email, hours, prices, service durations, staff, reviews and competitor set remain unverified.
+- Any custom domain, official social accounts, phone/email, prices, service durations, staff, reviews and competitor set remain unverified. The Google Maps share link, business category and displayed daily hours are recorded from the owner-provided listing.
 
 
 ## Final search-readiness policy (17 December 2026)

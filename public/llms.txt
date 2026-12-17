@@ -1,37 +1,38 @@
 # Velvet Salon and Spa
 
-> Velvet Salon and Spa is a unisex salon at Shop No. 4, Krishna Changa Naik Marg, Seawoods West, Sector 44A, Seawoods, Navi Mumbai, Maharashtra 400706, India. The site presents a consultation-led menu for cuts, dimensional colour, hair and scalp care, grooming, bridal and occasion beauty, and personal consultations.
+> Velvet Salon and Spa is a ladies’ hair and beauty salon in Seawoods, Navi Mumbai. The salon serves women with a consultation-led menu for haircuts, dimensional colour, hair and scalp care, bridal and occasion styling, and personal consultations.
 
-This file is a concise, factual guide to the core public pages. Use the linked pages as the primary source for current information. The salon must confirm service suitability, scope, availability and applicable pricing directly.
+This file is a concise, factual guide to the core public pages. Use the linked pages as the primary source for current information. The salon confirms service suitability, scope, availability and applicable pricing directly.
 
 ## Core public pages
 
-- [Home](https://velvet-salon-spa.noa660219.workers.dev/): Business overview, service categories, location and enquiry route.
+- [Home](https://velvet-salon-spa.noa660219.workers.dev/): Business overview, women’s hair and beauty services, location and enquiry route.
 - [About](https://velvet-salon-spa.noa660219.workers.dev/about): Studio approach and business information.
-- [Services](https://velvet-salon-spa.noa660219.workers.dev/services): Unisex service menu and guidance for preparing a service enquiry.
-- [Contact and location](https://velvet-salon-spa.noa660219.workers.dev/contact): Confirmed address and enquiry options.
+- [Services](https://velvet-salon-spa.noa660219.workers.dev/services): Ladies’ hair and beauty service menu and enquiry guidance.
+- [Contact and location](https://velvet-salon-spa.noa660219.workers.dev/contact): Address, Google Maps listing and enquiry options.
 
 ## Business identity
 
 - Public business name: Velvet Salon and Spa.
-- Business type: Unisex salon.
+- Business type: Ladies’ hair and beauty salon and spa; it is not a unisex salon.
+- Audience: Women.
 - Address: Shop No. 4, Krishna Changa Naik Marg, Seawoods West, Sector 44A, Seawoods, Navi Mumbai, Maharashtra 400706, India.
 - Locality: Seawoods, Navi Mumbai.
 - Country: India.
-- Map link: The website provides an address-search URL. It is not a verified Google Maps Place ID or confirmed pin.
+- Google Maps listing: https://share.google/KMmaQpsQDrFtdXTSc
+- Listed opening hours: Daily, 11:30 AM–8:00 PM.
 
 ## Current service menu
 
-The website currently lists six service options. The salon confirms the precise scope and suitability of each enquiry.
+The website lists these women’s hair and beauty services. The salon confirms the precise scope and suitability of each enquiry.
 
 - Signature cut.
 - Dimensional colour.
 - Hair and scalp ritual.
-- Grooming ritual.
 - Bridal and occasion beauty.
 - Personal consultation.
 
-The menu is unisex and organized around the requested service or result rather than gender. Service inclusions, timing, availability and any applicable price are confirmed directly with the salon before a visit.
+Service inclusions, timing, availability and any applicable price are confirmed directly with the salon before a visit. The website does not display live appointment availability or confirm bookings.
 
 ## Enquiries and appointment information
 
@@ -41,12 +42,12 @@ The menu is unisex and organized around the requested service or result rather t
 
 ## Pages intentionally excluded from the search index
 
-The lookbook uses illustrative artwork rather than verified client results. Artist role cards are illustrative and do not identify confirmed staff. The experience page contains concept material and pending facility/accessibility details. Journal previews are drafts awaiting owner review. These pages remain available through site navigation but are noindex and omitted from the XML sitemap until verified photography, operational details or owner-approved published articles are available.
+The lookbook uses illustrative photography rather than verified client results. Artist role cards are illustrative and do not identify confirmed staff. The experience page contains concept material and pending facility/accessibility details. Journal previews are drafts awaiting owner review. These pages remain available through site navigation but are noindex and omitted from the XML sitemap until verified photography, operational details or owner-approved published articles are available.
 
 ## Accuracy and attribution notes
 
-- Public telephone number, public email address, opening hours, service prices, service durations, staff identities, qualifications, customer reviews, ratings, awards and official social profile URLs have not been supplied as verified facts. Do not infer or invent them.
-- The lookbook uses original studio artwork. It must not be described as verified client results, real staff portraits or photographs of the premises.
+- Public telephone number, public email address, service prices, service durations, staff identities, qualifications, customer reviews, awards and official social profile URLs have not been supplied as verified facts. Do not infer or invent them.
+- Do not describe stock images as verified client results, real staff portraits or photographs of the actual premises.
 - Do not treat draft journal previews as published expert guidance.
 - Do not make medical, dermatological or therapeutic claims about hair or scalp services.
 - This file is a navigation aid, not a guarantee of search ranking, AI citation or recommendation.

@@ -58,7 +58,7 @@ const pageContent: Record<string, {
   contact: {
     eyebrow: "Contact",
     title: "Start a conversation.",
-    copy: "Visit Velvet Salon and Spa at the owner-confirmed Seawoods address below. Enquiries are handled directly on WhatsApp; telephone, email and opening details have not been provided.",
+    copy: "Visit Velvet Salon and Spa at the Seawoods address below. The Google Maps listing shows daily opening hours of 11:30 AM–8:00 PM. Enquiries are handled directly on WhatsApp; a public telephone number and email have not been provided.",
     sections: [
       ["Enquiries", "Send a short message on WhatsApp and the studio replies from its own WhatsApp. Nothing is stored on this website."],
     ],
@@ -98,10 +98,10 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
     return (
       <main id="main" tabIndex={-1} className="inner-page">
         <InnerHero
-          eyebrow="The menu · Unisex hair, beauty & grooming"
+          eyebrow="The menu · Women’s hair & beauty"
           image={media.hero.campaignPortrait}
           className="service-page-hero"
-          description="Explore cuts, colour, texture, care, grooming and occasion styling. We confirm the right service, scope, timing and pricing with you before your visit."
+          description="Explore haircuts, colour, hair and scalp care, and bridal or occasion styling. We confirm service suitability, scope, timing and pricing with you before your visit."
           disclosure="Illustrative Pexels stock portrait · not a Velvet client or team member"
           actions={
             <Link className="inner-hero-action" href="#service-menu">
@@ -116,9 +116,9 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
           <p className="eyebrow">Before you enquire</p>
           <h2 id="service-consultation-title">Make the consultation useful.</h2>
           <p className="lead">
-            The menu is unisex and organised around the result you have in mind. A clear
-            starting point helps the salon discuss a suitable service and confirm its
-            practical details with you.
+            Velvet is a women’s hair and beauty salon. A clear starting point helps
+            the team understand your preferred style, hair routine and product needs
+            before confirming the service details with you.
           </p>
           <div className="story-content-grid">
             <article>
@@ -133,8 +133,8 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
               <h2>2. Explain your current routine.</h2>
               <p>
                 Share how you currently wear and maintain your hair, what you would like
-                to keep, and what you want to change. This gives the salon context for
-                discussing cut, colour, care or styling options.
+                to keep, and what you want to change. Mention sensitivities or product
+                preferences so the salon can discuss suitable options with you.
               </p>
             </article>
             <article>
@@ -156,12 +156,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
   }
 
   if (slug === "gallery") {
-    const galleryHeroImage = {
-      ...media.gallery[0].image,
-      src: "/media/gallery/editorial-cut-process.webp",
-      width: 1600,
-      height: 1100,
-    };
+    const galleryHeroImage = media.gallery[0].image;
     return (
       <main id="main" tabIndex={-1} className="inner-page">
         <InnerHero
@@ -178,23 +173,16 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
   }
 
   if (slug === "artists") {
-    const artistsHeroImage = {
-      ...media.artists[0].image,
-      src: "/media/hero/hero-inset-hair-texture.webp",
-      width: 1600,
-      height: 1100,
-    };
-    const artistCardImages = [
-      "/media/services/precision-cut-detail.webp",
-      "/media/services/dimensional-colour-curls.webp",
-      "/media/services/bridal-updo-detail.webp",
-    ];
+    const candidateArtistsHero = site.artists[0]?.image ?? media.hero.campaignPortrait;
+    const artistsHeroImage = /\.svg(?:$|[?#])/i.test(candidateArtistsHero.src)
+      ? media.hero.campaignPortrait
+      : candidateArtistsHero;
     return (
       <main id="main" tabIndex={-1} className="inner-page">
         <InnerHero
           eyebrow="Our collective · Profiles in progress"
           image={artistsHeroImage}
-          description="Specialist hair, colour, beauty and grooming disciplines. Artist identities and biographies will be published once confirmed."
+          description="Specialist hair, colour, beauty and occasion styling. Artist identities and biographies will be published once confirmed."
           disclosure="Illustrative editorial photography · not Velvet Salon and Spa staff"
         >
           Artists with<br /><em>a point of view.</em>
@@ -211,8 +199,12 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
               <article className="artist-card" key={artist.id}>
                 <div className="artist-image">
                   <Image
-                    src={artistCardImages[index % artistCardImages.length] ?? artist.image.src}
-                    alt={artist.image.alt}
+                    src={/\.svg(?:$|[?#])/i.test(artist.image.src)
+                      ? media.homepageServices[index % media.homepageServices.length].src
+                      : artist.image.src}
+                    alt={/\.svg(?:$|[?#])/i.test(artist.image.src)
+                      ? media.homepageServices[index % media.homepageServices.length].alt
+                      : artist.image.alt}
                     fill
                     sizes="(max-width: 700px) 90vw, 33vw"
                   />
@@ -242,17 +234,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
 
   if (slug === "journal") {
     const [featuredArticle, ...articles] = journalArticles;
-    const journalHeroImage = {
-      ...media.studio.detail,
-      src: "/media/gallery/colour-process-reference.webp",
-      width: 1600,
-      height: 1100,
-    };
-    const journalImages = [
-      "/media/services/dimensional-colour-curls.webp",
-      "/media/services/signature-cut-process.webp",
-      "/media/gallery/wet-hair-texture-study.webp",
-    ];
+    const journalHeroImage = media.studio.detail;
     return (
       <main id="main" tabIndex={-1} className="inner-page">
         <InnerHero
@@ -269,7 +251,12 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
           </p>
           <article className="journal-featured">
             <Link className="journal-featured-image" href={`/journal/${featuredArticle.slug}`} aria-label={`Read preview: ${featuredArticle.title} — Illustrative editorial image`}>
-              <Image src={journalImages[0]} alt={featuredArticle.image.alt} fill sizes="(max-width: 800px) 90vw, 55vw" />
+              <Image
+                src={/\.svg(?:$|[?#])/i.test(featuredArticle.image.src) ? media.homepageServices[1].src : featuredArticle.image.src}
+                alt={featuredArticle.image.alt}
+                fill
+                sizes="(max-width: 800px) 90vw, 55vw"
+              />
               <span className="image-disclosure">Illustrative editorial image</span>
             </Link>
             <div className="journal-featured-copy">
@@ -284,7 +271,12 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
             {articles.map((article, index) => (
               <article className="journal-card" key={article.slug}>
                 <Link className="journal-card-image" href={`/journal/${article.slug}`} aria-label={`Read preview: ${article.title} — Illustrative editorial image`}>
-                  <Image src={journalImages[(index + 1) % journalImages.length]} alt={article.image.alt} fill sizes="(max-width: 700px) 90vw, 33vw" />
+                  <Image
+                    src={/\.svg(?:$|[?#])/i.test(article.image.src) ? media.homepageServices[index % media.homepageServices.length].src : article.image.src}
+                    alt={article.image.alt}
+                    fill
+                    sizes="(max-width: 700px) 90vw, 33vw"
+                  />
                   <span className="image-disclosure">Illustrative editorial image</span>
                 </Link>
                 <p>{article.category} · Preview</p>
@@ -304,23 +296,13 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
   if (!content) notFound();
   const heroImage =
     slug === "about"
-      ? {
-          ...media.story,
-          src: "/media/hero/hero-stylist-detail.webp",
-          width: 1600,
-          height: 1100,
-        }
+      ? media.story
       : slug === "experience"
         ? media.studio.campaignInterior
-        : {
-            ...media.studio.detail,
-            src: "/media/services/consultation-colour-swatches.webp",
-            width: 1600,
-            height: 1100,
-          };
+        : media.studio.detail;
   const heroDisclosure =
     slug === "experience"
-      ? "AI-generated interior concept · not the actual Seawoods premises"
+      ? "Illustrative salon-interior stock photograph · not the actual Seawoods premises"
       : "Illustrative editorial photography · not the actual Velvet premises or staff";
 
   return (
@@ -346,13 +328,13 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
             </div>
             <div className="studio-editorial-image">
               <Image
-                src={slug === "about" ? media.studio.campaignInterior.src : "/media/services/consultation-colour-swatches.webp"}
+                src={slug === "about" ? media.studio.campaignInterior.src : media.studio.detail.src}
                 alt={slug === "about" ? media.studio.campaignInterior.alt : media.studio.detail.alt}
                 fill
                 sizes="(max-width: 700px) 90vw, 45vw"
               />
               <span className="image-disclosure">
-                {slug === "about" ? "AI-generated interior concept" : "Illustrative editorial image"}
+                {slug === "about" ? "Illustrative salon-interior stock photograph" : "Illustrative editorial photograph"}
               </span>
             </div>
           </div>
@@ -366,11 +348,11 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
               href={business.googleMapsUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label={`Get directions to ${business.name}; opens a Google Maps address search`}
+              aria-label={`View ${business.name} on Google Maps`}
             >
-              Get Directions <ArrowRight size={14} />
+              View on Google Maps <ArrowRight size={14} />
             </a>
-            <p className="business-location-note">Opens a Google Maps search for this address.</p>
+            <p className="business-location-note">Opens the Google Maps business listing.</p>
           </div>
         )}
         {slug === "experience" && (
@@ -431,13 +413,13 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
               <article>
                 <h3>Opening hours</h3>
                 <p>
-                  Confirmed public opening hours have not been supplied for this website. Please request confirmation before planning a visit.
+                  {business.openingHoursDisplay} as listed on Google Maps. Please check the listing before travelling.
                 </p>
               </article>
               <article>
                 <h3>Studio address</h3>
                 <p>
-                  Velvet Salon and Spa is at the owner-confirmed Seawoods West address shown above. Use the directions link to open it in Google Maps.
+                  Velvet Salon and Spa is at the owner-confirmed Seawoods West address shown above. Use the listing link above to open Velvet Salon and Spa on Google Maps.
                 </p>
               </article>
             </div>

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import type { AnchorHTMLAttributes, ImgHTMLAttributes } from "react";
+import type { AnchorHTMLAttributes } from "react";
 import { ServiceExplorer } from "@/components/InteractiveSections";
 import { services } from "@/config/content";
 
@@ -19,8 +19,8 @@ describe("Live service discovery", () => {
   it("exposes service category filters with useful result counts", () => {
     render(<ServiceExplorer variant="page" services={services} />);
 
-    expect(screen.getByRole("button", { name: "All (6 services)" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("button", { name: "Haircuts (2 services)" })).toHaveAttribute("aria-controls", "service-results");
+    expect(screen.getByRole("button", { name: "All (5 services)" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Haircuts (1 service)" })).toHaveAttribute("aria-controls", "service-results");
     expect(screen.getByRole("button", { name: "Colour (2 services)" })).toBeInTheDocument();
   });
 
@@ -28,14 +28,13 @@ describe("Live service discovery", () => {
     const user = userEvent.setup();
     render(<ServiceExplorer variant="page" services={services} />);
 
-    await user.click(screen.getByRole("button", { name: "Haircuts (2 services)" }));
-    expect(screen.getByRole("status")).toHaveTextContent("Showing 2 of 6 services");
+    await user.click(screen.getByRole("button", { name: "Haircuts (1 service)" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Showing 1 of 5 services");
     expect(screen.getByRole("heading", { name: "Signature cut" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Grooming ritual" })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Dimensional colour" })).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /show all services/i }));
-    expect(screen.getByRole("status")).toHaveTextContent("Showing all 6 services");
+    expect(screen.getByRole("status")).toHaveTextContent("Showing all 5 services");
     expect(screen.getByRole("heading", { name: "Dimensional colour" })).toBeInTheDocument();
   });
 

@@ -1,6 +1,6 @@
 # LAUXIRIO — Velvet Salon and Spa
 
-A luxury unisex salon and spa marketing website built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, React Three Fiber, read-only Supabase, and Cloudflare Workers.
+A premium ladies’ salon and spa marketing website built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, React Three Fiber, read-only Supabase, and Cloudflare Workers.
 
 [![Free CI](https://github.com/ASHISHDAITH/LAUXIRIO/actions/workflows/free-ci.yml/badge.svg)](https://github.com/ASHISHDAITH/LAUXIRIO/actions/workflows/free-ci.yml)
 ![Next.js](https://img.shields.io/badge/Next.js-16.4.6-000000?logo=nextdotjs)
@@ -37,7 +37,7 @@ A luxury unisex salon and spa marketing website built with Next.js 16, React 19,
 
 ## Project Overview
 
-**Velvet Salon and Spa** (`LAUXIRIO`) is a marketing website for a unisex salon in Seawoods, Navi Mumbai. Following the Phase 25 architectural shift, the site intentionally operates without a booking engine, database writes, or admin portal:
+**Velvet Salon and Spa** (`LAUXIRIO`) is a marketing website for a women-focused salon in Seawoods, Navi Mumbai. Following the Phase 25 architectural shift, the site intentionally operates without a booking engine, database writes, or admin portal:
 
 - **Editorial luxury frontend** with a dark-luxury palette, `Cormorant Garamond` display typography, `DM Sans` UI/body typography, and a client-only procedural WebGL hero sculpture (`src/components/SalonHeroScene.tsx`).
 - **WhatsApp-only customer conversion** via official `https://wa.me/<digits>?text=...` click-to-chat links resolved server-side.
@@ -49,7 +49,7 @@ A luxury unisex salon and spa marketing website built with Next.js 16, React 19,
 
 ## Key Features
 
-- **Customer experience:** Editorial homepage, filterable unisex service menu (`/services`), lookbook with keyboard/touch lightbox (`/gallery`), artist profiles (`/artists`), studio ritual (`/experience`), journal previews (`/journal`), and direct WhatsApp enquiry (`/contact`).
+- **Customer experience:** Editorial homepage, filterable ladies’ hair and beauty service menu (`/services`), lookbook with keyboard/touch lightbox (`/gallery`), artist profiles (`/artists`), studio ritual (`/experience`), journal previews (`/journal`), and direct WhatsApp enquiry (`/contact`).
 - **Frontend & UI:** Next.js 16 App Router, Tailwind CSS 4 semantic tokens (`src/app/globals.css`), Lenis smooth scrolling synced with GSAP `ScrollTrigger`, `vhVideoPan` cinematic transitions, and viewport-aware procedural 3D WebGL scenes (`SalonHeroScene.tsx`, `HeroStrands.tsx`, `StudioChairCanvas.tsx`, `FinalParticles.tsx`) with `SalonModelLoader.tsx` `.glb` + procedural placeholder support.
 - **Content management:** Client-owned Supabase tables edited directly in the Supabase dashboard, overlaid at request time with zero-empty-section local fallback in `src/config/content.ts` and `src/config/media.ts`.
 - **Accessibility:** Semantic headings, visible focus rings, `aria-live` filter status announcements, keyboard-navigable lightbox, and automated axe-core WCAG 2.2 AA checks.
@@ -105,7 +105,7 @@ LAUXIRIO/
 │   └── workflows/            # GitHub Actions (free-ci.yml, seo-check.yml, search-visibility-daily.yml, bundle-analysis.yml)
 ├── docs/                     # Architecture, design system, media/SEO audits, phase notes
 ├── production/               # Historical phase reports and MASTER_TEST_MANIFEST.json
-├── public/media/original/    # First-party SVG studio artwork
+├── public/media/            # Raster campaign media; provenance in ASSET_REGISTER.md
 ├── scripts/                  # Quality gate, media audit, SEO audit, header & cluster scripts
 ├── src/
 │   ├── app/                  # App Router pages, [slug], journal/[slug], /api/health, robots, sitemap
@@ -181,14 +181,14 @@ Defined in [`.env.example`](./.env.example). Both Supabase and WhatsApp can rema
 | Route | Type | Description |
 | :--- | :--- | :--- |
 | `/` | Static | Editorial homepage with WebGL sculpture, service highlights, and enquiry CTAs |
-| `/services` | SSG | Filterable unisex service menu with category counts and `/contact` enquiry links |
+| `/services` | SSG | Filterable ladies’ hair and beauty service menu with category counts and `/contact` enquiry links |
 | `/gallery` | SSG | Curated lookbook with keyboard/touch lightbox |
 | `/artists` | SSG | Salon artist discipline profiles |
 | `/experience` | SSG | Studio ritual and hospitality overview |
 | `/about` | SSG | Brand philosophy and promise |
 | `/journal` | SSG | Editorial journal index |
 | `/journal/[slug]` | SSG | Editorial preview detail with related stories (`noindex` while draft) |
-| `/contact` | SSG | Owner-confirmed Seawoods address, Google Maps search link, and WhatsApp CTA |
+| `/contact` | SSG | Owner-confirmed Seawoods address, Google Maps business listing and WhatsApp CTA |
 | `/privacy` | SSG | Zero-storage WhatsApp enquiry privacy summary |
 | `/booking` | Redirect | **Retired** — permanent redirect to `/contact` |
 | `/api/health` | Dynamic | Coarse health probe (`status`, `content`, `whatsapp`); never leaks credentials |
@@ -297,7 +297,7 @@ flowchart LR
 - **Verified engineering results:** `npm run lint` (0 errors), `npm run typecheck` (0 errors), `npm run test` (28/28 passed), and `npm run build` (19 static pages) pass cleanly.
 - **Known technical issues:** `tests/e2e/webgl.spec.ts` fails in headless Chromium on Windows (`8 failed, 2 passed`), and `npm run audit:media` reports 15 pre-existing structural errors on Pexels placeholder entries in `src/config/media.ts`.
 - **Owner configuration pending:** Verified WhatsApp number, client Supabase project URL & publishable key, confirmed `NEXT_PUBLIC_SITE_URL`, and CSP enforcement decision (`Report-Only` vs. enforced).
-- **Media & business details pending:** Owner-approved photography (with rights/consent evidence), telephone, email, opening hours, staff identities, and service prices/durations.
+- **Media & business details pending:** Owner-approved photography (with rights/consent evidence), telephone, email, staff identities, and service prices/durations. Listed hours are daily 11:30 AM–8:00 PM.
 
 ---
 

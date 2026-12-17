@@ -108,7 +108,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
         <div className="footer-main">
           <div>
             <Link className="brand footer-brand" href="/">{business.name}</Link>
-            <p>Unisex hair, beauty and grooming in Seawoods.</p>
+            <p>Women’s hair and beauty in Seawoods.</p>
             <nav className="footer-nav" aria-label="Footer">
               {links.map(([label, href]) => (
                 <Link key={href} href={href}>{label}</Link>
@@ -122,9 +122,9 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
               href={business.googleMapsUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label={`Get directions to ${business.name}; opens a Google Maps address search`}
+              aria-label={`View ${business.name} on Google Maps`}
             >
-              Get Directions
+              View on Google Maps
             </a>
           </div>
           <div className="footer-column">
@@ -142,8 +142,8 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
           </div>
           <div className="footer-column">
             <p>Hours</p>
-            {openingHours ? (
-              <span>{openingHours}</span>
+            {openingHours || business.openingHoursDisplay ? (
+              <span>{business.openingHoursDisplay || openingHours}</span>
             ) : (
               <span>Schedule details will be published after verification.</span>
             )}

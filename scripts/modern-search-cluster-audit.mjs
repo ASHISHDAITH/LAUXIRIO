@@ -89,7 +89,8 @@ const hasSSR = home.length > 0 && content.length > 0 && !/use client/.test(home.
 const hasInquiryPath = home.includes("WhatsAppInquiry") &&
   (home.includes("salon-hero-actions") || home.includes("hv3-actions") || home.includes("vh-hero-actions")) &&
   inquiry.includes("WhatsApp") && inquiry.length > 0;
-const hasMapLink = siteChrome.includes("Get Directions") && siteChrome.includes("googleMapsUrl");
+const hasMapLink = siteChrome.includes("googleMapsUrl") &&
+  (siteChrome.includes("View on Google Maps") || siteChrome.includes("Get Directions"));
 const promptRows = countCsvRows(promptsCsv);
 
 set(1, missingRequired.length ? "FAIL" : "PARTIAL",
@@ -107,8 +108,8 @@ set(4, hasBusiness ? "PASS" : "FAIL",
 set(5, "OWNER ACTION", "No independently verified backlink/mention dataset is connected.",
   "Earn relevant local/industry mentions; record each published URL and date. Do not buy links.");
 set(6, hasSchema && hasBusiness && hasMapLink ? "PARTIAL" : "FAIL",
-  "Confirmed NAP, BeautySalon schema and Maps address-search link exist; Google Business Profile ownership and exact Place pin are unverified.",
-  "Owner: verify/claim the exact Google Business Profile and reconcile directories.");
+  "Confirmed NAP, BeautySalon schema and the owner-provided Google Maps business listing URL are configured; owner account access and directory consistency are not independently verified.",
+  "Keep the supplied business listing link and reconcile NAP across owner-managed directories; do not claim profile ownership or verification without evidence.");
 set(7, answerEngineering ? "PARTIAL" : "OWNER ACTION",
   "Answer-engineering guidance is installed; no live featured-snippet appearance has been observed.",
   "Structure useful answers and measure actual snippet appearances separately.");

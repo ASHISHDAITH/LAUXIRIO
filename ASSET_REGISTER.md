@@ -1,15 +1,40 @@
 # Media asset register
 
-## Phase 30 homepage concept assets — 2026-12-14
+## Current frontend media set — 2026-12-17
 
-The dark-luxury homepage branch adds two locally stored AI-generated concept assets under `public/media/campaign/`:
+The premium editorial frontend maps visible media placements to raster photographs. The runtime source of truth is `src/config/media.ts`. The current catalogue contains 10 distinct Pexels photographs appropriate to a women-focused hair and beauty salon:
+
+| Photo | Creator | Intended use | Source | Status |
+|---|---|---|---|---|
+| Pexels 29991415 | Antonio Friedemann | Hero / women's editorial portrait | [Pexels](https://www.pexels.com/photo/elegant-portrait-of-a-woman-with-long-dark-hair-29991415/) | `licensed-review-pending` |
+| Pexels 17784000 | Alex Ozerov-Meyer | Hairdresser with comb and scissors | [Pexels](https://www.pexels.com/photo/woman-holding-comb-and-scissors-17784000/) | `licensed-review-pending` |
+| Pexels 29189919 | SIE7E | Colour application | [Pexels](https://www.pexels.com/photo/professional-hair-styling-session-in-salon-29189919/) | `licensed-review-pending` |
+| Pexels 2504952 | Rene Terp | Hair finishing / care | [Pexels](https://www.pexels.com/photo/woman-styling-hair-of-customer-2504952/) | `licensed-review-pending` |
+| Pexels 7750130 | Max Vakhtbovych | Generic salon-interior reference | [Pexels](https://www.pexels.com/photo/wide-shot-of-a-hair-salon-7750130/) | `licensed-review-pending` |
+| Pexels 37472879 | Alexander Mass | Bridal / occasion styling | [Pexels](https://www.pexels.com/photo/bride-getting-ready-with-elegant-hairdo-37472879/) | `licensed-review-pending` |
+| Pexels 7128583 | cottonbro studio | Curl / texture styling | [Pexels](https://www.pexels.com/photo/close-up-photo-of-hair-styling-7128583/) | `licensed-review-pending` |
+| Pexels 32894759 | Ayumi Photo | Finished updo / styling | [Pexels](https://www.pexels.com/photo/elegant-hairstyle-preparation-in-a-salon-setting-32894759/) | `licensed-review-pending` |
+| Pexels 29546551 | Doğan Alpaslan Demir | Close-up colour process | [Pexels](https://www.pexels.com/photo/close-up-of-hair-coloring-process-in-salon-29546551/) | `licensed-review-pending` |
+| Pexels 19239103 | Farhad Ibrahimzade | Women's haircut process | [Pexels](https://www.pexels.com/photo/young-beautiful-woman-having-her-hair-cut-at-the-hairdresser-scissors-cut-the-girls-hair-19239103/) | `licensed-review-pending` |
+
+Pexels' platform license/source page is recorded in the media catalogue. This does not establish separate model/property releases, implied endorsement rights or owner approval. All stock images remain illustrative only; they must not be represented as Velvet employees, clients or completed salon work. The interior photograph is a generic reference, not a photograph of the actual Seawoods premises.
+
+The branch contains no standalone `.svg` files under `public/`, and the retired SVG media generator has been removed. The Next Image configuration does not enable SVG image rendering. Historical tables below record older/rejected media decisions only; those retired barber/grooming assets are not part of the current women's salon site.
+
+**Release state:** photo-led frontend composition is implemented; rights review and owner-approved team, client-work and actual-premises photography remain outstanding. Regenerate `docs/MEDIA_AUDIT.md` using `npm run audit:media` before commercial media approval.
+
+---
+
+## Historical Phase 30 homepage concept assets — 2026-12-14 (superseded on this branch)
+
+The earlier dark-luxury homepage branch added two locally stored AI-generated concept assets under `public/media/campaign/`. These were replaced in the frontend-redesign branch by raster stock-photo references, and are no longer part of the runtime media catalogue.
 
 | File | Use | Provenance | Status |
 |---|---|---|---|
 | `hero-model.webp` | Homepage portrait arch | Generated with OpenAI ImageGen and cropped for the page mockup | `unverified-placeholder` |
 | `interior-concept.webp` | Homepage studio concept panel | Generated with OpenAI ImageGen for visual direction | `unverified-placeholder` |
 
-These are temporary editorial concepts only. They do not depict a verified Velvet Salon and Spa employee, client, completed service result or actual premises. Visible captions remain in the homepage. Both records are intentionally marked `unverified-placeholder` in `src/config/media.ts`; do not change them to an approved status without owner review and the applicable evidence. The next `npm run audit:media` run will report two unverified placeholders and the media release will remain NOT READY until the owner supplies or approves replacement assets.
+These are temporary editorial concepts only. They do not depict a verified Velvet Salon and Spa employee, client, completed service result or actual premises. Visible captions remain in the homepage. In the historical implementation, both records were marked `unverified-placeholder` in `src/config/media.ts`; that mapping has since been replaced; do not change them to an approved status without owner review and the applicable evidence. The next `npm run audit:media` run will report two unverified placeholders and the media release will remain NOT READY until the owner supplies or approves replacement assets.
 
 
 ## Historical baseline (2026-12-13; superseded by later phase records)
@@ -169,12 +194,12 @@ The homepage now uses six Pexels CDN photographs as **temporary editorial stock 
 
 | Placement | Pexels photo ID | Creator shown by source | Source image |
 |---|---:|---|---|
-| Homepage hero portrait | 29991415 | Toni | [Pexels CDN image](https://images.pexels.com/photos/29991415/pexels-photo-29991415.jpeg?cs=srgb&dl=pexels-toni-29991415.jpg&fm=jpg) |
-| Studio atmosphere panel | 31323301 | Harsh Vardhan | [Pexels CDN image](https://images.pexels.com/photos/31323301/pexels-photo-31323301.png?cs=srgb&dl=pexels-hvfilmz-31323301.jpg&fm=jpg) |
-| Signature cut card | 9992816 | Alex Urezkov | [Pexels CDN image](https://images.pexels.com/photos/9992816/pexels-photo-9992816.jpeg?cs=srgb&dl=pexels-instasky-9992816.jpg&fm=jpg) |
+| Homepage hero portrait | 29991415 | Antonio Friedemann | [Pexels CDN image](https://images.pexels.com/photos/29991415/pexels-photo-29991415.jpeg?cs=srgb&dl=pexels-toni-29991415.jpg&fm=jpg) |
+| Studio atmosphere reference | 7750130 | Max Vakhtbovych | [Pexels CDN image](https://images.pexels.com/photos/7750130/pexels-photo-7750130.jpeg?auto=compress&cs=tinysrgb&w=1800) |
+| Women's haircut process | 19239103 | Farhad Ibrahimzade | [Pexels CDN image](https://images.pexels.com/photos/19239103/pexels-photo-19239103.jpeg?auto=compress&cs=tinysrgb&w=1600) |
 | Dimensional colour card | 29189919 | SIE7E | [Pexels CDN image](https://images.pexels.com/photos/29189919/pexels-photo-29189919.jpeg?cs=srgb&dl=pexels-sie7e-29189919.jpg&fm=jpg) |
 | Hair and scalp care card | 2504952 | Rene Terp | [Pexels CDN image](https://images.pexels.com/photos/2504952/pexels-photo-2504952.jpeg?cs=srgb&dl=pexels-reneterp-2504952.jpg&fm=jpg) |
-| Grooming card | 10024237 | Alex Urezkov | [Pexels CDN image](https://images.pexels.com/photos/10024237/pexels-photo-10024237.jpeg?cs=srgb&dl=pexels-instasky-10024237.jpg&fm=jpg) |
+| Bridal and occasion card | 37472879 | Alexander Mass | [Pexels CDN image](https://images.pexels.com/photos/37472879/pexels-photo-37472879.jpeg?auto=compress&cs=tinysrgb&w=1600) |
 
 License reference: [Pexels License](https://www.pexels.com/license/). Pexels permits free use under its license, subject to restrictions including misleading endorsement. A free-use label is not proof that separate model/property releases have been reviewed for this specific commercial presentation.
 
@@ -183,7 +208,7 @@ The page displays a visible stock-image disclosure in the hero, service cards an
 
 ## Phase 33.2 — service-menu image reuse and studio concept (2026-12-16)
 
-The Services page now reuses four already-registered Pexels references for matching service categories: signature cutting, dimensional colour, hair/scalp care and grooming. Their existing `licensed-review-pending` status is unchanged. They remain illustrative stock photographs and must not be presented as Velvet staff, clients, completed work or endorsements. Their original creator, source page, platform license reference and release caveat remain recorded in `src/config/media.ts`.
+The current public Services page uses four women-focused Pexels references for signature cutting, dimensional colour, hair/scalp care and bridal/occasion styling. Their existing `licensed-review-pending` status is unchanged. They remain illustrative stock photographs and must not be presented as Velvet staff, clients, completed work or endorsements. Their original creator, source page, platform license reference and release caveat remain recorded in `src/config/media.ts`.
 
 The former homepage studio atmosphere image (Pexels photo `31323301`) has been removed from current public usage because its visible third-party salon identity could create a misleading association. It is retained in the Phase 31 historical record above only.
 
@@ -195,4 +220,4 @@ A new concept image is registered:
 
 This concept is an unbranded visual reference only. It does not depict the actual Seawoods premises, verified facilities, staff or clients. It must be replaced with owner-approved premises photography before the website presents an actual record of the salon interior.
 
-The service menu continues to prefer owner-managed published Supabase service images when present. Otherwise it uses the existing registered illustrative photographs for matching cut, colour, care and grooming services, and retains original project artwork for categories without a suitable photograph. The visible media disclosure explains those distinctions.
+The service menu continues to prefer owner-managed published Supabase service images when present. Otherwise it uses the existing registered illustrative photographs for matching cut, colour, care and bridal/occasion services; all remaining active image placements use the registered raster photo references. The visible media disclosure explains those distinctions.

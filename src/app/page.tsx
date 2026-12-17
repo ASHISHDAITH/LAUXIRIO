@@ -10,6 +10,7 @@ import VisitFaqPanel from "@/components/VisitFaqPanel";
 import FinalParticles from "@/components/FinalParticles";
 import StudioChair from "@/components/StudioChair";
 import WhatsAppInquiry from "@/components/WhatsAppInquiry";
+import { GalleryExplorer } from "@/components/InteractiveSections";
 import { getSiteContent } from "@/lib/site-content";
 import { whatsappMessages } from "@/lib/whatsapp";
 import { business } from "@/config/business";
@@ -60,9 +61,9 @@ export default async function Home() {
           </h1>
 
           <p className="vh-hero-lead">
-            Considered cuts, dimensional colour, hair and scalp care, and modern
-            grooming. A unisex salon experience shaped around the way you want to
-            wear your hair.
+            Thoughtful haircuts, dimensional colour, hair and scalp care, and
+            occasion styling in a women’s salon shaped around personal consultation
+            and careful product selection.
           </p>
 
           <div className="vh-hero-actions">
@@ -103,16 +104,16 @@ export default async function Home() {
           <div className="vh-service-band-group">
             <span>Cut & styling</span><i aria-hidden="true" />
             <span>Colour</span><i aria-hidden="true" />
-            <span>Texture & care</span><i aria-hidden="true" />
-            <span>Grooming</span><i aria-hidden="true" />
-            <span>Occasion</span><i aria-hidden="true" />
+            <span>Hair & scalp care</span><i aria-hidden="true" />
+            <span>Bridal styling</span><i aria-hidden="true" />
+            <span>Personal consultation</span><i aria-hidden="true" />
           </div>
           <div className="vh-service-band-group" aria-hidden="true">
             <span>Cut & styling</span><i />
             <span>Colour</span><i />
-            <span>Texture & care</span><i />
-            <span>Grooming</span><i />
-            <span>Occasion</span><i />
+            <span>Hair & scalp care</span><i />
+            <span>Bridal styling</span><i />
+            <span>Personal consultation</span><i />
           </div>
         </div>
       </section>
@@ -129,9 +130,9 @@ export default async function Home() {
           </div>
           <div className="vh-menu-intro">
             <p>
-              Browse by the result you have in mind, not by gender. Explore the
-              essentials, then speak with the salon about suitability, inclusions
-              and the details of your visit.
+              Explore haircuts, colour, hair and scalp care, and occasion styling.
+              Each service begins with a conversation about your preferences, hair
+              and routine before the salon confirms the practical details.
             </p>
             <Link href="/services" className="vh-inline-link vh-inline-link-light">
               View the full service menu <ArrowUpRight size={16} aria-hidden="true" />
@@ -265,6 +266,61 @@ export default async function Home() {
         </section>
       </CraftSectionMotion>
 
+      <GalleryExplorer variant="home" items={content.gallery} />
+
+      <section className="vh-artists" aria-labelledby="vh-artists-title">
+        <div className="vh-artists-inner">
+          <div className="vh-artists-heading">
+            <div>
+              <p className="vh-section-label">The people / The craft</p>
+              <h2 id="vh-artists-title">A point of <em>view.</em></h2>
+            </div>
+            <div>
+              <p className="vh-artists-intro">
+                Hair, colour, beauty and occasion styling each call for a
+                considered approach. Explore the specialist focus, then contact
+                the salon to discuss the service that suits your brief.
+              </p>
+              <Link href="/artists" className="vh-inline-link">
+                Meet the artists <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="vh-artists-grid">
+            {content.artists.slice(0, 3).map((artist, index) => {
+              const artistImage = /\.svg(?:$|[?#])/i.test(artist.image.src)
+                ? media.homepageServices[index % media.homepageServices.length]
+                : artist.image;
+              return (
+                <article className="vh-artist-card" key={artist.id}>
+                  <Link href="/artists" aria-label={`Explore ${artist.role} profile`}>
+                    <div className="vh-artist-image">
+                      <Image
+                        src={artistImage.src}
+                        alt={artistImage.alt}
+                        fill
+                        sizes="(max-width: 700px) 50vw, 31vw"
+                      />
+                    </div>
+                    <div className="vh-artist-copy">
+                      <p>Specialist profile / 0{index + 1}</p>
+                      <h3>{artist.role}</h3>
+                      <span>{artist.specialties}</span>
+                    </div>
+                  </Link>
+                </article>
+              );
+            })}
+          </div>
+          <p className="vh-artists-disclosure">
+            Illustrative stock photography only. These images do not depict
+            confirmed Velvet Salon and Spa staff; artist identities and
+            biographies are published once verified.
+          </p>
+        </div>
+      </section>
+
       <section className="vh-studio" aria-labelledby="vh-studio-title">
         <StudioImageReveal>
           <Image
@@ -275,7 +331,7 @@ export default async function Home() {
             sizes="(max-width: 820px) 100vw, 56vw"
           />
           <span className="vh-studio-image-note">
-            AI-generated interior concept · not the actual Seawoods premises
+            Illustrative salon-interior stock photograph · not the actual Seawoods premises
           </span>
         </StudioImageReveal>
         <div className="vh-studio-copy">
@@ -313,12 +369,12 @@ export default async function Home() {
             href={business.googleMapsUrl}
             target="_blank"
             rel="noreferrer"
-            aria-label="Search this address in Google Maps"
+            aria-label="View Velvet Salon and Spa on Google Maps"
           >
-            Search this address in Google Maps <ArrowUpRight size={16} aria-hidden="true" />
+            View the Google Maps listing <ArrowUpRight size={16} aria-hidden="true" />
           </a>
           <p className="vh-visit-note">
-            The map link opens an address search. It is not a verified business place pin.
+            Opens the owner-provided Google Maps listing for Velvet Salon and Spa.
           </p>
         </div>
 
