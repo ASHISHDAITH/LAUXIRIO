@@ -1,18 +1,29 @@
-name: Deploy Cloudflare Worker
+name: Cloudflare Worker build verification (no deployment)
 
 on:
-  push:
-    branches:
-      - main
+  pull_request:
+    branches: [main]
     paths:
       - "src/**"
       - "public/**"
       - "package.json"
       - "package-lock.json"
       - "wrangler.jsonc"
+      - "open-next.config.*"
       - "next.config.*"
       - "postcss.config.*"
-      - "scripts/**"
+      - ".github/workflows/deploy-cloudflare.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "public/**"
+      - "package.json"
+      - "package-lock.json"
+      - "wrangler.jsonc"
+      - "open-next.config.*"
+      - "next.config.*"
+      - "postcss.config.*"
       - ".github/workflows/deploy-cloudflare.yml"
   workflow_dispatch:
 
@@ -20,16 +31,16 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy-velvet-salon-production
-  cancel-in-progress: false
+  group: cloudflare-build-check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  deploy:
-    name: Build and deploy Velvet Salon and Spa
+  build-only:
+    name: Build Worker without deployment credentials
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
-      - name: Check out repository
+      - name: Check out source
         uses: actions/checkout@v4
 
       - name: Set up Node.js
@@ -38,27 +49,23 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Check Cloudflare deployment credentials
-        shell: bash
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          missing=()
-          [[ -n "$CLOUDFLARE_API_TOKEN" ]] || missing+=("CLOUDFLARE_API_TOKEN")
-          [[ -n "$CLOUDFLARE_ACCOUNT_ID" ]] || missing+=("CLOUDFLARE_ACCOUNT_ID")
-          if (( ${#missing[@]} > 0 )); then
-            printf '::error::Missing GitHub Actions secret(s): %s\n' "${missing[*]}"
-            echo "Add these under Repository Settings > Secrets and variables > Actions."
-            echo "Use an account-level Cloudflare API token with Edit Cloudflare Workers permission."
-            exit 1
-          fi
-
       - name: Install locked dependencies
         run: npm ci
 
-      - name: Build and deploy production Worker
-        run: npm run deploy
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build Next.js application
+        run: npm run build
+
+      - name: Build OpenNext Worker output only
+        run: npx opennextjs-cloudflare build
+
+      - name: Confirm this workflow never deploys
+        run: echo "Build verification only. Production deployments are performed locally with authenticated Wrangler. No Cloudflare credentials are required by this workflow."
