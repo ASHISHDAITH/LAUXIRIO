@@ -8,9 +8,9 @@ import { craftScrollState } from "@/lib/craft-scroll";
 gsap.registerPlugin(ScrollTrigger);
 
 const STAGES = [
-  { label: "Cut", index: "01 — 03 · Cut" },
-  { label: "Colour", index: "02 — 03 · Colour" },
-  { label: "Finish", index: "03 — 03 · Finish" },
+  "01 — 03 · Cut",
+  "02 — 03 · Colour",
+  "03 — 03 · Finish",
 ] as const;
 
 export default function CraftSectionMotion({
@@ -32,7 +32,7 @@ export default function CraftSectionMotion({
     const setActiveStage = (progress: number) => {
       const activeIndex = progress < 0.34 ? 0 : progress < 0.67 ? 1 : 2;
       craftScrollState.progress = progress;
-      if (stageCount) stageCount.textContent = STAGES[activeIndex].index;
+      if (stageCount) stageCount.textContent = STAGES[activeIndex];
       stepItems.forEach((item, index) => {
         item.classList.toggle("is-active", index === activeIndex);
       });
