@@ -1,6 +1,6 @@
 "use client";
 
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
 import {
   useEffect,
   useMemo,
@@ -388,9 +388,7 @@ function ActionTimeline({ reducedMotion }: { reducedMotion: boolean }) {
   const bladeRight = useRef<Group>(null);
   const brush = useRef<Group>(null);
   const finish = useRef<Group>(null);
-  const { camera } = useThree();
-
-  useFrame(({ clock, pointer }) => {
+  useFrame(({ clock, pointer, camera }) => {
     const progress = reducedMotion ? 0 : clamp01(craftScrollState.progress);
     const cut = ease(progress / 0.34);
     const colour = ease((progress - 0.33) / 0.34);
