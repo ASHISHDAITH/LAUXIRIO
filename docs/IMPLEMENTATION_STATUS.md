@@ -117,3 +117,13 @@
 - Refined the craft/philosophy transition and made booking availability feedback neutral (grey guidance vs red error) in `BookingForm.tsx`.
 - Rebuild report: `production/PREMIUM_DESIGN_REBUILD.md`. Browser evidence: `production/VISUAL_REGRESSION_REPORT.md`. Final status/acceptance table: `production/FINAL_IMPLEMENTATION_STATUS.md`.
 - Booking backend remains unconfigured (`/api/appointments` → 503); no booking API, schema or service ID was changed. No rights were marked approved; nothing was staged, committed, pushed or deployed.
+
+## Free procedural salon cut / colour / finish study (2026-12-26)
+
+- Replaced the sculptural strand-only craft display with an original browser-generated salon scene in `src/components/SalonClientCutColourScene.tsx`, loaded through the existing client-only `SalonHeroScene.tsx` boundary.
+- Uses existing React Three Fiber and Three.js dependencies only: no paid asset service, paid model hosting, third-party GLB, new npm package or additional runtime network request.
+- Includes a stylized seated client and chair, stylist arms, comb, pivoted scissors, long/short hairstyle geometry, separate caramel highlight strands and a colour brush.
+- The existing GSAP scroll progress now maps to three stages: Cut (long-to-short hairstyle and scissors), Colour (brush pass and progressive highlight reveal), and Finish (final style reveal).
+- Preserves the original artwork fallback, reduced-motion handling, responsive DPR, WebGL context-loss fallback, accessible text outside the canvas and offscreen render suspension.
+- The procedural character is a stylized marketing concept, not a photoreal human model, actual employee, customer, salon interior or real service footage. The cutting/colour beats are simplified visual animation, not physically accurate hair simulation.
+- Source files updated on feature branch `feat/free-salon-cut-colour-scene-20261226`. GitHub Actions Free CI passed lint, type check, unit tests and the Next.js production build. Cloudflare build verification passed type check, lint, unit tests, Next.js build and the OpenNext Worker output build; the workflow also confirmed it did not deploy. Bundle analysis and the SEO route/metadata audit passed. Lighthouse mobile measurement is still running, and visual browser review remains outstanding.

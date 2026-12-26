@@ -7,6 +7,12 @@ import { craftScrollState } from "@/lib/craft-scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const STAGES = [
+  "01 — 03 · Cut",
+  "02 — 03 · Colour",
+  "03 — 03 · Finish",
+] as const;
+
 export default function CraftSectionMotion({
   children,
 }: {
@@ -23,15 +29,18 @@ export default function CraftSectionMotion({
     const stepItems = Array.from(wrapper.querySelectorAll<HTMLElement>("[data-craft-step]"));
     if (!section) return;
 
-    const setActiveStep = (activeIndex: number) => {
-      stepItems.forEach((item, idx) => {
-        item.classList.toggle("is-active", idx === activeIndex);
+    const setActiveStage = (progress: number) => {
+      const activeIndex = progress < 0.34 ? 0 : progress < 0.67 ? 1 : 2;
+      craftScrollState.progress = progress;
+      if (stageCount) stageCount.textContent = STAGES[activeIndex];
+      stepItems.forEach((item, index) => {
+        item.classList.toggle("is-active", index === activeIndex);
       });
     };
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion) {
-      craftScrollState.progress = 0;
+      setActiveStage(0);
       return;
     }
 
@@ -44,26 +53,12 @@ export default function CraftSectionMotion({
         end: "+=135%",
         pin: true,
         scrub: 0.75,
-        onUpdate: (self) => {
-          craftScrollState.progress = self.progress;
-          if (stageCount) {
-            if (self.progress < 0.33) {
-              stageCount.textContent = "01 — 03 · Straight";
-              setActiveStep(0);
-            } else if (self.progress < 0.66) {
-              stageCount.textContent = "02 — 03 · Wavy";
-              setActiveStep(1);
-            } else {
-              stageCount.textContent = "03 — 03 · Curled";
-              setActiveStep(2);
-            }
-          }
-        },
+        onUpdate: (self) => setActiveStage(self.progress),
       });
 
       return () => {
         trigger.kill();
-        craftScrollState.progress = 0;
+        setActiveStage(0);
       };
     });
 
@@ -73,20 +68,18 @@ export default function CraftSectionMotion({
         start: "top bottom",
         end: "bottom top",
         scrub: true,
-        onUpdate: (self) => {
-          craftScrollState.progress = self.progress;
-        },
+        onUpdate: (self) => setActiveStage(self.progress),
       });
 
       return () => {
         trigger.kill();
-        craftScrollState.progress = 0;
+        setActiveStage(0);
       };
     });
 
     return () => {
       mm.revert();
-      craftScrollState.progress = 0;
+      setActiveStage(0);
     };
   }, []);
 
