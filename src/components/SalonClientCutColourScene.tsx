@@ -93,32 +93,42 @@ function Segment({
 }
 
 function makeHair(count: number, length: number, radius: number, seed: number, spread: number) {
-  return Array.from({ length: count }, (_, index) => {
+  const locks = Array.from({ length: count }, (_, index) => {
     const angle = (index / count) * Math.PI * 2 + seed * 0.13;
-    const phase = index * 1.63 + seed;
     const side = Math.cos(angle);
     const front = Math.sin(angle);
-    const rootRadius = 0.15 + ((index * 17) % 9) * 0.005;
+
+    // Keep the centre-front hairline open. Locks fall from the temples and crown
+    // around the sides and back, rather than cutting across the client's face.
+    if (front > 0.18 && Math.abs(side) < 0.94) return null;
+
+    const phase = index * 1.63 + seed;
+    const rootRadius = 0.16 + ((index * 17) % 9) * 0.004;
     const endRadius = spread * (0.82 + ((index * 7) % 9) * 0.035);
+    const rear = -0.055 + Math.max(0, front) * 0.018;
     const points = [
-      new Vector3(side * rootRadius, 0.19, front * 0.17),
-      new Vector3(side * 0.22, -0.08, front * 0.20),
-      new Vector3(side * (0.24 + endRadius * 0.45), -length * 0.42, front * 0.18),
+      new Vector3(side * rootRadius, 0.20, rear - 0.015),
+      new Vector3(side * 0.225, -0.035, rear - 0.012),
       new Vector3(
-        side * (0.22 + endRadius * 0.82) + Math.sin(phase) * 0.035,
-        -length * 0.76,
-        front * 0.12 + Math.cos(phase) * 0.03,
+        side * (0.245 + endRadius * 0.38),
+        -length * 0.40,
+        rear - 0.025,
       ),
       new Vector3(
-        side * (0.19 + endRadius) + Math.sin(phase * 0.8) * 0.045,
+        side * (0.245 + endRadius * 0.78) + Math.sin(phase) * 0.022,
+        -length * 0.74,
+        rear + Math.cos(phase) * 0.012,
+      ),
+      new Vector3(
+        side * (0.235 + endRadius) + Math.sin(phase * 0.8) * 0.035,
         -length,
-        front * 0.045,
+        rear + 0.035,
       ),
     ];
-    return new TubeGeometry(new CatmullRomCurve3(points), 26, radius, 5, false);
+    return new TubeGeometry(new CatmullRomCurve3(points), 30, radius, 6, false);
   });
+  return locks.filter((geometry): geometry is TubeGeometry => geometry !== null);
 }
-
 function HairStrands({
   count,
   length,
@@ -173,57 +183,65 @@ function Hair({
   return (
     <group position={[0, 0.5, 0.04]}>
       <group ref={longHair}>
-        <mesh position={[0, 0.14, -0.005]} scale={[0.255, 0.205, 0.22]}>
-          <sphereGeometry args={[1, 28, 22]} />
-          <meshStandardMaterial color="#21130e" roughness={0.27} />
+        <mesh position={[0, 0.15, -0.065]} scale={[0.282, 0.225, 0.245]}>
+          <sphereGeometry args={[1, 40, 30]} />
+          <meshStandardMaterial color="#21130e" roughness={0.25} />
         </mesh>
-        <HairStrands count={40} length={1.18} radius={0.014} seed={12} spread={0.34} />
-        <HairStrands count={18} length={1.08} radius={0.006} seed={42} spread={0.38} />
+        <HairStrands count={58} length={1.18} radius={0.015} seed={12} spread={0.34} />
+        <HairStrands count={26} length={1.10} radius={0.007} seed={42} spread={0.38} />
       </group>
       <group ref={shortHair} visible={false} scale={0.001}>
-        <mesh position={[0, 0.14, -0.005]} scale={[0.255, 0.205, 0.22]}>
-          <sphereGeometry args={[1, 28, 22]} />
-          <meshStandardMaterial color="#21130e" roughness={0.27} />
+        <mesh position={[0, 0.15, -0.065]} scale={[0.282, 0.225, 0.245]}>
+          <sphereGeometry args={[1, 40, 30]} />
+          <meshStandardMaterial color="#21130e" roughness={0.25} />
         </mesh>
-        <HairStrands count={34} length={0.63} radius={0.014} seed={19} spread={0.30} />
-        <HairStrands count={16} length={0.54} radius={0.006} seed={55} spread={0.34} />
+        <HairStrands count={46} length={0.63} radius={0.015} seed={19} spread={0.30} />
+        <HairStrands count={22} length={0.56} radius={0.007} seed={55} spread={0.34} />
       </group>
       <group ref={colourHair} visible={false} scale={0.001}>
-        <HairStrands count={20} length={0.60} radius={0.0065} seed={83} spread={0.32} colour />
+        <HairStrands count={26} length={0.60} radius={0.007} seed={83} spread={0.32} colour />
       </group>
     </group>
   );
 }
-
 function SalonChair() {
   return (
     <group position={[0, -0.65, -0.23]}>
       <mesh position={[0, -0.82, 0]}>
-        <cylinderGeometry args={[0.43, 0.48, 0.07, 36]} />
-        <meshStandardMaterial color="#a88760" metalness={0.84} roughness={0.24} />
+        <cylinderGeometry args={[0.43, 0.48, 0.07, 40]} />
+        <meshStandardMaterial color="#a88760" metalness={0.84} roughness={0.22} />
       </mesh>
       <mesh position={[0, -0.48, 0]}>
-        <cylinderGeometry args={[0.075, 0.085, 0.64, 22]} />
-        <meshStandardMaterial color="#8d6d4b" metalness={0.78} roughness={0.28} />
+        <cylinderGeometry args={[0.075, 0.09, 0.64, 24]} />
+        <meshStandardMaterial color="#8d6d4b" metalness={0.78} roughness={0.26} />
       </mesh>
       <mesh position={[0, -0.1, 0]}>
-        <boxGeometry args={[0.78, 0.15, 0.68]} />
-        <meshStandardMaterial color="#171411" roughness={0.48} />
+        <boxGeometry args={[0.82, 0.17, 0.70]} />
+        <meshStandardMaterial color="#171411" roughness={0.44} />
       </mesh>
-      <mesh position={[0, 0.32, -0.29]} rotation={[-0.09, 0, 0]}>
-        <boxGeometry args={[0.74, 0.83, 0.14]} />
-        <meshStandardMaterial color="#1c1713" roughness={0.5} />
+      <mesh position={[0, 0.31, -0.30]} rotation={[-0.08, 0, 0]}>
+        <boxGeometry args={[0.76, 0.84, 0.16]} />
+        <meshStandardMaterial color="#211b17" roughness={0.46} />
+      </mesh>
+      <mesh position={[0, 0.73, -0.30]}>
+        <sphereGeometry args={[1, 26, 18]} />
+        <meshStandardMaterial color="#211b17" roughness={0.46} />
       </mesh>
       {[-1, 1].map((side) => (
-        <mesh key={side} position={[side * 0.43, 0.12, 0]}>
-          <boxGeometry args={[0.12, 0.09, 0.58]} />
-          <meshStandardMaterial color="#171411" roughness={0.46} />
-        </mesh>
+        <group key={side}>
+          <mesh position={[side * 0.45, 0.12, 0]}>
+            <boxGeometry args={[0.13, 0.11, 0.58]} />
+            <meshStandardMaterial color="#171411" roughness={0.42} />
+          </mesh>
+          <mesh position={[side * 0.45, 0.18, 0.20]}>
+            <cylinderGeometry args={[0.025, 0.025, 0.35, 16]} />
+            <meshStandardMaterial color="#a88760" metalness={0.8} roughness={0.24} />
+          </mesh>
+        </group>
       ))}
     </group>
   );
 }
-
 function ClientFigure({
   longHair,
   shortHair,
@@ -234,61 +252,64 @@ function ClientFigure({
   colourHair: RefObject<Group | null>;
 }) {
   return (
-    <group>
+    <group position={[-0.12, 0, 0]}>
       <SalonChair />
-      <mesh position={[0, -0.57, 0.03]} scale={[0.34, 0.48, 0.24]}>
-        <sphereGeometry args={[1, 28, 22]} />
-        <meshStandardMaterial color="#9b795e" roughness={0.58} />
+      <mesh position={[0, -0.54, 0.03]} scale={[0.38, 0.53, 0.28]}>
+        <sphereGeometry args={[1, 36, 28]} />
+        <meshStandardMaterial color="#29211c" roughness={0.62} />
       </mesh>
-      <mesh position={[0, -0.78, 0.11]} rotation={[0.08, 0, 0]}>
-        <cylinderGeometry args={[0.16, 0.48, 0.76, 40, 1, true]} />
-        <meshStandardMaterial color="#171513" roughness={0.72} side={2} />
+      <mesh position={[0, -0.44, 0.035]} scale={[0.43, 0.19, 0.29]}>
+        <sphereGeometry args={[1, 36, 24]} />
+        <meshStandardMaterial color="#2a221d" roughness={0.68} />
       </mesh>
-      <mesh position={[0, -0.26, 0.1]}>
-        <torusGeometry args={[0.17, 0.024, 10, 36]} />
-        <meshStandardMaterial color="#b39169" metalness={0.55} roughness={0.34} />
+      <mesh position={[0, -0.79, 0.11]} rotation={[0.04, 0, 0]}>
+        <cylinderGeometry args={[0.35, 0.47, 0.82, 48, 2, true]} />
+        <meshStandardMaterial color="#171513" roughness={0.7} side={2} />
       </mesh>
-      <mesh position={[0, 0.2, 0.05]} scale={[0.095, 0.18, 0.09]}>
-        <sphereGeometry args={[1, 22, 18]} />
+      <mesh position={[0, -1.205, 0.11]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.465, 0.018, 10, 48]} />
+        <meshStandardMaterial color="#9f805a" metalness={0.5} roughness={0.38} />
+      </mesh>
+      <mesh position={[0, -0.20, 0.10]} scale={[0.10, 0.18, 0.10]}>
+        <sphereGeometry args={[1, 24, 18]} />
         <meshStandardMaterial color="#b98265" roughness={0.5} />
       </mesh>
-      <mesh position={[0, 0.49, 0.055]} scale={[0.245, 0.31, 0.2]}>
-        <sphereGeometry args={[1, 36, 28]} />
-        <meshStandardMaterial color="#c58f73" roughness={0.48} />
+      <mesh position={[0, 0.49, 0.055]} scale={[0.255, 0.315, 0.205]}>
+        <sphereGeometry args={[1, 40, 30]} />
+        <meshStandardMaterial color="#c58f73" roughness={0.46} />
       </mesh>
       {[-1, 1].map((side) => (
         <group key={side}>
-          <mesh position={[side * 0.092, 0.53, 0.239]} scale={[0.031, 0.017, 0.012]}>
-            <sphereGeometry args={[1, 18, 14]} />
-            <meshStandardMaterial color="#eee0d0" roughness={0.34} />
+          <mesh position={[side * 0.093, 0.54, 0.241]} scale={[0.035, 0.020, 0.013]}>
+            <sphereGeometry args={[1, 20, 14]} />
+            <meshStandardMaterial color="#f3e5d6" roughness={0.32} />
           </mesh>
-          <mesh position={[side * 0.092, 0.53, 0.251]} scale={[0.012, 0.014, 0.009]}>
-            <sphereGeometry args={[1, 14, 10]} />
-            <meshStandardMaterial color="#4a3024" roughness={0.32} />
+          <mesh position={[side * 0.093, 0.54, 0.254]} scale={[0.013, 0.016, 0.010]}>
+            <sphereGeometry args={[1, 16, 12]} />
+            <meshStandardMaterial color="#3e2a20" roughness={0.3} />
           </mesh>
-          <mesh position={[side * 0.26, 0.47, 0.02]} scale={[0.045, 0.07, 0.04]}>
-            <sphereGeometry args={[1, 18, 14]} />
-            <meshStandardMaterial color="#b98265" roughness={0.5} />
+          <mesh position={[side * 0.095, 0.59, 0.241]} rotation={[0, 0, side * -0.08]}>
+            <boxGeometry args={[0.078, 0.009, 0.012]} />
+            <meshStandardMaterial color="#493027" roughness={0.52} />
           </mesh>
-          <mesh position={[side * 0.093, 0.585, 0.238]} rotation={[0, 0, side * -0.08]}>
-            <boxGeometry args={[0.075, 0.008, 0.012]} />
-            <meshStandardMaterial color="#493027" roughness={0.55} />
+          <mesh position={[side * 0.265, 0.47, 0.025]} scale={[0.045, 0.072, 0.045]}>
+            <sphereGeometry args={[1, 20, 16]} />
+            <meshStandardMaterial color="#b98265" roughness={0.48} />
           </mesh>
         </group>
       ))}
-      <mesh position={[0, 0.45, 0.259]} scale={[0.025, 0.052, 0.026]}>
-        <sphereGeometry args={[1, 18, 14]} />
-        <meshStandardMaterial color="#b98265" roughness={0.48} />
+      <mesh position={[0, 0.45, 0.258]} scale={[0.026, 0.058, 0.026]}>
+        <sphereGeometry args={[1, 20, 16]} />
+        <meshStandardMaterial color="#b98265" roughness={0.46} />
       </mesh>
-      <mesh position={[0, 0.365, 0.243]} scale={[0.055, 0.014, 0.011]}>
-        <sphereGeometry args={[1, 18, 14]} />
-        <meshStandardMaterial color="#9f5d59" roughness={0.42} />
+      <mesh position={[0, 0.36, 0.252]} scale={[0.057, 0.016, 0.012]}>
+        <sphereGeometry args={[1, 20, 14]} />
+        <meshStandardMaterial color="#a65f5b" roughness={0.4} />
       </mesh>
       <Hair longHair={longHair} shortHair={shortHair} colourHair={colourHair} />
     </group>
   );
 }
-
 function StylistAndTools({
   scissors,
   bladeLeft,
@@ -302,83 +323,106 @@ function StylistAndTools({
 }) {
   return (
     <group>
-      <mesh position={[0, 0.67, -0.62]} scale={[0.46, 0.68, 0.22]}>
-        <sphereGeometry args={[1, 26, 20]} />
-        <meshStandardMaterial color="#11100f" roughness={0.68} />
-      </mesh>
-      <mesh position={[0, 1.18, -0.58]} scale={[0.2, 0.25, 0.18]}>
-        <sphereGeometry args={[1, 22, 18]} />
-        <meshStandardMaterial color="#b98265" roughness={0.5} />
-      </mesh>
-      <Segment from={[-0.43, 1.04, -0.34]} to={[-0.34, 0.86, 0.02]} radius={0.09} color="#141210" />
-      <Segment from={[-0.34, 0.86, 0.02]} to={[-0.19, 0.76, 0.43]} radius={0.064} color="#bd8d70" />
-      <Segment from={[0.43, 1.04, -0.34]} to={[0.34, 0.88, 0.02]} radius={0.09} color="#141210" />
-      <Segment from={[0.34, 0.88, 0.02]} to={[0.2, 0.82, 0.42]} radius={0.064} color="#bd8d70" />
-      {[-1, 1].map((side) => (
-        <mesh key={side} position={[side * 0.2, 0.79, 0.44]} scale={[0.07, 0.055, 0.06]}>
-          <sphereGeometry args={[1, 18, 14]} />
-          <meshStandardMaterial color="#bd8d70" roughness={0.48} />
+      {/* The stylist stands just behind and to the client's right. The face,
+          shoulders and apron are kept separate from the client's silhouette. */}
+      <group position={[0.68, 0.12, -0.58]}>
+        <mesh position={[0, 0.25, 0]} scale={[0.42, 0.56, 0.235]}>
+          <sphereGeometry args={[1, 32, 26]} />
+          <meshStandardMaterial color="#302925" roughness={0.64} />
         </mesh>
-      ))}
+        <mesh position={[0, 0.62, 0.015]} scale={[0.53, 0.19, 0.255]}>
+          <sphereGeometry args={[1, 32, 22]} />
+          <meshStandardMaterial color="#38302a" roughness={0.58} />
+        </mesh>
+        <mesh position={[0, 0.98, 0.07]} scale={[0.19, 0.255, 0.17]}>
+          <sphereGeometry args={[1, 36, 28]} />
+          <meshStandardMaterial color="#bd896e" roughness={0.46} />
+        </mesh>
+        <mesh position={[0, 1.12, 0.005]} scale={[0.205, 0.15, 0.18]}>
+          <sphereGeometry args={[1, 32, 22]} />
+          <meshStandardMaterial color="#241712" roughness={0.3} />
+        </mesh>
+        <mesh position={[-0.16, 1.12, -0.005]} scale={[0.085, 0.095, 0.09]}>
+          <sphereGeometry args={[1, 22, 18]} />
+          <meshStandardMaterial color="#281a14" roughness={0.36} />
+        </mesh>
+        {[-1, 1].map((side) => (
+          <group key={side}>
+            <mesh position={[side * 0.066, 1.015, 0.226]} scale={[0.024, 0.014, 0.012]}>
+              <sphereGeometry args={[1, 16, 12]} />
+              <meshStandardMaterial color="#f0dfcf" roughness={0.34} />
+            </mesh>
+            <mesh position={[side * 0.066, 1.015, 0.236]} scale={[0.010, 0.012, 0.008]}>
+              <sphereGeometry args={[1, 14, 10]} />
+              <meshStandardMaterial color="#392920" roughness={0.3} />
+            </mesh>
+          </group>
+        ))}
+        <mesh position={[0, 0.94, 0.239]} scale={[0.022, 0.044, 0.018]}>
+          <sphereGeometry args={[1, 16, 12]} />
+          <meshStandardMaterial color="#b27a61" roughness={0.42} />
+        </mesh>
+      </group>
 
-      <group ref={scissors} position={[-0.31, 0.77, 0.57]} rotation={[0.04, 0, 0.24]}>
+      {/* Sleeves and forearms form one continuous reach toward the client's head. */}
+      <Segment from={[0.38, 0.87, -0.40]} to={[0.14, 0.72, 0.015]} radius={0.105} color="#302925" />
+      <Segment from={[0.14, 0.72, 0.015]} to={[-0.39, 0.70, 0.43]} radius={0.061} color="#bd896e" />
+      <Segment from={[1.00, 0.87, -0.40]} to={[0.73, 0.75, 0.015]} radius={0.105} color="#302925" />
+      <Segment from={[0.73, 0.75, 0.015]} to={[0.36, 0.74, 0.43]} radius={0.061} color="#bd896e" />
+
+      <mesh position={[-0.39, 0.70, 0.44]} scale={[0.082, 0.060, 0.067]}>
+        <sphereGeometry args={[1, 22, 18]} />
+        <meshStandardMaterial color="#bd896e" roughness={0.44} />
+      </mesh>
+      <mesh position={[0.36, 0.74, 0.44]} scale={[0.082, 0.060, 0.067]}>
+        <sphereGeometry args={[1, 22, 18]} />
+        <meshStandardMaterial color="#bd896e" roughness={0.44} />
+      </mesh>
+
+      <group ref={scissors} position={[-0.36, 0.73, 0.53]} rotation={[0.08, 0.04, -0.66]}>
         <mesh>
-          <sphereGeometry args={[0.025, 14, 10]} />
-          <meshStandardMaterial color="#c9a675" metalness={0.88} roughness={0.2} />
+          <sphereGeometry args={[0.024, 16, 12]} />
+          <meshStandardMaterial color="#c9a675" metalness={0.9} roughness={0.18} />
         </mesh>
         <group ref={bladeLeft}>
-          <mesh position={[0, 0.17, 0]}>
-            <boxGeometry args={[0.018, 0.34, 0.012]} />
-            <meshStandardMaterial color="#e7dfd2" metalness={0.92} roughness={0.18} />
+          <mesh position={[0, 0.16, 0]}>
+            <boxGeometry args={[0.016, 0.31, 0.012]} />
+            <meshStandardMaterial color="#e8e1d7" metalness={0.95} roughness={0.16} />
           </mesh>
-          <mesh position={[-0.045, -0.1, 0]}>
-            <torusGeometry args={[0.052, 0.009, 8, 20]} />
-            <meshStandardMaterial color="#b9976e" metalness={0.84} roughness={0.24} />
+          <mesh position={[-0.044, -0.095, 0]}>
+            <torusGeometry args={[0.047, 0.009, 8, 24]} />
+            <meshStandardMaterial color="#c4a273" metalness={0.86} roughness={0.2} />
           </mesh>
         </group>
         <group ref={bladeRight}>
-          <mesh position={[0, 0.17, 0.012]}>
-            <boxGeometry args={[0.018, 0.34, 0.012]} />
-            <meshStandardMaterial color="#c6c2ba" metalness={0.94} roughness={0.16} />
+          <mesh position={[0.01, 0.16, 0.012]}>
+            <boxGeometry args={[0.016, 0.31, 0.012]} />
+            <meshStandardMaterial color="#c9c4bc" metalness={0.96} roughness={0.15} />
           </mesh>
-          <mesh position={[0.045, -0.1, 0.012]}>
-            <torusGeometry args={[0.052, 0.009, 8, 20]} />
-            <meshStandardMaterial color="#b9976e" metalness={0.84} roughness={0.24} />
+          <mesh position={[0.052, -0.095, 0.012]}>
+            <torusGeometry args={[0.047, 0.009, 8, 24]} />
+            <meshStandardMaterial color="#c4a273" metalness={0.86} roughness={0.2} />
           </mesh>
         </group>
       </group>
 
-      <group position={[-0.49, 0.69, 0.44]} rotation={[0, 0, -0.75]}>
-        <mesh>
-          <boxGeometry args={[0.28, 0.035, 0.025]} />
-          <meshStandardMaterial color="#241a14" roughness={0.36} />
-        </mesh>
-        {Array.from({ length: 12 }, (_, index) => (
-          <mesh key={index} position={[-0.125 + index * 0.023, -0.065, 0]}>
-            <boxGeometry args={[0.008, 0.11, 0.012]} />
-            <meshStandardMaterial color="#c4a174" metalness={0.28} roughness={0.4} />
-          </mesh>
-        ))}
-      </group>
-
-      <group ref={brush} position={[0.43, 0.8, 0.51]} rotation={[0, 0, 0.32]}>
-        <mesh position={[0, -0.11, 0]}>
-          <cylinderGeometry args={[0.018, 0.022, 0.28, 14]} />
+      <group ref={brush} position={[0.36, 0.74, 0.53]} rotation={[0.05, 0.02, 0.58]}>
+        <mesh position={[0, -0.105, 0]}>
+          <cylinderGeometry args={[0.018, 0.022, 0.27, 16]} />
           <meshStandardMaterial color="#302018" roughness={0.34} />
         </mesh>
         <mesh position={[0, 0.045, 0]}>
-          <cylinderGeometry args={[0.025, 0.025, 0.055, 14]} />
-          <meshStandardMaterial color="#b9976e" metalness={0.84} roughness={0.22} />
+          <cylinderGeometry args={[0.026, 0.026, 0.055, 16]} />
+          <meshStandardMaterial color="#c19b6f" metalness={0.86} roughness={0.2} />
         </mesh>
         <mesh position={[0, 0.12, 0]}>
-          <coneGeometry args={[0.045, 0.13, 14]} />
-          <meshStandardMaterial color="#b47b4c" roughness={0.58} />
+          <coneGeometry args={[0.048, 0.13, 16]} />
+          <meshStandardMaterial color="#b47b4c" roughness={0.52} />
         </mesh>
       </group>
     </group>
   );
 }
-
 function ActionTimeline({ reducedMotion }: { reducedMotion: boolean }) {
   const longHair = useRef<Group>(null);
   const shortHair = useRef<Group>(null);
@@ -410,15 +454,15 @@ function ActionTimeline({ reducedMotion }: { reducedMotion: boolean }) {
     }
     if (scissors.current) {
       scissors.current.visible = progress < 0.36;
-      scissors.current.position.y = 0.77 + Math.sin(time * 7.5) * 0.012;
+      scissors.current.position.y = 0.73 + Math.sin(time * 7.5) * 0.012;
     }
     const open = progress < 0.34 ? Math.sin(time * 9) * 0.22 : 0;
     if (bladeLeft.current) bladeLeft.current.rotation.z = open;
     if (bladeRight.current) bladeRight.current.rotation.z = -open;
     if (brush.current) {
       brush.current.visible = progress >= 0.32 && progress <= 0.72;
-      brush.current.position.x = 0.43 - colour * 0.28;
-      brush.current.position.y = 0.8 - colour * 0.47;
+      brush.current.position.x = 0.36 - colour * 0.12;
+      brush.current.position.y = 0.74 - colour * 0.28;
       brush.current.rotation.z = 0.32 - colour * 0.4;
     }
     if (finish.current) {
@@ -427,9 +471,9 @@ function ActionTimeline({ reducedMotion }: { reducedMotion: boolean }) {
       finish.current.rotation.y = finishProgress * 0.24;
     }
     if (!reducedMotion) {
-      camera.position.x += (pointer.x * 0.12 - camera.position.x) * 0.018;
-      camera.position.y += (0.08 - pointer.y * 0.045 - camera.position.y) * 0.018;
-      camera.lookAt(0, -0.13, 0);
+      camera.position.x += (0.34 + pointer.x * 0.10 - camera.position.x) * 0.018;
+      camera.position.y += (0.12 - pointer.y * 0.045 - camera.position.y) * 0.018;
+      camera.lookAt(0.16, 0.02, 0);
     }
   });
 
@@ -539,8 +583,8 @@ export default function SalonHeroScene() {
           aria-hidden="true"
           dpr={[1, isSmallScreen ? 1.15 : 1.5]}
           camera={{
-            position: [0, 0.12, isSmallScreen ? 7.0 : 6.4],
-            fov: 34,
+            position: [0.34, 0.12, isSmallScreen ? 6.9 : 6.35],
+            fov: 32,
             near: 0.1,
             far: 40,
           }}
