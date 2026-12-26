@@ -1,5 +1,6 @@
+"use client";
+
 /**
- * Current free cut / colour / finish scene.
- * The WebGL stage is built from project-owned procedural Three.js geometry.
+ * Client-only boundary for the free procedural salon cut / colour / finish scene.
  */
 export { default } from "@/components/SalonClientCutColourScene";
