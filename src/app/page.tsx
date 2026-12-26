@@ -235,46 +235,47 @@ export default async function Home() {
           <div className="vh-craft-stage">
             <div className="vh-craft-stage-rule" />
             <div className="vh-craft-stage-label">
-              <span>Digital study / hair in motion</span>
-              <span data-craft-stage-index>01 — 03 · Straight</span>
+              <span>Digital study / cut & colour in motion</span>
+              <span data-craft-stage-index>01 — 03 · Cut</span>
             </div>
           <HeroScene />
           <p className="vh-craft-stage-note">
-            Original procedural 3D sculpture · generated geometry
+            Original procedural 3D salon study · generated geometry
           </p>
         </div>
 
         <div className="vh-craft-copy">
           <p className="vh-section-label">Form / movement / detail</p>
           <h2 id="vh-craft-title">
-            Made of
+            Cut. Colour.
             <br />
-            <em>movement.</em>
+            <em>Finish.</em>
           </h2>
           <p>
-            Hair is shape, texture and movement. A good consultation starts with the
-            finish you want, how you wear your hair and the routine you want to keep.
+            Explore the salon process in three stages: a visible haircut, carefully placed
+            colour, then a finished style. This is an original procedural 3D study,
+            not a depiction of a real client or stylist.
           </p>
-          <ol className="vh-craft-steps" aria-label="Hair movement stages">
+          <ol className="vh-craft-steps" aria-label="Cut, colour and finish stages">
             <li data-craft-step="0" className="is-active">
               <span>01</span>
               <div>
-                <strong>Straight</strong>
-                <small>Clean architectural fall and controlled line</small>
+                <strong>Cut</strong>
+                <small>Long hair shortens as the scissor blades open and close</small>
               </div>
             </li>
             <li data-craft-step="1">
               <span>02</span>
               <div>
-                <strong>Wavy</strong>
-                <small>Soft movement and natural dimensional bend</small>
+                <strong>Colour</strong>
+                <small>Caramel ribbons appear progressively as the brush moves</small>
               </div>
             </li>
             <li data-craft-step="2">
               <span>03</span>
               <div>
-                <strong>Curled</strong>
-                <small>Defined volume, bounce and sculpted texture</small>
+                <strong>Finish</strong>
+                <small>A polished shorter style with dimensional highlights</small>
               </div>
             </li>
           </ol>
@@ -282,8 +283,8 @@ export default async function Home() {
             Explore the service menu <ArrowRight size={16} aria-hidden="true" />
           </Link>
           <p className="vh-craft-disclosure">
-            This is an original digital sculpture, not a photograph of the salon, a
-            stylist or a client result.
+            This is an original stylized procedural 3D concept, not an actual salon
+            employee, customer, premises or photograph.
           </p>
         </div>
         </section>
