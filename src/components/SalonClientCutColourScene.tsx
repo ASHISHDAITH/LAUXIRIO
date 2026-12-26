@@ -310,6 +310,33 @@ function ClientFigure({
     </group>
   );
 }
+type Point3 = [number, number, number];
+
+function ArticulatedFinger({
+  points,
+  radius = 0.012,
+  color = "#bd896e",
+}: {
+  points: [Point3, Point3, Point3];
+  radius?: number;
+  color?: string;
+}) {
+  return (
+    <>
+      <Segment from={points[0]} to={points[1]} radius={radius} color={color} />
+      <mesh position={points[1]}>
+        <sphereGeometry args={[radius * 1.12, 14, 10]} />
+        <meshStandardMaterial color={color} roughness={0.48} />
+      </mesh>
+      <Segment from={points[1]} to={points[2]} radius={radius * 0.88} color={color} />
+      <mesh position={points[2]}>
+        <sphereGeometry args={[radius * 0.9, 14, 10]} />
+        <meshStandardMaterial color={color} roughness={0.48} />
+      </mesh>
+    </>
+  );
+}
+
 function StylistAndTools({
   scissors,
   bladeLeft,
@@ -370,14 +397,25 @@ function StylistAndTools({
       <Segment from={[1.00, 0.87, -0.40]} to={[0.73, 0.75, 0.015]} radius={0.105} color="#302925" />
       <Segment from={[0.73, 0.75, 0.015]} to={[0.36, 0.74, 0.43]} radius={0.061} color="#bd896e" />
 
-      <mesh position={[-0.39, 0.70, 0.44]} scale={[0.082, 0.060, 0.067]}>
-        <sphereGeometry args={[1, 22, 18]} />
-        <meshStandardMaterial color="#bd896e" roughness={0.44} />
+      {/* Palm volumes sit over the forearm ends; individual fingers curl around
+          the two scissor loops and the colour-brush handle. */}
+      <mesh position={[-0.39, 0.70, 0.465]} scale={[0.078, 0.052, 0.047]} rotation={[0.1, 0, -0.12]}>
+        <sphereGeometry args={[1, 28, 20]} />
+        <meshStandardMaterial color="#c18c70" roughness={0.46} />
       </mesh>
-      <mesh position={[0.36, 0.74, 0.44]} scale={[0.082, 0.060, 0.067]}>
-        <sphereGeometry args={[1, 22, 18]} />
-        <meshStandardMaterial color="#bd896e" roughness={0.44} />
+      <ArticulatedFinger points={[[-0.435, 0.715, 0.505], [-0.43, 0.675, 0.548], [-0.404, 0.635, 0.548]]} />
+      <ArticulatedFinger points={[[-0.39, 0.72, 0.51], [-0.355, 0.679, 0.548], [-0.308, 0.635, 0.548]]} />
+      <ArticulatedFinger points={[[-0.45, 0.695, 0.493], [-0.47, 0.735, 0.53], [-0.437, 0.765, 0.55]]} radius={0.014} />
+      <ArticulatedFinger points={[[-0.345, 0.704, 0.49], [-0.325, 0.675, 0.535], [-0.315, 0.655, 0.55]]} radius={0.010} />
+
+      <mesh position={[0.36, 0.74, 0.465]} scale={[0.078, 0.052, 0.047]} rotation={[0.08, 0, 0.1]}>
+        <sphereGeometry args={[1, 28, 20]} />
+        <meshStandardMaterial color="#c18c70" roughness={0.46} />
       </mesh>
+      <ArticulatedFinger points={[[0.30, 0.76, 0.505], [0.31, 0.72, 0.548], [0.345, 0.69, 0.56]]} />
+      <ArticulatedFinger points={[[0.33, 0.785, 0.51], [0.35, 0.75, 0.555], [0.375, 0.71, 0.56]]} />
+      <ArticulatedFinger points={[[0.39, 0.775, 0.505], [0.407, 0.735, 0.548], [0.402, 0.70, 0.56]]} />
+      <ArticulatedFinger points={[[0.43, 0.735, 0.505], [0.412, 0.705, 0.552], [0.382, 0.695, 0.565]]} radius={0.014} />
 
       <group ref={scissors} position={[-0.36, 0.73, 0.53]} rotation={[0.08, 0.04, -0.66]}>
         <mesh>
@@ -419,6 +457,19 @@ function StylistAndTools({
           <coneGeometry args={[0.048, 0.13, 16]} />
           <meshStandardMaterial color="#b47b4c" roughness={0.52} />
         </mesh>
+        {Array.from({ length: 7 }, (_, index) => {
+          const offset = (index - 3) * 0.010;
+          return (
+            <mesh
+              key={index}
+              position={[offset, 0.185 - Math.abs(offset) * 0.18, 0.003]}
+              rotation={[0, 0, offset * 1.8]}
+            >
+              <cylinderGeometry args={[0.0022, 0.0032, 0.075, 6]} />
+              <meshStandardMaterial color="#e0c49a" roughness={0.72} />
+            </mesh>
+          );
+        })}
       </group>
     </group>
   );
